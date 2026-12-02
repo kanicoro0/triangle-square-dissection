@@ -1,0 +1,11 @@
+import PolygonDissection.ExteriorHeavyParts.S2P1L2PivotComplete
+import PolygonDissection.ExteriorReplayParts.Run2P1L2.Data
+namespace PolygonDissection.ExteriorPortWords.Search.Run2P1L2
+
+theorem excluded {r : Record} (hr : r∈records) {m b}
+    (hm : lookup 2 r.profile r.layout=some m) (hb : b∈bansFor m) : ¬Candidate m b := by
+  obtain rfl : r=HeavyS2P1L2.record := List.mem_singleton.mp hr
+  obtain rfl := Option.some.inj (HeavyS2P1L2.model_eq.symm.trans hm)
+  exact HeavyS2P1L2.Pivots.no_candidate hb
+end PolygonDissection.ExteriorPortWords.Search.Run2P1L2
+#print axioms PolygonDissection.ExteriorPortWords.Search.Run2P1L2.excluded

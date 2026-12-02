@@ -1,0 +1,58 @@
+import PolygonDissection.ExteriorBanSignatures
+import PolygonDissection.ExteriorFamilyAction
+import PolygonDissection.ExteriorHeavyParts.S1P4L12Data
+import PolygonDissection.ExteriorLeafTransportCheck
+namespace PolygonDissection.ExteriorPortWords.Search.SelfS1P4L12G1x2x4x8
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+private def used : List Nat := [0,1,2,3,4,5,6,7,8,9,10,11,12,13,15,16]
+private def d1 : Renamed.Data := ⟨#[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,15],⟨#[0,1,2,3,4,5,6,7,8,9,10,11,12,13,15,14],#[0,1,2,3,4,5,6,7,8,9,10,11,12,13,15,14],#[false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true]⟩,#[(0,false),(1,false),(2,false),(3,false),(4,false),(5,false),(6,false),(7,false),(8,false),(9,false)],#[.half,.anchor,(.cut 1),(.cut 3),(.cut 5)]⟩
+private def pull1 : PartitionPull HeavyS1P4L12.record.model HeavyS1P4L12.record.model where
+  data := d1
+  used := used
+  geom := Renamed.localGeometry_of_leaves (by decide +kernel)
+  rules := Renamed.banRows_of_signatures (by decide +kernel)
+  endsOK := by decide +kernel
+  bounds := by decide +kernel
+  usedBounds := by decide +kernel
+  endpoints := by decide +kernel
+def act1 : FamilyAction HeavyS1P4L12.record.model :=
+  FamilyAction.ofGraph pull1 (w:=#[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,15]) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+private def d2 : Renamed.Data := ⟨#[0,1,2,3,4,5,6,10,9,8,7,13,12,11,14,15,16],⟨#[0,1,2,3,4,5,8,7,6,12,11,10,9,13,14,15],#[0,1,2,3,4,5,8,7,6,12,11,10,9,13,14,15],#[false,false,false,false,false,false,true,true,true,true,true,true,true,false,false,false]⟩,#[(0,false),(1,false),(2,false),(3,false),(6,false),(5,false),(4,false),(7,false),(8,false),(9,false)],#[.half,.anchor,(.cut 1),(.cut 3),(.cut 5)]⟩
+private def pull2 : PartitionPull HeavyS1P4L12.record.model HeavyS1P4L12.record.model where
+  data := d2
+  used := used
+  geom := Renamed.localGeometry_of_leaves (by decide +kernel)
+  rules := Renamed.banRows_of_signatures (by decide +kernel)
+  endsOK := by decide +kernel
+  bounds := by decide +kernel
+  usedBounds := by decide +kernel
+  endpoints := by decide +kernel
+def act2 : FamilyAction HeavyS1P4L12.record.model :=
+  FamilyAction.ofGraph pull2 (w:=#[0,1,2,3,4,5,6,10,9,8,7,13,12,11,14,15,16]) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+private def d4 : Renamed.Data := ⟨#[0,5,4,3,2,1,6,7,8,9,10,11,12,13,14,15,16],⟨#[5,4,3,2,1,0,6,7,8,9,10,11,12,13,14,15],#[5,4,3,2,1,0,6,7,8,9,10,11,12,13,14,15],#[true,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false]⟩,#[(2,false),(1,false),(0,false),(3,false),(4,false),(5,false),(6,false),(7,false),(8,false),(9,false)],#[.half,.anchor,(.cut 1),(.cut 3),(.cut 5)]⟩
+private def pull4 : PartitionPull HeavyS1P4L12.record.model HeavyS1P4L12.record.model where
+  data := d4
+  used := used
+  geom := Renamed.localGeometry_of_leaves (by decide +kernel)
+  rules := Renamed.banRows_of_signatures (by decide +kernel)
+  endsOK := by decide +kernel
+  bounds := by decide +kernel
+  usedBounds := by decide +kernel
+  endpoints := by decide +kernel
+def act4 : FamilyAction HeavyS1P4L12.record.model :=
+  FamilyAction.ofGraph pull4 (w:=#[0,5,4,3,2,1,6,7,8,9,10,11,12,13,14,15,16]) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+private def d8 : Renamed.Data := ⟨#[2,3,4,5,0,1,6,7,8,9,10,11,12,13,14,15,16],⟨#[2,3,4,5,0,1,6,7,8,9,10,11,12,13,14,15],#[4,5,0,1,2,3,6,7,8,9,10,11,12,13,14,15],#[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]⟩,#[(1,false),(2,false),(0,false),(3,false),(4,false),(5,false),(6,false),(7,false),(8,false),(9,false)],#[.half,.anchor,(.cut 1),(.cut 3),(.cut 5)]⟩
+private def pull8 : PartitionPull HeavyS1P4L12.record.model HeavyS1P4L12.record.model where
+  data := d8
+  used := used
+  geom := Renamed.localGeometry_of_leaves (by decide +kernel)
+  rules := Renamed.banRows_of_signatures (by decide +kernel)
+  endsOK := by decide +kernel
+  bounds := by decide +kernel
+  usedBounds := by decide +kernel
+  endpoints := by decide +kernel
+def act8 : FamilyAction HeavyS1P4L12.record.model :=
+  FamilyAction.ofGraph pull8 (w:=#[4,5,0,1,2,3,6,7,8,9,10,11,12,13,14,15,16]) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end PolygonDissection.ExteriorPortWords.Search.SelfS1P4L12G1x2x4x8
+#print axioms PolygonDissection.ExteriorPortWords.Search.SelfS1P4L12G1x2x4x8.act8

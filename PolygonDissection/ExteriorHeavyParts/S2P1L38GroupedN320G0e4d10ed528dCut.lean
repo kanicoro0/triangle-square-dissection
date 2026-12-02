@@ -1,0 +1,140 @@
+import PolygonDissection.ExteriorFamilyAction
+import PolygonDissection.ExteriorHeavyParts.S2P1L38Data
+import PolygonDissection.ExteriorHeavyParts.S2P1L38GroupedN32G54ccfa872435Cut
+import PolygonDissection.ExteriorHeavyParts.S2P1L38ZEGT305To338
+import PolygonDissection.ExteriorHeavyParts.S2P1L38ZEGT339To370
+import PolygonDissection.ExteriorHeavyParts.SelfS2P1L38G1x2x4x8
+namespace PolygonDissection.ExteriorPortWords.Search.HeavyS2P1L38.Grouped
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+def prior320 : List Block := [⟨18717,1,1779⟩,⟨32768,2,20480⟩,⟨74434,1,186819⟩]
+theorem p320 : CoverBook.AtBlocks record.model prior320 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t320.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t320 (by exact fun _ h => h))
+def prior321 : List Block := [⟨18717,1,1779⟩,⟨32768,2,20480⟩,⟨74946,1,187203⟩]
+theorem p321 : CoverBook.AtBlocks record.model prior321 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t321.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t321 (by exact fun _ h => h))
+def prior322 : List Block := [⟨18717,1,1779⟩,⟨32768,2,20480⟩,⟨205506,1,22979⟩]
+theorem p322 : CoverBook.AtBlocks record.model prior322 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t322.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t322 (by exact fun _ h => h))
+def prior323 : List Block := [⟨18717,1,1779⟩,⟨32768,2,20480⟩,⟨206018,1,23363⟩]
+theorem p323 : CoverBook.AtBlocks record.model prior323 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t323.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t323 (by exact fun _ h => h))
+def prior324 : List Block := [⟨18717,1,1779⟩,⟨33440,1,23024⟩,⟨65536,2,98304⟩]
+theorem p324 : CoverBook.AtBlocks record.model prior324 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t324.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t324 (by exact fun _ h => h))
+def prior325 : List Block := [⟨18717,1,1779⟩,⟨33952,1,23408⟩,⟨65536,2,98304⟩]
+theorem p325 : CoverBook.AtBlocks record.model prior325 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t325.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t325 (by exact fun _ h => h))
+def prior326 : List Block := [⟨18717,1,1779⟩,⟨40992,2,217136⟩,⟨66240,1,125376⟩]
+theorem p326 : CoverBook.AtBlocks record.model prior326 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t326.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t326 (by exact fun _ h => h))
+def prior327 : List Block := [⟨18717,1,1779⟩,⟨40992,2,217136⟩,⟨66752,1,125760⟩]
+theorem p327 : CoverBook.AtBlocks record.model prior327 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t327.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t327 (by exact fun _ h => h))
+def prior328 : List Block := [⟨18717,1,1779⟩,⟨65536,2,98304⟩,⟨140834,1,111283⟩]
+theorem p328 : CoverBook.AtBlocks record.model prior328 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t328.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t328 (by exact fun _ h => h))
+def prior329 : List Block := [⟨18717,1,1779⟩,⟨65536,2,98304⟩,⟨140896,1,123568⟩]
+theorem p329 : CoverBook.AtBlocks record.model prior329 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t329.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t329 (by exact fun _ h => h))
+def prior330 : List Block := [⟨18717,1,1779⟩,⟨65536,2,98304⟩,⟨172706,1,125427⟩]
+theorem p330 : CoverBook.AtBlocks record.model prior330 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t330.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t330 (by exact fun _ h => h))
+def prior331 : List Block := [⟨18717,1,1779⟩,⟨65536,2,98304⟩,⟨172768,1,113136⟩]
+theorem p331 : CoverBook.AtBlocks record.model prior331 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t331.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t331 (by exact fun _ h => h))
+def prior332 : List Block := [⟨18717,1,1779⟩,⟨65536,2,98304⟩,⟨173218,1,125811⟩]
+theorem p332 : CoverBook.AtBlocks record.model prior332 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t332.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t332 (by exact fun _ h => h))
+def prior333 : List Block := [⟨18717,1,1779⟩,⟨65536,2,98304⟩,⟨173280,1,113520⟩]
+theorem p333 : CoverBook.AtBlocks record.model prior333 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t333.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t333 (by exact fun _ h => h))
+def prior334 : List Block := [⟨18717,1,1779⟩,⟨66178,1,113091⟩,⟨172096,2,110592⟩]
+theorem p334 : CoverBook.AtBlocks record.model prior334 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t334.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t334 (by exact fun _ h => h))
+def prior335 : List Block := [⟨18717,1,1779⟩,⟨66240,1,125376⟩,⟨172034,2,122883⟩]
+theorem p335 : CoverBook.AtBlocks record.model prior335 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t335.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t335 (by exact fun _ h => h))
+def prior336 : List Block := [⟨18717,1,1779⟩,⟨66690,1,113475⟩,⟨172096,2,110592⟩]
+private def next336 : List Block := [⟨4640,1,3504⟩]
+theorem p336 : CoverBook.AtBlocks record.model prior336 := by
+  apply CoverBook.atBlocks_of_remainder (p:=(CoverBook.Pivot.site 5)) (next:=next336) (by unfold CoverBook.Pivot.valid; decide) (by decide +kernel)
+  exact (List.forall_mem_cons.mpr ⟨(FamilyAction.fromSubset (FamilyAction.comp SelfS2P1L38G1x2x4x8.act2 SelfS2P1L38G1x2x4x8.act8) (prior:=⟨4640,1,3504⟩::prior336) (dest:=prior34) (by decide +kernel) p34),(by simp)⟩)
+def prior337 : List Block := [⟨18717,1,1779⟩,⟨66752,1,125760⟩,⟨172034,2,122883⟩]
+theorem p337 : CoverBook.AtBlocks record.model prior337 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t337.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t337 (by exact fun _ h => h))
+def prior338 : List Block := [⟨24597,1,196671⟩,⟨32768,2,20480⟩,⟨197570,1,219395⟩]
+theorem p338 : CoverBook.AtBlocks record.model prior338 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT305To338.t338.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT305To338.t338 (by exact fun _ h => h))
+def prior339 : List Block := [⟨24597,1,196671⟩,⟨32768,2,20480⟩,⟨198466,1,217667⟩]
+theorem p339 : CoverBook.AtBlocks record.model prior339 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT339To370.t339.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT339To370.t339 (by exact fun _ h => h))
+def prior340 : List Block := [⟨24597,1,196671⟩,⟨32768,2,20480⟩,⟨198978,2,218819⟩]
+theorem p340 : CoverBook.AtBlocks record.model prior340 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT339To370.t340.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT339To370.t340 (by exact fun _ h => h))
+def prior341 : List Block := [⟨24597,1,196671⟩,⟨32768,2,20480⟩,⟨199362,1,221123⟩]
+theorem p341 : CoverBook.AtBlocks record.model prior341 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT339To370.t341.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT339To370.t341 (by exact fun _ h => h))
+def prior342 : List Block := [⟨24597,1,196671⟩,⟨32768,2,20480⟩,⟨199626,1,220943⟩]
+theorem p342 : CoverBook.AtBlocks record.model prior342 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT339To370.t342.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT339To370.t342 (by exact fun _ h => h))
+def prior343 : List Block := [⟨24597,1,196671⟩,⟨32768,2,20480⟩,⟨200138,1,220559⟩]
+theorem p343 : CoverBook.AtBlocks record.model prior343 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT339To370.t343.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT339To370.t343 (by exact fun _ h => h))
+def prior344 : List Block := [⟨24597,1,196671⟩,⟨33032,2,20684⟩,⟨198208,1,221824⟩]
+theorem p344 : CoverBook.AtBlocks record.model prior344 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT339To370.t344.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT339To370.t344 (by exact fun _ h => h))
+def prior345 : List Block := [⟨24597,1,196671⟩,⟨33032,2,20684⟩,⟨199362,1,221123⟩]
+theorem p345 : CoverBook.AtBlocks record.model prior345 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT339To370.t345.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT339To370.t345 (by exact fun _ h => h))
+def prior346 : List Block := [⟨24597,1,196671⟩,⟨33032,2,20684⟩,⟨199904,1,224624⟩]
+theorem p346 : CoverBook.AtBlocks record.model prior346 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT339To370.t346.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT339To370.t346 (by exact fun _ h => h))
+def prior347 : List Block := [⟨24597,1,196671⟩,⟨33032,2,20684⟩,⟨203842,1,219395⟩]
+theorem p347 : CoverBook.AtBlocks record.model prior347 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT339To370.t347.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT339To370.t347 (by exact fun _ h => h))
+def prior348 : List Block := [⟨24597,1,196671⟩,⟨33416,1,22988⟩,⟨198978,2,218819⟩]
+theorem p348 : CoverBook.AtBlocks record.model prior348 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT339To370.t348.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT339To370.t348 (by exact fun _ h => h))
+def prior349 : List Block := [⟨24597,1,196671⟩,⟨33928,1,23372⟩,⟨198978,2,218819⟩]
+theorem p349 : CoverBook.AtBlocks record.model prior349 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT339To370.t349.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT339To370.t349 (by exact fun _ h => h))
+def prior350 : List Block := [⟨24855,1,209148⟩,⟨33928,1,23372⟩,⟨67648,2,124416⟩]
+theorem p350 : CoverBook.AtBlocks record.model prior350 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT339To370.t350.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT339To370.t350 (by exact fun _ h => h))
+def prior351 : List Block := [⟨24855,1,209148⟩,⟨66696,1,101196⟩,⟨133184,2,189952⟩]
+theorem p351 : CoverBook.AtBlocks record.model prior351 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L38.ZEGT339To370.t351.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L38.ZEGT339To370.t351 (by exact fun _ h => h))
+end PolygonDissection.ExteriorPortWords.Search.HeavyS2P1L38.Grouped
+#print axioms PolygonDissection.ExteriorPortWords.Search.HeavyS2P1L38.Grouped.p351

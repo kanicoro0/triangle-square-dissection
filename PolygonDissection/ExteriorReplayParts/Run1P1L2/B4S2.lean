@@ -1,0 +1,9 @@
+import PolygonDissection.ExteriorReplayParts.Run1P1L2.Data
+
+namespace PolygonDissection.ExteriorPortWords.Search.Run1P1L2
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+theorem B4S2 : sliceCheck record.model record.weights (.cut 5) 4 2=true := by decide +kernel
+
+end PolygonDissection.ExteriorPortWords.Search.Run1P1L2

@@ -1,0 +1,11 @@
+import PolygonDissection.ExteriorHeavyParts.S1P4L2EvenComplete
+import PolygonDissection.ExteriorReplayParts.Run1P4L2.Data
+namespace PolygonDissection.ExteriorPortWords.Search.Run1P4L2
+
+theorem excluded {r : Record} (hr : r∈records) {m b}
+    (hm : lookup 1 r.profile r.layout=some m) (hb : b∈bansFor m) : ¬Candidate m b := by
+  obtain rfl : r=HeavyS1P4L2.record := List.mem_singleton.mp hr
+  obtain rfl := Option.some.inj (HeavyS1P4L2.model_eq.symm.trans hm)
+  exact HeavyS1P4L2.Even.no_candidate hb
+end PolygonDissection.ExteriorPortWords.Search.Run1P4L2
+#print axioms PolygonDissection.ExteriorPortWords.Search.Run1P4L2.excluded

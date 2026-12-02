@@ -1,0 +1,45 @@
+{
+  "import": "PolygonDissection",
+  "theorems": {
+    "PolygonDissection.DissectionTheorem.normalized": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PolygonDissection.DissectionTheorem.arbitraryScale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PolygonDissection.DissectionTheorem.equalArea": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PolygonDissection.InteriorConnectedTheorem.normalized": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PolygonDissection.InteriorConnectedTheorem.arbitraryScale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PolygonDissection.InteriorConnectedTheorem.equalArea": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PolygonDissection.InteriorScope.regularize_disconnected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "proof_source_files": 2551,
+  "proof_sources_sha256": "19de01b4d9a9ebb31d48498c17211e506c76c8a84e3638ea265a7179eab4c2b7",
+  "public_root_sha256": "648c29f2333b9a12d23940f71f4671ea8269e8c7eee5347e72b1273b5a68eea3"
+}

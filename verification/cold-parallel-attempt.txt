@@ -1,0 +1,381 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+Linux x86_64
+                              INTEL(R) XEON(R) PLATINUM 8573C
+200000 100000
+8589934592
+v24.22.3
+Python 3.12.14
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+plausible 77e08eddc486491d7b9e470926b3dbe50319451a
+LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c
+importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+proofwidgets c4919189477c3221e6a204008998b0d724f49904
+aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884
+Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+batteries f5d04a9c4973d401c8c92500711518f7c656f034
+Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0
+Project .lake/build absent before build.
+2026-12-02T12:21:16Z
+✔ [6652/6991] Built PolygonDissection.CornerSlots
+✔ [6653/6994] Built PolygonDissection.LeafPairTransport
+ℹ [6654/6994] Built PolygonDissection.ExteriorPortWords
+info: ././././PolygonDissection/ExteriorPortWords.lean:110:0: 'PolygonDissection.ExteriorPortWords.outer_cover' depends on axioms: [propext, Quot.sound]
+✔ [6655/6994] Built PolygonDissection.LeafSlotPairing
+✔ [6656/6994] Built PolygonDissection.LeafCountCore
+✔ [6657/6994] Built PolygonDissection.ProblemStatement
+ℹ [6658/6994] Built PolygonDissection.ExteriorProfileCover
+info: ././././PolygonDissection/ExteriorProfileCover.lean:119:0: 'PolygonDissection.ExteriorPortWords.checkedRotations_cover' depends on axioms: [propext]
+⚠ [6659/6994] Built PolygonDissection.ReducedIncidence
+warning: ././././PolygonDissection/ReducedIncidence.lean:30:0: automatically included section variable(s) unused in theorem 'PolygonDissection.ReducedIncidence.delta_root':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././PolygonDissection/ReducedIncidence.lean:42:0: automatically included section variable(s) unused in theorem 'PolygonDissection.ReducedIncidence.boundary_single':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././PolygonDissection/ReducedIncidence.lean:55:0: automatically included section variable(s) unused in theorem 'PolygonDissection.ReducedIncidence.boundary_apply':
+  [Fintype V]
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././PolygonDissection/ReducedIncidence.lean:186:0: automatically included section variable(s) unused in theorem 'PolygonDissection.ReducedIncidence.extendZero_root':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././PolygonDissection/ReducedIncidence.lean:189:0: automatically included section variable(s) unused in theorem 'PolygonDissection.ReducedIncidence.extendZero_nonroot':
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././PolygonDissection/ReducedIncidence.lean:204:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././PolygonDissection/ReducedIncidence.lean:206:0: automatically included section variable(s) unused in theorem 'PolygonDissection.ReducedIncidence.potential_injective':
+  [Fintype E]
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [DecidableEq E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././PolygonDissection/ReducedIncidence.lean:242:0: automatically included section variable(s) unused in theorem 'PolygonDissection.ReducedIncidence.potential_injective_of_constant':
+  [Fintype E]
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [DecidableEq E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [6660/6994] Built PolygonDissection.ProblemNormalization
+✔ [6661/6994] Built PolygonDissection.LeafComponentCount
+✔ [6662/6994] Built PolygonDissection.ProblemNormalizationTransport
+✔ [6663/6994] Built PolygonDissection.LeafRigidCorners
+✔ [6664/7006] Built PolygonDissection.LeafTrueEdges
+ℹ [6665/7014] Built PolygonDissection.GeometricSubdivision
+info: ././././PolygonDissection/GeometricSubdivision.lean:123:0: 'PolygonDissection.GeometricSubdivision.exists_consecutive_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/GeometricSubdivision.lean:124:0: 'PolygonDissection.GeometricSubdivision.consecutive_interiors_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/GeometricSubdivision.lean:126:0: 'PolygonDissection.GeometricSubdivision.affine_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/GeometricSubdivision.lean:127:0: 'PolygonDissection.GeometricSubdivision.finite_edge_parameters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/GeometricSubdivision.lean:128:0: 'PolygonDissection.GeometricSubdivision.edge_subdivision_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/GeometricSubdivision.lean:130:0: 'PolygonDissection.GeometricSubdivision.plane_edge_subdivision_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/GeometricSubdivision.lean:132:0: 'PolygonDissection.GeometricSubdivision.consecutive_cell_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6666/7016] Built PolygonDissection.LocalPolygonGeometry
+info: ././././PolygonDissection/LocalPolygonGeometry.lean:196:0: 'PolygonDissection.LocalPolygonGeometry.edgeSet_isCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/LocalPolygonGeometry.lean:197:0: 'PolygonDissection.LocalPolygonGeometry.edgeSet_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/LocalPolygonGeometry.lean:198:0: 'PolygonDissection.LocalPolygonGeometry.finite_closed_localization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/LocalPolygonGeometry.lean:199:0: 'PolygonDissection.LocalPolygonGeometry.finite_edges_localization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/LocalPolygonGeometry.lean:201:0: 'PolygonDissection.LocalPolygonGeometry.unique_interior_owner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/LocalPolygonGeometry.lean:203:0: 'PolygonDissection.LocalPolygonGeometry.local_ownership_from_boundary_edges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/LocalPolygonGeometry.lean:205:0: 'PolygonDissection.LocalPolygonGeometry.vertex_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/LocalPolygonGeometry.lean:206:0: 'PolygonDissection.LocalPolygonGeometry.local_boundary_at_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/LocalPolygonGeometry.lean:208:0: 'PolygonDissection.LocalPolygonGeometry.local_boundary_off_vertices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6667/7016] Built PolygonDissection.ExactEdgeSubdivision
+info: ././././PolygonDissection/ExactEdgeSubdivision.lean:93:0: 'PolygonDissection.ExactEdgeSubdivision.exact_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/ExactEdgeSubdivision.lean:95:0: 'PolygonDissection.ExactEdgeSubdivision.plane_exact_parameters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/ExactEdgeSubdivision.lean:97:0: 'PolygonDissection.ExactEdgeSubdivision.closed_cell_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/ExactEdgeSubdivision.lean:99:0: 'PolygonDissection.ExactEdgeSubdivision.plane_subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/ExactEdgeSubdivision.lean:101:0: 'PolygonDissection.ExactEdgeSubdivision.plane_subdivision_no_interior_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [6668/7016] Built PolygonDissection.FiniteClosedCover
+ℹ [6669/7020] Built PolygonDissection.LocalSectors
+info: ././././PolygonDissection/LocalSectors.lean:98:0: 'PolygonDissection.LocalSectors.inner_preconnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/LocalSectors.lean:100:0: 'PolygonDissection.LocalSectors.outer_preconnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/LocalSectors.lean:102:0: 'PolygonDissection.LocalSectors.inner_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/LocalSectors.lean:104:0: 'PolygonDissection.LocalSectors.outer_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/LocalSectors.lean:106:0: 'PolygonDissection.LocalSectors.sides_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/LocalSectors.lean:108:0: 'PolygonDissection.LocalSectors.sides_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/LocalSectors.lean:110:0: 'PolygonDissection.LocalSectors.rays_in_inner_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/LocalSectors.lean:112:0: 'PolygonDissection.LocalSectors.rays_in_outer_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/LocalSectors.lean:114:0: 'PolygonDissection.LocalSectors.local_sides_of_normalized_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6670/7028] Built PolygonDissection.RegularClosedFromSectors
+info: ././././PolygonDissection/RegularClosedFromSectors.lean:114:0: 'PolygonDissection.RegularClosedFromSectors.side_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/RegularClosedFromSectors.lean:116:0: 'PolygonDissection.RegularClosedFromSectors.trace_open_of_local_sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/RegularClosedFromSectors.lean:118:0: 'PolygonDissection.RegularClosedFromSectors.regular_closed_of_trace_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/RegularClosedFromSectors.lean:120:0: 'PolygonDissection.RegularClosedFromSectors.regular_closed_of_local_sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/RegularClosedFromSectors.lean:122:0: 'PolygonDissection.RegularClosedFromSectors.local_sides_prevent_boundary_intrusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [6671/7028] Built PolygonDissection.RayParityAlgebra
+ℹ [6672/7028] Built PolygonDissection.AffineSectorTransport
+info: ././././PolygonDissection/AffineSectorTransport.lean:209:0: 'PolygonDissection.AffineSectorTransport.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/AffineSectorTransport.lean:211:0: 'PolygonDissection.AffineSectorTransport.perpendicular_det_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/AffineSectorTransport.lean:213:0: 'PolygonDissection.AffineSectorTransport.transport_two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/AffineSectorTransport.lean:215:0: 'PolygonDissection.AffineSectorTransport.straight_local_sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/AffineSectorTransport.lean:217:0: 'PolygonDissection.AffineSectorTransport.affine_edgePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/AffineSectorTransport.lean:219:0: 'PolygonDissection.AffineSectorTransport.affine_image_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/AffineSectorTransport.lean:221:0: 'PolygonDissection.AffineSectorTransport.box_eq_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/AffineSectorTransport.lean:223:0: 'PolygonDissection.AffineSectorTransport.standard_segments_in_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/AffineSectorTransport.lean:225:0: 'PolygonDissection.AffineSectorTransport.independent_segments_local_sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6673/7030] Built PolygonDissection.PolygonBoundaryConnected
+info: ././././PolygonDissection/PolygonBoundaryConnected.lean:53:0: 'PolygonDissection.PolygonBoundaryConnected.right_endpoint_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/PolygonBoundaryConnected.lean:55:0: 'PolygonDissection.PolygonBoundaryConnected.edge_preconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/PolygonBoundaryConnected.lean:57:0: 'PolygonDissection.PolygonBoundaryConnected.chain_preconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/PolygonBoundaryConnected.lean:59:0: 'PolygonDissection.PolygonBoundaryConnected.boundary_preconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/PolygonBoundaryConnected.lean:61:0: 'PolygonDissection.PolygonBoundaryConnected.compact_interior_ne_univ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6674/7030] Built PolygonDissection.LineBoundaryTransport
+info: ././././PolygonDissection/LineBoundaryTransport.lean:145:0: 'PolygonDissection.LineBoundaryTransport.horizontal_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/LineBoundaryTransport.lean:147:0: 'PolygonDissection.LineBoundaryTransport.edge_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/LineBoundaryTransport.lean:149:0: 'PolygonDissection.LineBoundaryTransport.horizontal_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/LineBoundaryTransport.lean:151:0: 'PolygonDissection.LineBoundaryTransport.interval_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/LineBoundaryTransport.lean:153:0: 'PolygonDissection.LineBoundaryTransport.line_interval_local_sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/LineBoundaryTransport.lean:155:0: 'PolygonDissection.LineBoundaryTransport.interior_edge_local_sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6675/7033] Built PolygonDissection.ExteriorProfileData
+info: ././././PolygonDissection/ExteriorProfileData.lean:209:0: 'PolygonDissection.ExteriorPortWords.triangle_covered' depends on axioms: [propext]
+info: ././././PolygonDissection/ExteriorProfileData.lean:210:0: 'PolygonDissection.ExteriorPortWords.square_covered' depends on axioms: [propext]
+info: ././././PolygonDissection/ExteriorProfileData.lean:211:0: 'PolygonDissection.ExteriorPortWords.recorded_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6676/7033] Built PolygonDissection.TwoSegmentLocalSides
+info: ././././PolygonDissection/TwoSegmentLocalSides.lean:84:0: 'PolygonDissection.TwoSegmentLocalSides.two_segments_local_sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6677/7041] Built PolygonDissection.ExteriorRunModels
+info: ././././PolygonDissection/ExteriorRunModels.lean:141:0: 'PolygonDissection.ExteriorPortWords.model_cover' depends on axioms: [propext, Quot.sound]
+✔ [6678/7041] Built PolygonDissection.TargetCornerOwnership
+ℹ [6679/7041] Built PolygonDissection.ExteriorFiniteSearch
+info: ././././PolygonDissection/ExteriorFiniteSearch.lean:155:0: 'PolygonDissection.ExteriorPortWords.Search.coverCheck_sound' depends on axioms: [propext, Quot.sound]
+info: ././././PolygonDissection/ExteriorFiniteSearch.lean:156:0: 'PolygonDissection.ExteriorPortWords.Search.pairCheck_sound' depends on axioms: [propext, Quot.sound]
+⚠ [6680/7041] Built PolygonDissection.FiniteCycleOrder
+warning: ././././PolygonDissection/FiniteCycleOrder.lean:13:0: automatically included section variable(s) unused in theorem 'PolygonDissection.FiniteCycleOrder.cycle_of_iterates':
+  [Finite X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././PolygonDissection/FiniteCycleOrder.lean:35:0: automatically included section variable(s) unused in theorem 'PolygonDissection.FiniteCycleOrder.orbitMap_bijective':
+  [Finite X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [6681/7043] Built PolygonDissection.ExteriorFiniteCheck
+info: ././././PolygonDissection/ExteriorFiniteCheck.lean:123:0: 'PolygonDissection.ExteriorPortWords.Search.refute' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6682/7043] Built PolygonDissection.SimplePolygonLocal
+info: ././././PolygonDissection/SimplePolygonLocal.lean:202:0: 'PolygonDissection.SimplePolygonLocal.edgeSet_eq_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/SimplePolygonLocal.lean:204:0: 'PolygonDissection.SimplePolygonLocal.rotate_eq_next' depends on axioms: [propext, Quot.sound]
+info: ././././PolygonDissection/SimplePolygonLocal.lean:206:0: 'PolygonDissection.SimplePolygonLocal.next_ne_self' depends on axioms: [propext, Quot.sound]
+info: ././././PolygonDissection/SimplePolygonLocal.lean:208:0: 'PolygonDissection.SimplePolygonLocal.next_next_ne_self' depends on axioms: [propext, Quot.sound]
+info: ././././PolygonDissection/SimplePolygonLocal.lean:210:0: 'PolygonDissection.SimplePolygonLocal.simple_boundary_preconnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/SimplePolygonLocal.lean:212:0: 'PolygonDissection.SimplePolygonLocal.simple_boundary_local_sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/SimplePolygonLocal.lean:214:0: 'PolygonDissection.SimplePolygonLocal.simple_polygon_regular_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/SimplePolygonLocal.lean:216:0: 'PolygonDissection.SimplePolygonLocal.simple_polygon_no_intrusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/SimplePolygonLocal.lean:218:0: 'PolygonDissection.SimplePolygonLocal.simple_polygon_intersection_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/SimplePolygonLocal.lean:219:0: 'PolygonDissection.SimplePolygonLocal.family_no_intrusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6683/7043] Built PolygonDissection.ExteriorProfile173
+info: ././././PolygonDissection/ExteriorProfile173.lean:19:0: 'PolygonDissection.ExteriorPortWords.Search.Example173.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6684/7043] Built PolygonDissection.ExteriorRows
+info: ././././PolygonDissection/ExteriorRows.lean:126:0: 'PolygonDissection.ExteriorPortWords.Search.metric_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/ExteriorRows.lean:127:0: 'PolygonDissection.ExteriorPortWords.Search.siteLaw_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6685/7043] Built PolygonDissection.ExteriorWitnessOrder
+info: ././././PolygonDissection/ExteriorWitnessOrder.lean:177:0: 'PolygonDissection.ExteriorPortWords.Search.cover_of_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/ExteriorWitnessOrder.lean:179:0: 'PolygonDissection.ExteriorPortWords.Search.pairing_of_involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6686/7043] Built PolygonDissection.ExteriorKernelFamily
+info: ././././PolygonDissection/ExteriorKernelFamily.lean:43:0: 'PolygonDissection.ExteriorPortWords.Search.record_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6687/7043] Built PolygonDissection.ExteriorLetterCover
+info: ././././PolygonDissection/ExteriorLetterCover.lean:82:0: 'PolygonDissection.ExteriorPortWords.triangle_letter_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6688/7043] Built PolygonDissection.ExteriorReplays.ZeroProfile1
+info: ././././PolygonDissection/ExteriorReplays/ZeroProfile1.lean:19:0: 'PolygonDissection.ExteriorPortWords.Search.Example1.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6689/7043] Built PolygonDissection.ExteriorPartitionFacts
+info: ././././PolygonDissection/ExteriorPartitionFacts.lean:62:0: 'PolygonDissection.ExteriorPortWords.Search.Renamed.actual_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6690/7043] Built PolygonDissection.Noncrossing
+info: ././././PolygonDissection/Noncrossing.lean:290:0: 'PolygonDissection.Noncrossing.small_segment_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/Noncrossing.lean:292:0: 'PolygonDissection.Noncrossing.straight_box_excludes_both_sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/Noncrossing.lean:294:0: 'PolygonDissection.Noncrossing.normalized_transverse_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/Noncrossing.lean:296:0: 'PolygonDissection.Noncrossing.no_transverse_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/Noncrossing.lean:298:0: 'PolygonDissection.Noncrossing.simple_polygon_boundary_non_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6691/7043] Built PolygonDissection.ExteriorMatchingOrder
+info: ././././PolygonDissection/ExteriorMatchingOrder.lean:106:0: 'PolygonDissection.ExteriorPortWords.Search.pairing_reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6692/7043] Built PolygonDissection.ExteriorComponentBlock
+warning: ././././PolygonDissection/ExteriorComponentBlock.lean:15:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: ././././PolygonDissection/ExteriorComponentBlock.lean:64:0: 'PolygonDissection.ExteriorPortWords.Search.blockAt_of_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6693/7043] Built PolygonDissection.ExteriorReplays.Zero12x13
+info: ././././PolygonDissection/ExteriorReplays/Zero12x13.lean:27:0: 'PolygonDissection.ExteriorPortWords.Search.Zero12x13.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6694/7043] Built PolygonDissection.ExteriorReplays.Zero12x12
+info: ././././PolygonDissection/ExteriorReplays/Zero12x12.lean:27:0: 'PolygonDissection.ExteriorPortWords.Search.Zero12x12.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6695/7043] Built PolygonDissection.ExteriorReplays.Zero12x11
+info: ././././PolygonDissection/ExteriorReplays/Zero12x11.lean:27:0: 'PolygonDissection.ExteriorPortWords.Search.Zero12x11.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6696/7043] Built PolygonDissection.ExteriorReplays.Zero12x10
+info: ././././PolygonDissection/ExteriorReplays/Zero12x10.lean:27:0: 'PolygonDissection.ExteriorPortWords.Search.Zero12x10.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6697/7043] Built PolygonDissection.ExteriorReplays.Zero12x09
+info: ././././PolygonDissection/ExteriorReplays/Zero12x09.lean:27:0: 'PolygonDissection.ExteriorPortWords.Search.Zero12x09.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6698/7043] Built PolygonDissection.ExteriorReplays.Zero12x08
+info: ././././PolygonDissection/ExteriorReplays/Zero12x08.lean:27:0: 'PolygonDissection.ExteriorPortWords.Search.Zero12x08.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6699/7043] Built PolygonDissection.ExteriorReplays.Zero12x06
+info: ././././PolygonDissection/ExteriorReplays/Zero12x06.lean:27:0: 'PolygonDissection.ExteriorPortWords.Search.Zero12x06.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6700/7043] Built PolygonDissection.ExteriorReplays.Zero12x07
+info: ././././PolygonDissection/ExteriorReplays/Zero12x07.lean:27:0: 'PolygonDissection.ExteriorPortWords.Search.Zero12x07.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6701/7043] Built PolygonDissection.ExteriorReplays.Zero12x05
+info: ././././PolygonDissection/ExteriorReplays/Zero12x05.lean:27:0: 'PolygonDissection.ExteriorPortWords.Search.Zero12x05.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6702/7043] Built PolygonDissection.ExteriorReplays.Zero12x04
+info: ././././PolygonDissection/ExteriorReplays/Zero12x04.lean:27:0: 'PolygonDissection.ExteriorPortWords.Search.Zero12x04.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6703/7043] Built PolygonDissection.ExteriorReplays.Zero12x03
+info: ././././PolygonDissection/ExteriorReplays/Zero12x03.lean:27:0: 'PolygonDissection.ExteriorPortWords.Search.Zero12x03.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6704/7043] Built PolygonDissection.ExteriorReplays.Zero12x02
+info: ././././PolygonDissection/ExteriorReplays/Zero12x02.lean:27:0: 'PolygonDissection.ExteriorPortWords.Search.Zero12x02.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6705/7043] Built PolygonDissection.ExteriorReplays.Zero12x00
+info: ././././PolygonDissection/ExteriorReplays/Zero12x00.lean:27:0: 'PolygonDissection.ExteriorPortWords.Search.Zero12x00.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6706/7043] Built PolygonDissection.ExteriorReplays.Zero12x01
+info: ././././PolygonDissection/ExteriorReplays/Zero12x01.lean:27:0: 'PolygonDissection.ExteriorPortWords.Search.Zero12x01.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [6707/7043] Built PolygonDissection.ExteriorVerifiedIndex
+ℹ [6708/7043] Built PolygonDissection.ExteriorSparseReplay
+info: ././././PolygonDissection/ExteriorSparseReplay.lean:63:0: 'PolygonDissection.ExteriorPortWords.Search.sparse_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6709/7043] Built PolygonDissection.ExteriorSquareLetters
+info: ././././PolygonDissection/ExteriorSquareLetters.lean:120:0: 'PolygonDissection.ExteriorPortWords.square_letter_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6710/7043] Built PolygonDissection.ExteriorMappedPartition
+info: ././././PolygonDissection/ExteriorMappedPartition.lean:84:0: 'PolygonDissection.ExteriorPortWords.Search.Renamed.BlockMap.cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [6711/7043] Built PolygonDissection.ExteriorAdmittedBlock
+warning: ././././PolygonDissection/ExteriorAdmittedBlock.lean:21:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: ././././PolygonDissection/ExteriorAdmittedBlock.lean:44:0: 'PolygonDissection.ExteriorPortWords.Search.Renamed.read_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6712/7043] Built PolygonDissection.ExteriorMatchedParity
+info: ././././PolygonDissection/ExteriorMatchedParity.lean:92:0: 'PolygonDissection.ExteriorPortWords.Search.MatchedParity.internal' depends on axioms: [propext, Quot.sound]
+info: ././././PolygonDissection/ExteriorMatchedParity.lean:93:0: 'PolygonDissection.ExteriorPortWords.Search.MatchedParity.cut_pair' depends on axioms: [propext, Quot.sound]
+ℹ [6713/7043] Built PolygonDissection.CommonEdgeOwners
+info: ././././PolygonDissection/CommonEdgeOwners.lean:163:0: 'PolygonDissection.CommonEdgeOwners.exterior_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PolygonDissection/CommonEdgeOwners.lean:164:0: 'PolygonDissection.CommonEdgeOwners.exactly_two_at_common_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ././././PolygonDissection/CommonEdgeOwners.lean:166:0: 'PolygonDissection.CommonEdgeOwners.withExterior_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6714/7043] Built PolygonDissection.ExteriorReplays.Zero13x06
+info: ././././PolygonDissection/ExteriorReplays/Zero13x06.lean:27:0: 'PolygonDissection.ExteriorPortWords.Search.Zero13x06.excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [6715/7043] Building PolygonDissection.ExteriorReplays.Zero13x07
+trace: .> LEAN_PATH=././.lake/packages/Cli/.lake/build/lib/lean:././.lake/packages/batteries/.lake/build/lib/lean:././.lake/packages/Qq/.lake/build/lib/lean:././.lake/packages/aesop/.lake/build/lib/lean:././.lake/packages/proofwidgets/.lake/build/lib/lean:././.lake/packages/importGraph/.lake/build/lib/lean:././.lake/packages/LeanSearchClient/.lake/build/lib/lean:././.lake/packages/plausible/.lake/build/lib/lean:././.lake/packages/mathlib/.lake/build/lib/lean:././.lake/build/lib/lean <toolchain>/bin/lean -s 65536 ././././PolygonDissection/ExteriorReplays/Zero13x07.lean -R ./././. -o ././.lake/build/lib/lean/PolygonDissection/ExteriorReplays/Zero13x07.olean -i ././.lake/build/lib/lean/PolygonDissection/ExteriorReplays/Zero13x07.ilean -c ././.lake/build/ir/PolygonDissection/ExteriorReplays/Zero13x07.c --json
+error: Lean exited with code 137
+
+Lean exit 137 in Zero13x07. Container oom_kill counter rose from 19 to 20.
+The owning Lake process group was stopped after that failure (exit 143).

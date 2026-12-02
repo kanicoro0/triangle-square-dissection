@@ -1,0 +1,44 @@
+{
+  "small": {
+    "blocks": 14,
+    "covers": 2,
+    "table": [
+      {
+        "cover": 1,
+        "ban": "half",
+        "pairings": 4,
+        "weight": 1
+      },
+      {
+        "cover": 2,
+        "ban": "half",
+        "pairings": 4,
+        "weight": 1
+      },
+      {
+        "cover": 1,
+        "ban": "anchor",
+        "pairings": 4,
+        "weight": 2
+      },
+      {
+        "cover": 2,
+        "ban": "anchor",
+        "pairings": 4,
+        "weight": 3
+      }
+    ],
+    "cutPairings": 0
+  },
+  "heavy": {
+    "blocks": 146,
+    "rootPivotChoices": 18,
+    "positivePivotChoices": [
+      [
+        4128,
+        2,
+        3120
+      ]
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+import PolygonDissection.ExteriorHeavyParts.PullS1P1L12K4
+import PolygonDissection.ExteriorHeavyParts.PullS1P1L12K8
+import PolygonDissection.ExteriorHeavyParts.S1P1L12Data
+import PolygonDissection.ExteriorHeavyParts.S1P1L12O0To72
+import PolygonDissection.ExteriorPartitionRows
+namespace PolygonDissection.ExteriorPortWords.Search.HeavyS1P1L12.Flat.Chunk24
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+def rows : List (List Block) := [[⟨16672,2,10480⟩,⟨648,1,1484⟩,⟨15447,1,11580⟩],[⟨16384,2,10240⟩,⟨936,1,1340⟩,⟨15447,1,11580⟩],[⟨672,1,1520⟩,⟨16648,2,10444⟩,⟨15447,1,11580⟩],[⟨288,2,240⟩,⟨17032,1,11724⟩,⟨15447,1,11580⟩],[⟨16384,2,10240⟩,⟨672,1,1520⟩,⟨258,2,195⟩,⟨15453,1,11571⟩],[⟨17056,1,11760⟩,⟨258,2,195⟩,⟨15453,1,11571⟩],[⟨16384,2,10240⟩,⟨288,2,240⟩,⟨642,1,1475⟩,⟨15453,1,11571⟩],[⟨16672,2,10480⟩,⟨642,1,1475⟩,⟨15453,1,11571⟩],[⟨16384,2,10240⟩,⟨930,1,1331⟩,⟨15453,1,11571⟩],[⟨672,1,1520⟩,⟨16642,2,10435⟩,⟨15453,1,11571⟩],[⟨288,2,240⟩,⟨17026,1,11715⟩,⟨15453,1,11571⟩],[⟨16384,2,10240⟩,⟨648,1,1484⟩,⟨258,2,195⟩,⟨15477,1,11535⟩]]
+private def partitions : List (RejectedPartition record.model) := [⟨HeavyS1P1L12.O0To72.c24,HeavyS1P1L12.O0To72.rejects _ (by decide +kernel)⟩,⟨HeavyS1P1L12.O0To72.c25,HeavyS1P1L12.O0To72.rejects _ (by decide +kernel)⟩,(PullS1P1L12K4.spec.pull (PullS1P1L12K8.spec.pull ⟨HeavyS1P1L12.O0To72.c24,HeavyS1P1L12.O0To72.rejects _ (by decide +kernel)⟩)),(PullS1P1L12K4.spec.pull (PullS1P1L12K8.spec.pull ⟨HeavyS1P1L12.O0To72.c22,HeavyS1P1L12.O0To72.rejects _ (by decide +kernel)⟩)),(PullS1P1L12K8.spec.pull (PullS1P1L12K4.spec.pull ⟨HeavyS1P1L12.O0To72.c21,HeavyS1P1L12.O0To72.rejects _ (by decide +kernel)⟩)),(PullS1P1L12K8.spec.pull (PullS1P1L12K4.spec.pull ⟨HeavyS1P1L12.O0To72.c22,HeavyS1P1L12.O0To72.rejects _ (by decide +kernel)⟩)),(PullS1P1L12K8.spec.pull (PullS1P1L12K8.spec.pull ⟨HeavyS1P1L12.O0To72.c21,HeavyS1P1L12.O0To72.rejects _ (by decide +kernel)⟩)),(PullS1P1L12K8.spec.pull (PullS1P1L12K4.spec.pull ⟨HeavyS1P1L12.O0To72.c24,HeavyS1P1L12.O0To72.rejects _ (by decide +kernel)⟩)),(PullS1P1L12K8.spec.pull (PullS1P1L12K8.spec.pull ⟨HeavyS1P1L12.O0To72.c25,HeavyS1P1L12.O0To72.rejects _ (by decide +kernel)⟩)),(PullS1P1L12K8.spec.pull (PullS1P1L12K8.spec.pull ⟨HeavyS1P1L12.O0To72.c24,HeavyS1P1L12.O0To72.rejects _ (by decide +kernel)⟩)),(PullS1P1L12K8.spec.pull (PullS1P1L12K8.spec.pull ⟨HeavyS1P1L12.O0To72.c22,HeavyS1P1L12.O0To72.rejects _ (by decide +kernel)⟩)),(PullS1P1L12K8.spec.pull ⟨HeavyS1P1L12.O0To72.c21,HeavyS1P1L12.O0To72.rejects _ (by decide +kernel)⟩)]
+theorem rejects : OddDual.Rejects record.model rows :=
+  RejectedPartition.rejects_of_rows partitions (by decide +kernel)
+end PolygonDissection.ExteriorPortWords.Search.HeavyS1P1L12.Flat.Chunk24
+#print axioms PolygonDissection.ExteriorPortWords.Search.HeavyS1P1L12.Flat.Chunk24.rejects

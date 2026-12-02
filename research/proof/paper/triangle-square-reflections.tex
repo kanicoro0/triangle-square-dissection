@@ -1,0 +1,501 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array,tabularx}
+\usepackage[margin=26mm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}\usepackage{xurl}\hypersetup{pdftitle={Triangle-square dissection with reflections: a formal proof of the four-piece lower bound},pdfsubject={Research report and companion Lean artifact, v1.0.0},pdfkeywords={polygon dissection, reflections, Lean, finite certificates}}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,keepspaces=true}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\intt}{\operatorname{int}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\artifact}{https://github.com/kanicoro0/triangle-square-dissection}
+\newcommand{\repo}{\artifact/blob/v1.0.0}
+\newcommand{\releasepage}{\artifact/releases/tag/v1.0.0}
+\newcommand{\src}[2]{\href{\repo/PolygonDissection/#1.lean}{\nolinkurl{#2}}}
+\newcommand{\claimsource}[2]{\par\smallskip\noindent{\small\textit{Formal source:} \src{#1}{#2}.}\par\smallskip}
+\newcommand{\Candidate}{\mathsf{Candidate}}
+\newcommand{\siteLaw}{\mathsf{SiteLaw}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Triangle--square dissection with reflections:\\a formal proof of the four-piece lower bound}
+% This title-block credit identifies the research coordinator, not a claim of
+% independent human authorship of the mathematical proof.
+\author{\normalsize AI-generated research report\\[.4ex]
+\normalsize Research initiated and coordinated by Kaito Ariga (k.a.256)\\
+\small Independent researcher\\
+\small \href{mailto:ka2pow8@gmail.com}{\texttt{ka2pow8@gmail.com}}}
+\date{v1.0.0 (2026) --- research report for mathematical review}
+\begin{document}
+\maketitle
+\begin{abstract}
+The accompanying Lean development proves that an equilateral triangle and a square of equal positive area cannot have a common dissection into at most three compact polygonal pieces with connected interiors, even allowing reflections. There is no bound on the number of sides. The classical four-piece construction therefore remains optimal in this class. The proof reduces to simple polygons, then uses the actual edge and corner correspondences in both placements to obtain a bounded collection of finite models. Arbitrarily many ordinary bends are eliminated from the model by exact-overlap transport and component invariants. Certified finite exclusions force a half-turn equation, an anchored phase equation, and connectivity of the direction groups. These imply rational-angle controls sufficient for an algebraic projected-area obstruction. The full nonexistence theorem, including the geometric reduction and the finite exclusions, is formalized in Lean 4. We describe the proof, the certificate semantics, and the reproducible formal artifact. Point-connected pieces with disconnected interiors, and arbitrary disconnected pieces, remain outside the proved nonexistence theorem.
+\end{abstract}
+
+\section*{Research attribution and AI involvement}
+This research was initiated and directed by Kaito Ariga. The mathematical
+exploration, development of the proof, Lean formalization, and preparation
+of the manuscript were carried out predominantly using AI systems,
+including ChatGPT and Codex. The title-block credit identifies the human
+research coordinator and does not claim personal authorship of the
+mathematical proof. The human contributor has not yet independently
+verified or fully understood the mathematical argument. The formal
+verification records are provided for independent examination. This work
+is presented for mathematical review rather than as a human-verified
+proof. The conventional first-person plural in the exposition does not
+assert independent human authorship.
+
+\noindent\emph{License.} The original manuscript and figures are licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} within the rights available to license. The associated code is covered by the \href{\repo/LICENSE.md}{artifact license terms}.
+
+\section{Statement and proof strategy}
+Demaine, Kamata and Uehara proved the optimality of Dudeney's four-piece construction when turning pieces over is forbidden \cite{DKU}. They explicitly left the reflection-permitting case open. Earlier convex-piece lower bounds include \cite{DLS,Nishimura}. We address the reflection-permitting problem without a convexity assumption. Our use of vertex and edge correspondences builds on the matching-diagram approach of \cite{DKU}; the finite reduction and the final contradiction below have different proof contracts.
+
+\begin{definition}[Common dissection]
+Let $T,S\subset\R^2$ be closed target regions. A dissection of size $n$ consists of compact sets $P_i$ with nonempty interiors and boundaries that are finite unions of closed segments, and Euclidean isometries $f_i$, such that
+\[
+ T=\bigcup_{i=1}^nP_i,\qquad S=\bigcup_{i=1}^nf_i(P_i),
+\]
+with pairwise disjoint interiors in each placement. The closed pieces may intersect; for regular-closed pieces all intersections lie in shared boundaries. The definition initially also permits zero-width appendages of nonregular pieces. In the connected-interior class, both $P_i$ and $\intt P_i$ are connected. In the simple class, the boundary of each $P_i$ is a single finite embedded polygonal cycle. Redundant collinear vertices are allowed in the latter representation.
+\end{definition}
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Let $T$ be a closed nondegenerate equilateral triangular region and $S$ a closed square of equal Lebesgue area. Every common dissection into connected-interior polygonal pieces has at least four pieces. Each isometry may preserve or reverse orientation. The same lower bound holds in the simple class.
+\end{theorem}
+The two conclusions are exported as\par\noindent\src{InteriorConnectedTheorem}{InteriorConnectedTheorem.equalArea} and\par\noindent\src{DissectionTheorem}{DissectionTheorem.equalArea}. The formal artifact proves the lower bound; the classical four-piece construction, shown in Figure 1 of \cite{DKU}, supplies the upper bound from the literature. We do not claim a new formal verification of that construction.
+
+A point connection alone does not make the interior connected. In particular we do not silently identify the broad closed-set reading of ``connected polygonal region'' with our connected-interior predicate. For regular-closed pieces the internal faces of the graph of all boundaries correspond exactly to the connected components of the interiors: the complement of the graph inside the target is the disjoint union of those interiors. This explains the connected-interior interpretation of the one-face-per-piece convention in \cite[Section 2]{DKU}. The present theorem does not depend on extending their simplicity reduction to a broader reflected-dissection convention.
+
+\paragraph{Proof structure.} Normalize the square to side one and reduce to simple pieces. An angular and Euler budget limits the total number of genuine flat passes to two. The remaining unmatched true edges form a finite profile, although the underlying polygons have no side-count bound. Charge balance and a mod-two cycle-space argument constrain its endpoint partition. A finite checker forces three directional events on the \emph{same} actual pairing. The resulting phase equations imply the field condition in Section~\ref{sec:area}, contradicting the normalized side length. Sections~\ref{sec:scope}--\ref{sec:area} present the principal mathematics; Appendices~\ref{app:profiles}--\ref{app:replay} give the explicit model, coverage argument and formal source map. The proof uses checked local-geometric readout theorems and certified computation; it is not a claim of an enumeration-free proof or an independent handwritten reconstruction of every formal lemma.
+
+\section{Normalization and simplicity}\label{sec:scope}
+Apply independent isometries to the two targets, then a common positive scaling. Conjugate the piece motions accordingly. We may work with
+\[
+ S=[0,1]^2,\quad T=\operatorname{conv}\{(0,0),(a,0),(a/2,\sqrt3 a/2)\},
+ \qquad a=2/\sqrt[4]{3}.
+\]
+Here $3/2<a<2$ and $a>\sqrt2$. Each piece has diameter at most $\sqrt2$, because its image lies in $S$. The three vertices of $T$ must therefore be owned by distinct pieces. If there are at most three pieces, there are exactly three, each containing its own triangular vertex and neither of the others. A vertex cannot belong to two owners: each owner can cover at most one of the three vertices. The same diameter observation prohibits two opposite square corners in a piece. See Figure~\ref{fig:targets}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.25,line cap=round,line join=round]
+\pgfmathsetmacro{\aa}{2/pow(3,0.25)}
+\draw[thick] (0,0)--(\aa,0)--({\aa/2},{sqrt(3)*\aa/2})--cycle;
+\fill[blue!65!black] (0,0) circle (0.023cm);\fill[blue!65!black] (\aa,0) circle (0.023cm);\fill[blue!65!black] ({\aa/2},{sqrt(3)*\aa/2}) circle (0.023cm);
+\draw[<->,>=Latex] (0,-.15)--node[below] {$a$}(\aa,-.15);
+\node[above] at ({\aa/2},{sqrt(3)*\aa/2+.06}) {$T$};
+\begin{scope}[shift={(2.15,0)}]
+\draw[thick] (0,0) rectangle (1,1);
+\draw[dashed,blue!65!black] (0,0)--node[above left] {$\sqrt2$}(1,1);
+\draw[<->,>=Latex] (0,-.15)--node[below] {$1$}(1,-.15);
+\node[above] at (.5,1.08) {$S$};
+\end{scope}
+\end{tikzpicture}
+\caption{Normalized equal-area targets. The triangle's side exceeds the square's diameter; the three tips require distinct owners. No hypothetical dissection is drawn.}\label{fig:targets}
+\end{figure}
+
+\begin{lemma}[Scope reduction]\label{lem:scope}
+A common dissection of the normalized targets into at most three connected-interior pieces gives a common dissection into the same number of simple polygonal pieces, using the same motions.
+\end{lemma}
+\begin{proof}
+Replace $P_i$ by $A_i=\cl(\intt P_i)$. These cores have the same interiors as the original closed sets. The finite union of original boundaries has empty interior, so the union of the piece interiors is dense in the target interior. Taking closures shows that the cores cover $T$. The same reasoning holds in $S$ because isometries commute with interior and closure. Each core is compact, regular closed, and has connected interior. Subdivision by all supporting lines of the original boundary gives finitely many open convex chambers on which membership is constant. The core is the union of closures of its occupied chambers, and has finite segment boundary.
+
+Fix a core $A$. Each of the other two cores contains its own triangle tip, which is outside $A$. Its interior is connected, avoids $A$ by regular closedness and interior-disjointness, and approaches that tip. A neighborhood of the tip disjoint from $A$ meets the exterior of $T$. Thus both other interiors lie in the component of $\R^2\setminus A$ containing the exterior of $T$. Any additional component is open and must meet a piece interior (avoid the finite boundary segments). This is impossible, so the complement of $A$ is connected.
+
+For a compact regular-closed polygonal region with nonempty connected interior and connected complement, subdivide its boundary segments at intersections and all overlap endpoints. The resulting embedded graph has no isolated or terminal vertex: near such a vertex the complement of the local boundary in a disk is connected, yet meets both the interior and the complement of the region. Therefore it contains a simple polygonal cycle $J$. If the boundary were strictly larger than $J$, choose a boundary point $p\notin J$. The interior with $p$ adjoined and the complement with $p$ adjoined are both connected. Their union is connected and dense in the plane and is disjoint from $J$. Its relative closure in $\R^2\setminus J$ is all of that complement, contradicting polygonal Jordan separation. The boundary equals $J$, as required.
+\end{proof}
+\claimsource{InteriorScopeJordan}{InteriorScope.reduce_normalized}
+The formal development proves the finite segment-graph and polygonal separation steps (\nolinkurl{InteriorScopeArrangement}, \nolinkurl{InteriorScopeBands}, \nolinkurl{InteriorScopeDegree}, \nolinkurl{InteriorScopeCircuit}, \nolinkurl{InteriorScopeCycle}, \nolinkurl{InteriorScopeJordan}). It also verifies normalization and the ordinary Lebesgue area identity in \texttt{ProblemArea}. The remainder of the paper assumes the hypothetical three simple pieces.
+
+\section{The bounded part of the geometry}\label{sec:geometry}
+\subsection{Genuine corners, ports and flat passes}
+Refine the oriented boundaries of all pieces and the target into a common finite edge system. Treat the exterior of the target as a fourth face. A \emph{true corner} is a point at which the particular piece boundary is not locally straight; a \emph{true edge} is the maximal straight segment between successive true corners. A raw subdivision vertex can be flat for one or more owners. The underlying embedded graph is connected, with four faces. Indeed the pieces and exterior are joined through boundary adjacency (a generic segment from any face to the outside crosses finitely many edges away from vertices), and each simple piece has a connected boundary. The local sectors are positive, fill the angle available in their target, and occur once per owner. These facts, including exact subdivision and boundary orientations, are supplied by the geometric source lemmas in Appendix~\ref{app:replay}.
+
+Let $b$ be the number of internal branches incident at exterior vertices, counted with multiplicity, and let $q$ be the number of interior degree-three vertices. Interior degree is at most three, and degree minus two on the exterior counts its internal branches. Euler's formula gives
+\begin{equation}\label{eq:budget}
+ b+q=\sum_v(\deg v-2)=4.
+\end{equation}
+Every open triangular side contains a port, by the distinct tip owners; hence $q_T\le1$. There are at least two distinct exterior branch sites in the square, since a single owner cannot contain its opposite corners. Thus $q_S\le2$.
+
+A \emph{genuine flat pass} is a real owner continuing straight at an interior degree-three vertex (one sector has angle $\pi$). Each such vertex gives exactly one pass. A degree-two artificial subdivision point, or an ordinary nonstraight bend with two owners, does not count. Retain true corners, original target corners and branching vertices; suppress the other artificial points. Define a stop for an oriented retained occurrence to mean an exterior occurrence or a true corner of that owner. The nonstopping retained real occurrences are exactly the passes in this setting. The compressed common interval along an interface still has its actual endpoints and reversed twin.
+
+\begin{lemma}[Two-pass bound]\label{lem:passes}
+The total number of genuine flat passes in both placements is at most two.
+\end{lemma}
+\begin{proof}
+If there were three or more, the bounds on $q_T,q_S$ force exactly one interior flat vertex in $T$ and two in $S$, with no other interior branches. There are three single exterior ports on $T$ and two single exterior ports on $S$ (because there are at least two distinct sites). Measure interior angles in units of $\pi/6$ and use the score
+\[
+ \chi(x)=\begin{cases}1&x=2,8,\\-1&x=4,10,\\0&\text{otherwise}.\end{cases}
+\]
+The score is preserved by congruence, including reflections. Two complementary sectors of sum $6$ or $12$ cancel. At a flat triple the other two sectors sum to $6$ and the straight sector has score zero. The triangle contributes exactly three from its unsplit tips, and zero elsewhere. The square contributes zero at each unsplit tip and at all non-tip sites, and at most one at a split tip (the two angles sum to $3$). There are at most two split tips. Equality of the total score would imply $3\le2$.
+\end{proof}
+\claimsource{LeafTwoPassBound}{LeafTwoPassBound.actual_bound}
+
+\subsection{Unmatched true edges}\label{sec:inventory}
+Let $\mathcal E$ consist of all owner-tagged true-edge occurrences in the two placements, oriented consistently around their interiors. There are two involutions. The congruence involution $C$ transports an edge to the other placement by its own piece motion. It is free and preserves length. The overlap involution $I$ acts within a placement: it pairs two real true edges with exactly reversed endpoints, and fixes an edge without such a partner. In particular partial overlaps are not paired. Uniqueness of the full opposite edge follows from the two local sides of an interface and the absence of interior overlap. These maps lift to the two endpoint slots of each edge. Under the lifted overlap a nonfixed slot stays at the physical point but changes owner; under congruence it is transported to the actual image or inverse image. Both lifts commute with switching the endpoint bit.
+
+The nontrivial $C,I$ edges form paths and cycles, with degree one exactly at fixed points of $I$. Call those fixed true edges \emph{leaves}. Every path beginning at a leaf ends at a distinct leaf, with a $C$ step at both ends. Pair the two endpoints of each such path. This gives an actual involutive pairing of all leaves preserving their positive lengths, together with a reversal bit for each pair. The endpoint lift carries both corresponding slots along the very same path. Closed paths do not contribute leaves. No choice of a different length-compatible pairing is made later in the proof.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=0.8cm,>=Latex]
+\foreach \i in {0,...,5}{\coordinate (v\i) at (\i,0);\fill[black] (v\i) circle (2pt);}
+\foreach \a/\b in {0/1,2/3,4/5}{\draw[very thick,blue!60!black] (v\a)--node[above] {$C$}(v\b);}
+\foreach \a/\b in {1/2,3/4}{\draw[thick,dashed] (v\a)--node[above] {$I$}(v\b);}
+\node[below] at (v0) {leaf $e$};\node[below] at (v5) {leaf $e'$};
+\draw[<->,thin] (0,-.75)--node[below] {same length; one transported endpoint bit}(5,-.75);
+\end{tikzpicture}
+\caption{A schematic alternating component of the true-edge correspondence. The endpoint lifts determine the same two partners, not independently chosen pairings.}\label{fig:path}
+\end{figure}
+
+It is crucial that this inventory is bounded even when the raw vertex count is not. Write $N$ for the retained successor on a face and $\tau$ for the reversed twin. A true edge starts at a unique retained atom $e$ which is a stop. For $d=\tau e$ the local classification is
+\begin{equation}\label{eq:free}
+ \operatorname{free}(e)\iff
+ \text{$d$ is exterior}\ \lor\ \neg\operatorname{stop}(Ne)\ \lor\ \neg\operatorname{stop}(d)\ \lor\ \neg\operatorname{stop}(Nd).
+\end{equation}
+If the twin is real and all stops hold, the common interval is a whole true edge of both owners. Conversely a full exact overlap cannot have a branching flat pass inside it, as its two owners occupy both half-plane sectors. This is the checked local readout, including the suppression and true-edge incidence conditions, in \src{ExteriorExactStarts}{free_iff_local}. It is not a heuristic based on generic junction drawings.
+
+The leaves thus consist of exterior side intervals and the internal edges adjacent to passes in the sense of \eqref{eq:free}. At an isolated pass the internal inventory is a long edge on one side opposite two short edges. If two passes share an arm, the interval has two intervening points, assigned as true corners to one side or the other. Figure~\ref{fig:runs} shows the corresponding directed intervals; the arms pointing away from the carrier line are not part of this run inventory. The exact classification checks the shared-arm conditions on actual retained occurrences, rather than assuming that a generic picture exhausts the cases. All possibilities and their numerical encoding are specified in Appendix~\ref{app:profiles}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.2cm,y=.9cm,>=Latex]
+\foreach \y/\lbl in {2.5/{one pass},1.25/{two passes, same passing owner},0/{two passes, opposed passing owners}}{
+ \node[anchor=east,font=\small] at (-.25,\y) {\lbl};
+ \draw[gray!35] (0,\y)--(4,\y);
+}
+\foreach \x in {0,2,4}{\fill (\x,2.5) circle(2pt);}
+\draw[blue!65!black,thick,->] (0,2.64)--(4,2.64);
+\draw[thick,->] (4,2.36)--(2,2.36);\draw[thick,->] (2,2.36)--(0,2.36);
+\foreach \y in {1.25,0}{\foreach \x in {0,1.35,2.65,4}{\fill (\x,\y) circle(2pt);}}
+\draw[blue!65!black,thick,->] (0,1.39)--(4,1.39);
+\foreach \a/\b in {4/2.65,2.65/1.35,1.35/0}{\draw[thick,->] (\a,1.11)--(\b,1.11);}
+\foreach \a/\b in {0/1.35,1.35/4}{\draw[blue!65!black,thick,->] (\a,.14)--(\b,.14);}
+\foreach \a/\b in {4/2.65,2.65/0}{\draw[thick,->] (\a,-.14)--(\b,-.14);}
+\end{tikzpicture}
+\caption{Internal free-edge inventories along straight runs, drawn with the two orientations separated. Coordinates here are schematic; each row asserts a signed equality of the two total lengths.}\label{fig:runs}
+\end{figure}
+
+\section{The vertex diagram and trace bound}\label{sec:trace}
+\subsection{Charge and rank}
+The vertex diagram $G$ has tagged physical true-corner positions as vertices, with separate copies for $T$ and $S$. Each intrinsic owner-corner occurrence gives an edge from its position to its congruent image. Different owners at one point give different edge occurrences, even when they have the same image. Thus $G$ is a bipartite multigraph. Its degree is the number of true owner corners at a position, not the degree in the embedded subdivision. The lifted congruence traverses a $G$ edge; a nontrivial lifted overlap stays at the same $G$ vertex and changes the incident edge. See Figure~\ref{fig:flags} for this local distinction.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=1]
+\coordinate (x) at (0,0);\coordinate (y) at (4.7,0);
+\node[left=4pt] at (x) {$T$: tagged position};\node[right=4pt] at (y) {$S$: tagged position};
+\fill (x) circle(3pt);\fill (y) circle(3pt);
+\draw[very thick,blue!65!black] (x) to[bend left=20] node[above] {owner $i$} (y);
+\draw[very thick,black!65] (x) to[bend right=20] node[below] {owner $j$} (y);
+\begin{scope}[yshift=-1.9cm,xshift=0.7cm]
+\coordinate (p) at (0,0);
+\draw[thick] (p)--(-.95,1);\draw[thick] (p)--(.95,1);\draw[thick] (p)--(0,-.8);
+\fill (p) circle(2.3pt);
+\node at (-.62,.16) {$i$};\node at (.62,.16) {$j$};\node at (0,.55) {$k$};
+\node[anchor=west,text width=5.4cm,font=\small] at (1.55,.13) {At a site there is at most one corner per owner. Each true corner has two flags, the incoming and outgoing true-edge endpoints.};
+\end{scope}
+\end{tikzpicture}
+\caption{Top: parallel edges in the vertex diagram must remain distinct. Bottom: a schematic local three-owner site, showing the two boundary arms of each corner. The diagrams depict different structures, not a complete common dissection.}\label{fig:flags}
+\end{figure}
+
+Use the angle units of Lemma~\ref{lem:passes}. Give each edge of $G$ the real weight $\theta-6$, where $\theta$ is the common corner angle. The incidence sum (outgoing minus incoming) is the signed integer charge $c(v)$ at each vertex: if the available angle is $A$, $d$ sectors are true corners and $f$ sectors are straight, it is $A-6(d+f)$ on $T$ and its negative on $S$. Here $A=2,3,6,12$ as appropriate. If $H$ is a connected component of $G$ with cycle rank $\beta=|E(H)|-|V(H)|+1$, then
+\begin{equation}\label{eq:component}
+ \sum_{v\in H}c(v)=0,\qquad \sum_{v\in H}(\deg_G v-2)=2\beta-2.
+\end{equation}
+An omitted ordinary true-corner site has charge zero and degree two. The finite profile retains all other weighted sites and every unmatched endpoint, with a consistent map from names to tagged actual vertices. The weighted coverage theorem states equality of both weight sums on every physical fiber. This justifies applying \eqref{eq:component} after omission of arbitrarily many neutral sites.
+
+\subsection{Visible positive rank}\label{sec:visible}
+\begin{lemma}\label{lem:visible}
+Some component of $G$ meeting a leaf endpoint has positive cycle rank. If paired distinct endpoint slots return to the same physical site, its component has positive cycle rank.
+\end{lemma}
+\begin{proof}
+If all components were trees, the shifted corner weights would be integers: deleting a tree edge and summing the integer demands on one side reads off its signed weight. But the integer angle grid cannot occur. Indeed the connected raw subdivision, with the known target directions as seeds, propagates all boundary rays through the sector angles and reversed twins. With integer angles in units of $\pi/6$, all rays and motion linear parts are over the rational-direction field defined in Section~\ref{sec:area}. The pass directions are over it as well. The conditional projected-area lemma of that section yields a contradiction. This uses the area lemma independently of the finite exclusions.
+
+In a tree component, the support in $G$ of a nonempty alternating slot orbit is a connected subgraph with at least one edge. Such a tree has at least two distinct vertices of support-degree one. At these vertices a nontrivial overlap step is impossible within the support, because it must change to another incident $G$ edge. Thus there are fixed slots at distinct vertices, and a pairing of two distinct fixed slots in that orbit cannot return to the same vertex.
+
+Now suppose all fixed slots lie in rank-zero components. An arbitrary slot lies in a tree if and only if its underlying true-edge alternating component meets a leaf: one direction follows from the tree-support argument; for the reverse direction lift a path to a fixed endpoint. This criterion is independent of the endpoint bit. Each triangle piece has an exterior leaf because it owns a triangle tip. Propagation of the tree attribute around that piece's true-edge boundary puts all its endpoints in trees. Congruence transports this conclusion to the square, contradicting the first paragraph. Hence positive rank is visible on a leaf.
+\end{proof}
+\claimsource{LeafActualVisibleNonforest}{LeafActualVisibleNonforest.of_witness}
+
+\subsection{A mod-two dimension bound}\label{sec:mod2}
+\begin{lemma}[Trace bound]\label{lem:trace}
+In a connected component $H$ of $G$, identify fixed endpoint slots when they have the same physical position or are partners along an alternating slot path. If $c$ classes result, then $c\le\beta+1$, where $\beta$ is the cycle rank of $H$.
+\end{lemma}
+\begin{proof}
+The claim is immediate if $c=0$. Color each class with its own color. Extend colors along the whole alternating slot orbit, and color an orbit without fixed slots arbitrarily with an existing color. Along a $G$ edge the two flags are transported by congruence (choose their order at the other end accordingly). Write their colors as $c_e^0,c_e^1$. Overlap preserves flag colors; fixed flags at a site have the same color.
+
+For $z$ a scalar function on the colors with values in $\F$, put
+\[
+ L[z]_e=z(c_e^0)+z(c_e^1),\qquad L:\F^{c}/\langle\mathbf1\rangle\longrightarrow\F^{E(H)}.
+\]
+This vector is a cycle. At a site, its boundary is the sum of all incident flag values. Subtract their common fixed-flag value, or zero if there are no fixed flags. There are twice as many flags as incident edges, so the sum is unchanged. The adjusted fixed values vanish and all other flags cancel in pairs.
+
+To show injectivity, suppose $L[z]=0$. Each corner end now has a single scalar value, since its two flags agree. Suppose two ends at a site have different values. If either contrasting end has no fixed flag, both of its flags are paired to other ends of its own value. If those other ends are distinct, there would be at least four ends at the site, impossible with three owners. If both flags are paired to the same other end, the two incident true edges coincide in reverse order with the arms of that other corner; their two positive sectors exhaust the angle around the site, leaving no third corner. This double-contact fact follows by reading the two boundary rays and the opposite interior sides (it is also checked separately). Again there cannot be a contrasting end. Hence both contrasting ends have fixed flags, whose values agree by construction. This contradiction shows that every corner end at each site has one common value.
+
+Along each edge the common value agrees at its two ends, so connectedness gives one value throughout $H$. Every color occurs; hence $z$ is constant. We have injected a vector space of dimension $c-1$ into the mod-two cycle space of dimension $\beta$, proving the inequality.
+\end{proof}
+\claimsource{RibbonSiteCount}{RibbonSiteCount.count}
+The geometric double-contact input is \src{LeafDoubleContact}{LeafDoubleContact.only_two}; the actual flag interpretation and bound are checked in \texttt{LeafRibbonArms}, \texttt{LeafTraceSites}, and \src{ActualTraceBound}{ActualTraceBound.actual}. This is not an Euler formula for arbitrary identified endpoints. The three-owner and double-contact hypotheses are used for injectivity.
+
+\section{The finite contract}\label{sec:finite}
+\subsection{Names, leaves and blocks}
+A finite model $M$ has a list of sites with placement tag, VD degree $d_i$ and integer charge $c_i$, and a list of directed leaves. Leaf $e$ has two named endpoints, a direction group $g_e$, a row $r_e$ and a sign $\sigma_e\in\{1,-1\}$. Groups $0,1$ are the triangle and square exterior groups; each internal run receives a new group. Rows $0,1,2$ have demand $a$, rows $3,\ldots,6$ demand 1; other rows demand zero. Write $v_e=\sigma_e\mathbf e_{r_e}$ for its signed coordinate vector.
+
+A cover is a partition of the sites into nonempty blocks $B$ with
+\[
+ \sum_{i\in B}c_i=0,\qquad D_B=\sum_{i\in B}(d_i-2)\in 2\Z,\quad D_B\ge-2,
+ \qquad h_B=2+D_B/2.
+\]
+Require an even number of leaves internal to each block and an even number crossing between any two distinct blocks; at least one block has $h_B>1$. A pairing matches the leaves in twos, with a forward or reversed endpoint identification. Corresponding endpoints belong to the same block, and identical corresponding sites are forbidden when $h_B=1$. It supplies the two additional conditions:
+\begin{itemize}
+\item Metric: there is a common scale $a'\in(3/2,2)$ and a positive length $L_p$ for each pair $p=(e,e')$, satisfying
+\begin{equation}\label{eq:metric}
+ \sum_{p=(e,e')} L_p(v_e+v_{e'})=(a',a',a',1,1,1,1,0,\ldots).
+\end{equation}
+\item Site law: every coloring of the sites that is constant on the corresponding endpoint links uses at most $h_B$ colors on the touched sites of each block $B$ (sites occurring as leaf endpoints). The equivalence relation of those links is taken globally before restricting to a block.
+\end{itemize}
+The metric can be stated in integer-weighted form as in \nolinkurl{ExteriorFiniteCheck.Metric}; this is equivalent to the finite row equations by choosing coordinate weights and taking linear combinations. It deliberately relaxes the true algebraic scale to an interval, but retains strict positivity. Neither a numerical distance tolerance nor an assumption of integral lengths is used.
+
+\begin{lemma}[Actual supply]\label{lem:supply}
+The two hypothetical placements supply an indexed model of Appendix~\ref{app:profiles}, a cover and an unbanned pairing satisfying the metric and site law. For positive pass count the model has distinct unordered leaf chords. All these data are read from the same actual placements. In the zero-pass case the selected profile additionally admits the actual square exterior owner coloring.
+\end{lemma}
+\begin{proof}[Explanation of the checked proof]
+The exact leaf inventory of Section~\ref{sec:inventory} and Appendix~\ref{app:profiles} supplies a bijection of leaf indices to actual leaves, and an injective site map respecting both endpoints. The name weights cover all actual charge and degree excess, with omitted neutral sites contributing zero. Partition the names by their actual $G$ components. Equation~\eqref{eq:component} gives the block conditions and $h_B=\beta+1$. Each actual matched pair preserves endpoint components, proving the two parity conditions. Lemma~\ref{lem:visible} gives the positive-rank block and the no-return restriction. Lemma~\ref{lem:trace} bounds the actual trace classes, which map onto the finite classes touching a block: equal physical sites have equal names, and every fixed endpoint has a leaf index. Any coloring constant on the links factors through these classes, so it satisfies the site law.
+
+Use actual positive Euclidean edge lengths; the actual matching preserves them. The exterior rows sum consecutive intervals on each target side, and each internal run row is the difference of two collinear decompositions of the same interval. This gives \eqref{eq:metric} with $a'=a$. If two distinct real true edges had the same unordered endpoints, they would be exact reversed overlaps by their opposite local interior sides, contrary to being leaves. Thus their indexed chords are distinct.
+
+The proof of the exact index selection, including all shared-endpoint possibilities, is the verified \nolinkurl{positive_diagram} together with the zero-pass diagram theorem. The conversion from that diagram to blocks and the pairing is \nolinkurl{cover_pair_sites}; the length and phase readout is made without changing either in \nolinkurl{readout_of_rows}. The formal readout consumes the finite anchor exclusion to eliminate common handedness before it returns the mixed-chart data. The combinatorial cover, lengths and site law used in that anchor test do not depend on the phase equations or on the conclusion of the proof. This separation is important to avoid a circular reduction.
+\end{proof}
+\claimsource{ExteriorActualSupply}{original_of_positive_chords}
+
+\subsection{Three necessary events}
+For a fixed cover and pairing consider the following events:
+\begin{enumerate}
+\item Half: two leaves in the same triangle side row are paired in reverse endpoint order.
+\item Anchor: two leaves of the same exterior group (triangle or square) are paired without reversal.
+\item Cut: for a given proper subset $U$ of the direction groups containing group 0, some pair has its two leaves on opposite sides of $U$.
+\end{enumerate}
+For each event, the corresponding \emph{ban} forbids it. Define $\Candidate(M,b)$ to be the existence of a cover and a pairing obeying that ban with the metric and site law. These are weaker than geometric realization. In particular we do not need all abstract candidates to embed in the plane.
+
+\begin{theorem}[Certified finite exclusions]\label{thm:finite}
+For each positive-pass indexed model $M$ in the checked enumeration with distinct chords, and every required ban $b$, $\neg\Candidate(M,b)$. The zero-pass profiles are covered by the same exclusions except for profiles rejected by the required square owner-color condition. The zero-pass branch gives a contradiction on the actual placements.
+\end{theorem}
+Theorem~\ref{thm:finite} summarizes the finite computation and its zero-pass consumer in the proof. Appendix~\ref{app:certs} explains the certified predicates, induction for complete coverage, and an explicit small certificate. For the positive-pass case the statement is obtained by composing \nolinkurl{original_of_residual}, the residual-index coverage, the registered exclusions, and the certified indexed arrows. The saved final root \src{ExteriorOrbitParts/Index620cb553e823Final}{Index620cb553e823Final.original} discharges all remaining indexed premises. The zero-pass theorem is \src{ExteriorZeroComplete}{ExteriorZeroComplete.no_zero_pass}. The checked proof uses all relevant certificates, not only the worked example below.
+
+Since the actual cover and pairing satisfy the unbanned constraints, the absence of any one event would give the forbidden candidate with precisely those data. Thus half, anchor and all cut events hold simultaneously on the actual pairing. The graph joining groups by matched pairs is connected: otherwise the component containing group 0 gives a cut with no crossing. The bans force structural features of a candidate; they are not merely a search for infeasible length assignments.
+
+\section{From the actual matching to rational directions}\label{sec:phases}
+Use directed angles in units of $\pi$, modulo $2\Z$. If all piece motions have a common determinant sign, each congruence step and each nonfixed overlap step toggles the endpoint bit adjusted by the placement and the common sign. A leaf-to-leaf path has odd length. For two leaves on the same placement the adjustment is the same, so their endpoints are reversed. The anchor event therefore rules out common handedness. Order the three pieces with motions 0 and 1 of the same handedness and motion 2 of the other.
+
+Here are explicit mixed charts. Let $\alpha_i$ be real lifts of the angles of the first columns of the three actual orthogonal matrices. Put $\varepsilon=\det f_0\in\{1,-1\}$ (the determinant of its linear part), $b=\varepsilon\alpha_0$, $r=\varepsilon\alpha_1$, and $h=\varepsilon\alpha_2$. Set
+\[
+ t=(b-h)/2,\qquad s=t-b,\qquad \delta=r-b.
+\]
+The source angular coordinate is $\theta+t$, the target coordinate $\varepsilon\theta+s$. In these charts the three motion actions on directed rays are respectively identity, addition by $\delta$, and negation. Indeed the source-to-target formulas are $\theta\mapsto\alpha_i+\det(f_i)\theta$; substitution gives these actions directly. The endpoint adjustment is the endpoint bit xor the square-placement bit when the common determinant is positive, and just the endpoint bit when it is negative.
+
+Along a nonfixed overlap, the lifted directed slot ray remains unchanged while this adjusted bit toggles. Along a congruence step, the sign of the angular action is negative precisely when the adjusted bits agree, and its translation term is an integer multiple of $\delta$. Induction along an odd alternating path yields a signed angular equation with sign negative precisely when the two endpoint keys agree. For each group choose a real phase $x_g$ and rational offsets $q_e$ on its leaves. Such offsets exist because exterior side directions differ by rational multiples of $\pi$, and each internal run has parallel or antiparallel chords. Equal directions within the same triangular row can be assigned literally equal offsets. For a pair from $e$ to $e'$ with reversal bit $z\in\{0,1\}$, the actual lifted equation has the form
+\begin{equation}\label{eq:winding}
+ x_{g_{e'}}+q_{e'}+z=\eta (x_{g_e}+q_e)+n\delta+2k,
+ \quad n,k\in\Z,\ \eta\in\{1,-1\}.
+\end{equation}
+For same-placement partners $\eta=1$ if $z=1$, and $\eta=-1$ if $z=0$. The lifts and winding integer in \eqref{eq:winding} come from the same matching that supplied the length rows; no bound on alternating path length is imposed.
+\claimsource{ExteriorGeometricPair}{ExteriorChordWinding.geometric_pairs}
+
+On the half pair, the two triangular offsets and group phases are equal, so \eqref{eq:winding} gives $n\delta=2k'+1$ for integers $n,k'$. Hence $n\ne0$ and $\delta\in\Q$. The anchor is a same-exterior-group non-reversing pair; \eqref{eq:winding} then gives $2x_g\in\Q$. On every group edge \eqref{eq:winding} gives $x_{g'}=\pm x_g+n\delta+q$ for some rational $q$. Connectedness propagates rationality of all group phases. The horizontal exterior edges read $t$ and $s$ up to rational offsets, and every pass lies on a chord of its actual run. Consequently $t,s$, all original motion first-column angles, and every genuine pass direction have rational angles in units of $\pi$ (an unoriented carrier line needs only the direction modulo $\pi$). The second column of an orthogonal matrix is determined by the first column and determinant sign.
+\claimsource{ExteriorBlockPhase}{ExteriorBlockPhase.all_rational}
+The formal chart and pass readout is \src{ExteriorMixedCharts}{ExteriorBlockPhase.chart_exit}, with \nolinkurl{ExteriorFrameLeaf.actual_frames_and_passes} and \nolinkurl{ExteriorPathPhases.path_phases}. Only the motions and genuine pass directions have been controlled. We have not asserted rationality of all true-corner angles or all directions of the cuts.
+
+\section{The algebraic area obstruction}\label{sec:area}
+\begin{lemma}[Conditional field obstruction]\label{lem:field}
+Let $K\subset\R$ be a subfield containing $\sqrt3$. If the three motion linear matrices have entries in $K$ and every genuine flat pass in the two subdivisions has a carrier direction in $K^2\setminus\{0\}$, then the normalized triangle side $a$ belongs to $K$. Translations are arbitrary real vectors.
+\end{lemma}
+\begin{proof}
+If $a\notin K$, the elements $1,a$ are linearly independent over $K$. Choose a $K$-linear functional $\ell:\R\to K$ with $\ell(1)=0$ and $\ell(a)=1$ by extending these elements to a basis. Apply $\ell$ coordinatewise to vertices, denoting this projection by $p$. For each oriented face use the cyclic determinant sum on its true corners,
+\[
+ A_p=\sum_i[p(z_i),p(z_{i+1})],\qquad [u,v]=u_1v_2-u_2v_1.
+\]
+This is an algebraic double-area expression, not the Euclidean area of the projected set. Projection need not be continuous or injective.
+
+At retained subdivision intervals the reversed twins cancel in the sum over all faces including the exterior. To pass to true corners of the individual faces one removes retained flat stops. The deletion identity is
+\[
+ [x,z]-[x,y]-[y,z]=-[y-x,z-x].
+\]
+Along a genuine pass or a target-side flat stop the direction has a representative $v\in K^2$. The projected differences along the straight run are of the form $\ell(u)v$ and $\ell(w)v$, so the determinant on the right is zero. Artificial raw splits have already been suppressed in pairs, and an unsplit common interval needs no $K$-direction assumption. Successively deleting the flat stops, or telescoping the differences around each face, proves
+\begin{equation}\label{eq:balance}
+ A_p(\mathrm{exterior})+\sum_i A_p(P_i)=0
+\end{equation}
+in each placement. The explicit true-run/retained-interval compatibility and deletion identity are formalized in \nolinkurl{LeafProjectedRetainedBalance} and \nolinkurl{LeafProjectedFlatControl}.
+
+For each congruence $z\mapsto Az+u$, $p(Az+u)=Ap(z)+p(u)$ because $A$ is over $K$. The projected translation cancels in the cyclic sum; the linear matrix multiplies the sum by its determinant. When the determinant is $-1$, the boundary traversal also reverses, cancelling that sign. Thus the actual piece values in \eqref{eq:balance} agree in the two placements. The square vertices project to $(0,0)$, whereas the triangle vertices project to $(0,0),(1,0),(1/2,\sqrt3/2)$. Their exterior sums are respectively zero and nonzero. Equation~\eqref{eq:balance} gives a contradiction.
+\end{proof}
+\claimsource{LeafAreaScaleObstruction}{LeafProjectedArea.side_mem_of_flat_control}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.5cm,y=1.5cm,>=Latex]
+\pgfmathsetmacro{\aa}{2/pow(3,0.25)}
+\draw[thick] (0,0)--(\aa,0)--({\aa/2},{sqrt(3)*\aa/2})--cycle;
+\draw[->,thick] (1.8,.55)--node[above] {$p$}(2.55,.55);
+\draw[thick,blue!60!black] (2.85,0)--(3.85,0)--(3.35,{sqrt(3)/2})--cycle;
+\node[below] at ({\aa/2},-.05) {$T$};\node[below] at (3.35,-.05) {projected cycle};
+\begin{scope}[shift={(0,-1.95)}]
+\draw[thick] (.26,0) rectangle (1.26,1);
+\draw[->,thick] (1.8,.5)--node[above] {$p$}(2.55,.5);
+\fill[blue!60!black] (3.35,.5) circle(2.5pt);
+\node[below] at (.76,-.05) {$S$};\node[below] at (3.35,.42) {all four vertices};
+\end{scope}
+\end{tikzpicture}
+\caption{The two projected vertex cycles under $\ell(1)=0$, $\ell(a)=1$. Only their algebraic determinant sums are used. This does not depict the image of every interior point under the noncontinuous functional.}\label{fig:area}
+\end{figure}
+
+Define $K$ to be the subfield of $\R$ generated by $\sqrt3$ and all sines and cosines of rational multiples of $\pi$. Each finite set of generators lies in the maximal real subfield of a cyclotomic field: take a common denominator and include the fourth root of unity needed for sine. Such maximal real subfields are totally real; so every element of $K$ is totally real algebraic. If $a\in K$, then $2/a=\sqrt[4]3\in K$. The polynomial $X^4-3$ is irreducible by Eisenstein at 3 and has two nonreal roots. Its positive root is not totally real. Hence $a\notin K$.
+
+For the hypothetical simple dissection Theorem~\ref{thm:finite}, the actual phase equations and Lemma~\ref{lem:field} imply $a\in K$. This contradiction proves the normalized simple statement. Lemma~\ref{lem:scope} proves the normalized connected-interior statement; normalization and the actual measure-area equivalence prove Theorem~\ref{thm:main}. The formal field implementation uses a directed union of finite stages (\src{RationalDirectionField}{RationalDirectionField.side_not_mem}), so no bound on the denominators of the rational angles is needed.
+
+\section{Discussion and formal artifact}
+The key compression is not a bound on the number of cuts. It is a bound on genuine flat passes, together with exact-overlap transport, charge and rank identities, and the trace inequality. These enable a finite forcing theorem rather than a direct enumeration of polygon shapes. The projected-area contradiction needs only the resulting direction controls. The geometric and finite stages are both necessary directions: we never need to realize an arbitrary abstract model. The matching and metric are read from the original hypothetical dissection, so stronger phase relations can be imposed on that same matching after the finite tests.
+
+The proof concerns finite-segment boundaries and connected interiors. A point-connected union of simple regions may have arbitrarily many interior components; then the three-owner boundary-cycle argument and branch budget cannot simply be reused. Nor does the lower bound settle fixed-menu fractional transport or arbitrary measurable dissections. Those are separate questions. A further mathematical objective would be a shorter direct proof of the finite forcing theorem, not a strengthening of the conclusion by changing the definitions.
+
+\paragraph{Related work.}
+Oka's Report~12 uses the separation of the triangle-vertex owners and the topology of the cut graph to prove simplicity of the piece boundaries and to bound the number of flat junctions for three regular-closed polygonal pieces with connected interiors \cite[Theorems~1--2]{Oka12}. Lemma~\ref{lem:scope} treats input pieces that may have additional boundary points. Its regularization preserves the two coverings and the piece isometries before passing to simple polygons.
+
+In Report~17, maximal straight chains and whole-edge correspondences yield at most eighteen endpoints and nine paths in the setting of that report \cite[Theorem~1 and Corollary~1]{Oka17}. The endpoint pairings retain the endpoint-swap bits, and the lengths of the path words and the number of closed cycles need no common bound for this reduction. Sections~\ref{sec:inventory}--\ref{sec:finite} use the bounded inventory of free true edges and obtain the trace, the geometric pairing, and the positive-length data from the same dissection.
+
+Oka's Report~3 uses a coefficient-field-linear projection and shoelace area to compare the two placements \cite[Lemma~1]{Oka3}. Both area arguments preserve collinearity on the subdivisions needed for edge cancellation and account for the sign of reflected pieces. Oka normalizes the triangle side to two and collapses the triangle in the projection. Lemma~\ref{lem:field} normalizes the square side to one and collapses the square. The direction conditions needed here are supplied by the geometric matching and the finite exclusions in Sections~\ref{sec:finite}--\ref{sec:phases}.
+
+Reports~23 and~24 give finite exclusions for specified inputs. Report~23 treats the final four candidates in the sequence starting from a supplied list of 467 keys, within the marked isolated-flat model and under whole-edge correspondence \cite[\S7]{Oka23}. Report~24 applies angle-flow tests to five-leaf trees without flat junctions and combines direction and coefficient-field tests in a separate isolated-flat model \cite[\S\S2--6]{Oka24}.
+
+Report~25 gives a terminal exclusion for the specified \(D_3\times D_{10}\) model with an isolated flat junction \cite[\S\S1--5]{Oka25}. Report~26 gives terminal exclusions for the specified \(D_2\times D_{11}\) and \(D_3\times D_{13}\) models. It combines 48 exclusions recorded in the earlier ledger with four individually treated structures, so that conditional exclusions have been reported for all 52 cut structures. Report~26 leaves open the reduction of arbitrary geometric dissections to the tested finite models, including the completeness of the upstream candidate lists and the treatment of interacting flat junctions and exceptional coincidences \cite[\S\S2--5]{Oka26}.
+
+In the present proof, Lemma~\ref{lem:supply} produces the input to the certified forcing theorem from an arbitrary dissection covered by Theorem~\ref{thm:main}, and the resulting phase constraints are used in the area obstruction.
+
+The full checked proof uses Lean~4 \cite{Lean} and mathlib \cite{Mathlib}. The project sources and certificates are available in the repository \cite{Artifact}. The public root exposes the six statements and a disconnected regularization equivalence; the latter is not a disconnected nonexistence theorem. The saved public audit records a successful build using previously checked dependencies, an import-only consumer check, and standard axioms only. A separate project-cold replay succeeded with the locked external dependency caches. Its public-root build and public type and axiom audit both exited with code zero. See the tagged \href{\repo/verification/README.md}{verification record}. We distinguish these checks from the present editorial reconstruction and the independent small integer censuses. This manuscript is prepared for external review, not represented as already refereed.
+
+\appendix
+\section{Explicit profile enumeration}\label{app:profiles}
+A side word lists the number of ports at the initial target corner and the sequence of positive port counts on its open side. The corner entry is 0 on $T$ and 0, 1 or 2 on $S$; open-side entries are 1 or 2. All three triangular open-side lists are nonempty. The sum $b$ of entries is at most 4; each word has at least two port sites and at least one open-side port. The interior branch count is $q=4-b\le2$. Enumerate bounded compositions of the integers into 1s and 2s, distribute the budget among the three or four sides, and check the full words up to cyclic rotation. This is finite regardless of true-edge count.
+
+Write $f_T,f_S$ for pass counts, $f_T+f_S\le2$. The compatibility test for positive counts uses $f_X\le q_X$, exterior owner colorability, and equality of the signed convex-corner count
+\[
+ s_T+2q_T-f_T-2r_T=s_S+2q_S-f_S-2r_S,
+ \qquad 0\le r_X\le q_X-f_X,
+\]
+where $s_X$ counts exterior sites including tips and $r_X$ counts reflex interior triples. In fact an exterior site with $p$ ports contributes $p+1$ convex corners, so the exterior contributes $s_X+b_X$. At an interior triple the convex-minus-reflex count is $3$, $2$ or $1$ for a convex, flat or reflex triple. Ordinary two-owner bends contribute zero. The total is $s_X+b_X+3q_X-f_X-2r_X=s_X+4+2q_X-f_X-2r_X$ by the branch budget. The constant 4 cancels when comparing placements. In the two-pass case the test also requires at least one nonflat branch or double port. This last restriction is proved for actual geometry, not inferred only from $f_T+f_S\le2$. The zero-pass filter instead uses even parity of the combined exterior site count and separately reads actual square owner colors. On a cyclic exterior run between port sites, owner labels belong to $\{0,1,2\}$, adjacent runs have different labels, and a double-port corner touches all three owners. Every triangular owner touches exactly one tip; no square owner touches opposite tips. The actual profile theorem proves every one of the filters on the same placement. See \src{ExteriorActualProfile}{ExteriorPortWords.actual_profile}, \nolinkurl{ExteriorActualBranch}, \nolinkurl{ExteriorProfileCover.compatible}.
+
+A model gives each exterior site with $p$ ports the VD degree $d=p+1$, and charge $\sigma(A-6d)$, with $\sigma=+1$ on $T$, $-1$ on $S$, $A=2,3$ at the respective tips and $6$ on open sides. Each of the $q$ interior branch sites has charge $-6\sigma$ and degree 2 if flat or 3 otherwise. Initially the two exterior cycles have positive leaves in the seven side rows. All other names introduced for ordinary run endpoints have degree 2 and charge zero.
+
+The finite run layout enumerates separate one-pass runs, or two passes in one placement on a shared run in either order. At an isolated pass $y$ between $x,z$ the inventory is $x\to z$, $y\to x$, $z\to y$. For two passes with shared arms the four actual alternatives in the retained incidence are $Np=q$, $Nq=p$, $p=\tau q$, $N^{-1}p=\tau N^{-1}q$. The four leaves are the two directed decompositions of one line segment (a long edge against three, or two against two). This follows from \eqref{eq:free} and the verified shared-arm classification; see \texttt{ExteriorOneRun}, \nolinkurl{ExteriorJoinedStars}, \texttt{ExteriorRawFour}, \nolinkurl{ExteriorSameSquare}. In a run, assign each intermediate pass to the side that stops there. One side is oriented forward with positive row sign, the other backward with negative sign. Each endpoint is an existing eligible same-placement site of degree at least 2 outside this run's pass list, or a newly named ordinary site; both ends are distinct. The insertion proof reuses previous names exactly when the tagged coordinates agree. It preserves the old weights and leaf identities. This covers two runs sharing an endpoint without counting that endpoint twice.
+
+If the number of leaf ends at a site is $m_i$, the final capacity test is $m_i\le2d_i$ and $m_i$ even. There are two flags per actual incident corner; the site-preserving overlap involution removes nonfixed flags in twos. This supplies the capacity test at every actual named site. The concrete enumeration is \nolinkurl{ExteriorProfileData.recorded}, \nolinkurl{ExteriorRunModels.modelList}; the theorem \src{ExteriorRunModels}{ExteriorPortWords.model_cover} proves enumeration of every actual layout witness. The endpoint assembly and its exact leaf bijection are verified by \nolinkurl{ExteriorBaseAssembly}, \nolinkurl{ExteriorRunEndpoints}, \nolinkurl{ExteriorAssemblyFinish}, \nolinkurl{ExteriorLayoutClosure}. The checked filters are necessary conditions; redundant words or repeated indexed layouts do not undermine coverage.
+
+\section{Certificate soundness and coverage}\label{app:certs}
+\subsection{Terminals and complete search}
+A block is encoded as a nonempty site mask together with its derived limit and crossing-leaf mask. Form all admissible blocks by combining subsets of the triangle and square sites. The cover recursion chooses a block containing the least uncovered site, contained in the remaining sites and satisfying the pairwise even-crossing test against previous blocks. The pairing recursion takes the least unpaired leaf and tries all remaining leaves and both endpoint orientations, checking the chosen ban and endpoint-block conditions. The inductive \texttt{Cover} and \texttt{Pairing} propositions ensure completion from the original initial data. By induction on their constructors, successful Boolean checks imply success at every actual complete witness. A zero-fuel unfinished state cannot be a completed witness; thus the fuel base cases of the elementary verifier do not create an unchecked candidate. The common proofs are \src{ExteriorFiniteSearch}{coverCheck_sound}, \src{ExteriorFiniteSearch}{pairCheck_sound} and \src{ExteriorFiniteCheck}{refute}.
+
+For integer row weights $y$, set $u=y_0+y_1+y_2$, $v=y_3+\cdots+y_6$. Each pair coefficient is $\langle y,v_e+v_{e'}\rangle$. If all coefficients are nonnegative and $3u+2v\le0$, $2u+v\le0$, then
+\[
+ ua'+v=(2-a')(3u+2v)+(2a'-3)(2u+v)\le0.
+\]
+If one boundary score is strict, the nonnegative weighted left side of \eqref{eq:metric} contradicts its strictly negative right side. If both scores vanish, a single strictly positive pair coefficient suffices by the strict length condition. This proves the length-dual test for the entire real interval $3/2<a'<2$. An odd-set dual can check the coefficients on every pair allowed by a fixed support; when the boundary score is non-strict, require positive coefficient on every allowed crossing of a specified odd set of leaves. A perfect matching crosses an odd set, ensuring strict positivity. Zero weights may certify a pure matching obstruction. A second terminal is a site coloring invariant under all supported endpoint links whose palette violates a block limit. Either certificate directly contradicts the corresponding candidate condition. See \src{ExteriorFiniteCheck}{badLength_false}, \src{ExteriorOddDual}{OddDual.refute} and \src{ExteriorConditionalSupport}{palette_support}.
+
+\subsection{Larger certificate families}
+For a fixed cover and ban start with the support of every allowed oriented pair. At a pivot leaf $i$, branch over every supported pair containing $i$. Keep the chosen pair and all pairs disjoint from its endpoints. A hypothetical complete pairing in the parent has one such branch containing all its pairs. A terminal valid for that support refutes every complete pairing in it. Recursive fuel decreases, so shared nodes cannot certify themselves by a cycle. The resulting checked job is identified by the complete cover and ban, not merely a numerical routing key. The support-tree base fails at zero fuel; its common proof is \src{ExteriorSupportTree}{tree_refutes}.
+
+At the cover level use an unordered partial family of blocks. The statement \texttt{AtBlocks(prior)} means that every actual complete cover containing all these blocks is refuted for every required ban. Choose an uncovered site, or a positive-rank block that must exist in the full cover. A checked list contains every admissible compatible choice for that pivot. Exclusion of the families extending each choice implies exclusion of the parent. A target family whose constraints are a subset of the image of a source family may also refute that source via a checked transport. This is a statement about \emph{all} completions. The formal rules are \src{ExteriorPivotRemainder}{CoverBook.atBlocks_of_remainder}, \src{ExteriorFamilyAction}{FamilyAction.fromSubset} and \nolinkurl{ExteriorCoverBook}. In the latter checker a routing key directs the test but a successful leaf verifies equality of the complete block list.
+
+Between models, an indexed arrow $(m,n)$ is a typed implication from the exclusion of the destination to exclusion of the source, with the indexed lookup equalities checked. The actual arrows preserve the necessary semantics, not just model size. Some are bijections of sites and leaves; weighted site refinements preserve aggregate charge and degree excess over fibers, expand covers by inverse image, and use the checked endpoint, metric and ban transport. See \nolinkurl{ExteriorGraphTransport}, \nolinkurl{ExteriorFiberWeights}, \nolinkurl{ExteriorCoverExpansion}, \nolinkurl{ExteriorIndexedArrow}. The global closure checks that each residual original index is independently excluded or has an arrow to a proved seed; it cannot discharge a cyclic chain of unsupported seeds.
+
+The recorded layout inventories have 238, 332 and 475 indices for zero, one and two passes. For zero passes, the checked census is 233 registered exclusions and the five actual square-color exceptions (indices 76, 156, 179, 222, 223). For positive passes, registered roots and the small-model theorem handle the direct obligations; the residual list contains only distinct-chord models with more than twelve sites not already registered. The typed covered gates use 88 one-pass and 321 two-pass arrows to close the residual sets from independently discharged seeds. The final 20 one-pass and 28 two-pass premises are supplied by the checked replay roots. The two final pending lists are empty. The ledger's 568 registered indexed exclusions, the 1,045 layout indices and the 409 arrows count different objects; none is a percentage of completed proof. The unconditional root is obtained via \nolinkurl{ExteriorOrbitClosure.original_of_orbit_seeds} and \nolinkurl{Index620cb553e823Staged.original_of_pending}, not by treating an external UNSAT result as a theorem.
+
+\subsection{Worked original model: (0,173,0)}\label{app:example}
+This example comes directly from \src{ExteriorProfile173}{ExteriorProfile173.lean}. The site degrees and charges, indexed from 0 to 11, are
+\[
+\begin{aligned}
+ d&=(1,2,2,1,2,1,2,1,3,1,2,2),\\
+ c&=(-4,-6,-6,-4,-6,-4,-6,3,12,3,9,9).
+\end{aligned}
+\]
+The exterior cycles are $(0,1,\ldots,6,0)$ and $(7,8,\ldots,11,7)$, with leaves numbered in the displayed order, respectively in groups 0 and 1. All signs are positive and their rows are $(0,0,0,1,1,2,2,3,3,4,5,6)$. The model has no internal-run rows. A direct enumeration of admissible masks gives 14 blocks; the even-cut and positive-rank cover tests leave two full covers:
+\[
+\begin{aligned}
+ B_1&=(\{0,3,5,8\},\{1,2,4,10,11\},\{6,7,9\}),\\
+ B_2&=(\{0,3,5,8\},\{1,2,6,10,11\},\{4,7,9\}).
+\end{aligned}
+\]
+Their respective block limits are $(1,2,1)$. Define weights
+\[
+ y_1=(1,-1,-1,1,1,-1,-1),\quad y_2=(0,0,-1,1,1,0,-1),\quad y_3=(0,-1,0,1,1,0,-1).
+\]
+Their weighted demands are $-a',1-a',1-a'$, respectively. Write $ijF$ or $ijR$ for pairing $i,j$ in forward or reversed order. Table~\ref{tab:example} gives every permitted complete pairing under the half and anchor bans in factored form. Each row includes pair 1--10 in either orientation and one of the two alternatives, making four possibilities. All pair coefficients for the indicated weight are zero. Under the cut separating the two groups, no pairing exists because the groups have 7 and 5 leaves. Thus the three weights refute the half and anchor bans and no site-palette obstruction is necessary here.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l l X X c@{}}
+\toprule
+Cover & Ban & Alternative pairs & Other fixed pairs & Weight\\
+\midrule
+$B_1$ & half & 5--7R, 6--8R or 5--8F, 6--7F & 0--3F, 2--4F, 9--11R & $y_1$\\
+$B_2$ & half & 3--7R, 4--8R or 3--8F, 4--7F & 0--5F, 2--6F, 9--11R & $y_1$\\
+$B_1$ & anchor & 5--7R, 6--8R or 5--8F, 6--7F & 0--2R, 3--4R, 9--11R & $y_2$\\
+$B_2$ & anchor & 3--7R, 4--8R or 3--8F, 4--7F & 0--2R, 5--6R, 9--11R & $y_3$\\
+\bottomrule
+\end{tabularx}
+\caption{Complete factored census for the actual model $(0,173,0)$. Include 1--10 independently in either orientation in every row. This example has eight complete pairings under each of half and anchor, and none under cut.}\label{tab:example}
+\end{table}
+
+The module proves equality of its literal model with the enumerated singleton, checks all three bans using \texttt{decide +kernel}, and invokes the common refutation theorem. For a heavy-model example, original index $(1,14,0)$ has 15 sites, 16 leaves and 3 groups. Independent integer enumeration gives 146 admissible blocks, 18 blocks at the empty prior with site-0 pivot, and only one positive-rank continuation of the partial block with mask 17687: mask 4128, limit 2, crossing mask 3120. These lists coincide exactly with \texttt{next42} and \texttt{next34} of \nolinkurl{S1P14L0GuidedN32G8d5eb9fb8b85Empty}. The checked family rule covers the descendants and the common \texttt{no\_candidate} theorem closes the model. These two independent local censuses illustrate the checker; they are not a second complete replay of the large proof.
+
+\section{Formal correspondence and reproducibility}\label{app:replay}
+The companion artifact \cite{Artifact} contains the audited source inventory and public root, with source provenance recorded in \texttt{PROVENANCE.json}. The following table gives the principal source interfaces; the original long local geometry is available as verified lemmas in those imports. Each row is a necessary mathematical step, not an additional unproved premise of Theorem~\ref{thm:main}.
+
+\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Mathematical role & Lean module or declaration (linked to the frozen source)\\
+\midrule
+Actual common geometry, true corners and edges & \src{LeafRawPair}{LeafRawPair.exists_of_normalized}; \src{LeafRawPlacement}{LeafRawPlacement.Raw}\\
+Euler and pass budget & \src{CellKernelCount}{CellKernelCount.kernel_count}; \src{LeafTwoPassBound}{LeafTwoPassBound.actual_bound}\\
+Exterior profile and run inventory & \src{ExteriorActualProfile}{ExteriorPortWords.actual_profile}; \src{ExteriorExactStarts}{free_iff_local}; \src{ExteriorActualSupply}{positive_diagram}\\
+Actual pairing and component charges & \src{ExteriorGeometricPair}{geometric_pairs}; \src{ExteriorWeightedCover}{named_component_rows}\\
+Visible rank, trace, common readout & \src{LeafActualVisibleNonforest}{of_witness}; \src{RibbonSiteCount}{count}; \src{ExteriorTraceRead}{siteLaw_of_actual_slots}; \src{ExteriorDiagramTrace}{cover_pair_sites}\\
+Sound finite check and coverage & \src{ExteriorFiniteCheck}{refute}; \src{ExteriorSupportTree}{tree_refutes}; \src{ExteriorPivotRemainder}{atBlocks_of_remainder}; \src{ExteriorOrbitClosure}{orbit_exclusions}\\
+Actual phases and area exit & \src{ExteriorPathPhases}{path_phases}; \src{ExteriorMixedCharts}{chart_exit}; \src{LeafAreaScaleObstruction}{side_mem_of_flat_control}\\
+Unconditional theorem & \src{ExteriorOrbitParts/Index620cb553e823Final}{Index620cb553e823Final.original}\\
+Scope and arbitrary scale & \src{InteriorScopeJordan}{reduce_normalized}; \src{InteriorConnectedTheorem}{InteriorConnectedTheorem}; \src{ProblemArea}{generalGoal_iff_measureGeneralGoal}\\
+\bottomrule
+\end{tabularx}
+
+\paragraph{Reproduction.} With the pinned Lean 4.19.0 and mathlib revision \nolinkurl{c44e0c8ee63ca166450922a373c7409c5d26b00b}, the repository-root commands in \href{\repo/PROOF-REPLAY.md}{PROOF-REPLAY.md} are:
+\begin{lstlisting}
+lake exe cache get
+gzip -dc research/geometry/port-profiles/replay/public-sources.sha256.gz | sha256sum -c --quiet -
+lake build +PolygonDissection
+python -B research/geometry/port-profiles/replay/audit_public.py --check
+\end{lstlisting}
+The first command obtains the dependency cache; a fresh project checkout still needs the project proof build. The saved inventory covers 2,551 project proof files, with the public root separately hashed. The import-only client in \href{\repo/research/proof/interior-connected/check.lean}{check.lean} states and checks all six public nonexistence declarations and the regularization equivalence. All seven audited declarations depend only on \texttt{propext}, \nolinkurl{Classical.choice}, and \texttt{Quot.sound}. The \href{\repo/research/proof/interior-connected/public-root-audit.txt}{public-root audit} and \href{\repo/research/geometry/port-profiles/replay/public-proof.json}{proof receipt} record what was actually verified. The successful saved integration audit reused previously checked dependencies. The \href{\repo/verification/cold-replay/README.md}{project-cold replay record} links the full build log and the new axiom output. The proof-generator programs may help inspect the certificates, but their heuristic output is not part of the logical trusted premises.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{DKU} E. D. Demaine, T. Kamata and R. Uehara, Dudeney's Dissection Is Optimal, \emph{17th Innovations in Theoretical Computer Science Conference}, LIPIcs 362 (2026), Article 47. \href{https://doi.org/10.4230/LIPIcs.ITCS.2026.47}{doi:10.4230/LIPIcs.ITCS.2026.47}.
+\bibitem{DLS} T. DeGiovanni, J. Lutz and K. Shultis, Economical Dissections, \emph{Recreational Mathematics Magazine} 10(17) (2023), 1--39. \href{https://doi.org/10.2478/rmm-2023-0001}{doi:10.2478/rmm-2023-0001}.
+\bibitem{Nishimura} Y. Nishimura, On the minimum number of pieces in the equidecomposition of an equilateral triangle and a square [title translated from Japanese], \emph{Memoirs of the Faculty of Education, Humanities and Social Sciences, University of Fukui} 10 (2026), 71--78. \href{https://u-fukui.repo.nii.ac.jp/records/2000696}{Repository record}.
+\bibitem{Oka3} S. Oka, \emph{Algebraic constraints on relative rotations}, Report 3 on triangle--square three-piece dissection with reflections [in Japanese], Zenodo (2026), version 1.0. \href{https://doi.org/10.5281/zenodo.24717435}{doi:10.5281/zenodo.24717435}.
+\bibitem{Oka12} S. Oka, \emph{Topological structure of the cut graph}, Report 12 on triangle--square three-piece dissection with reflections [in Japanese], Zenodo (2026), version 1.0. \href{https://doi.org/10.5281/zenodo.24744741}{doi:10.5281/zenodo.24744741}.
+\bibitem{Oka17} S. Oka, \emph{Maximal straight chains and finite reduction of endpoint correspondences}, Report 17 on triangle--square three-piece dissection with reflections [in Japanese], Zenodo (2026), version 1.0. \href{https://doi.org/10.5281/zenodo.24746072}{doi:10.5281/zenodo.24746072}.
+\bibitem{Oka23} S. Oka, \emph{Individual exclusions for the mixed flat-junction structure (IV)}, Report 23 on triangle--square three-piece dissection with reflections [in Japanese], Zenodo (2026), version 1.0. \href{https://doi.org/10.5281/zenodo.24749989}{doi:10.5281/zenodo.24749989}.
+\bibitem{Oka24} S. Oka, \emph{Batch exclusion of structures using previously established conditions}, Report 24 on triangle--square three-piece dissection with reflections [in Japanese], Zenodo (2026), version 1.0. \href{https://doi.org/10.5281/zenodo.24751423}{doi:10.5281/zenodo.24751423}.
+\bibitem{Oka25} S. Oka, \emph{Terminal exclusion of the isolated-flat structure \(D_3\times D_{10}\)}, Report 25 on triangle--square three-piece dissection with reflections [in Japanese], Zenodo (2026), first edition. \href{https://doi.org/10.5281/zenodo.24753175}{doi:10.5281/zenodo.24753175}.
+\bibitem{Oka26} S. Oka, \emph{Terminal exclusions for individual finite structures and reconciliation of all 52 structures}, Report 26 on triangle--square three-piece dissection with reflections [in Japanese], Zenodo (2026), version 1.0. \href{https://doi.org/10.5281/zenodo.24753731}{doi:10.5281/zenodo.24753731}.
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 Theorem Prover and Programming Language, \emph{CADE 28}, LNCS 12699 (2021), 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{Mathlib} The mathlib Community, The Lean Mathematical Library, \emph{CPP 2020}, 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{Artifact} Triangle--square dissection formal proof, companion Lean artifact, v1.0.0 (2026). \href{\releasepage}{Release, manuscript and replay instructions}.
+\end{thebibliography}
+\end{document}

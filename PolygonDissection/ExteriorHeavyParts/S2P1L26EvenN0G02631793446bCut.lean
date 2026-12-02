@@ -1,0 +1,149 @@
+import PolygonDissection.ExteriorFamilyAction
+import PolygonDissection.ExteriorHeavyParts.S2P1L26Data
+import PolygonDissection.ExteriorHeavyParts.S2P1L26EGL13To186
+import PolygonDissection.ExteriorHeavyParts.S2P1L26EGT9To42
+import PolygonDissection.ExteriorHeavyParts.SelfS2P1L26G1x2x4
+namespace PolygonDissection.ExteriorPortWords.Search.HeavyS2P1L26.Even
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+def prior0 : List Block := [⟨258,2,110787⟩,⟨2760,1,192460⟩,⟨5152,1,3888⟩,⟨57365,1,217151⟩]
+private def terminal0 : RejectedPartition record.model := ⟨HeavyS2P1L26.EGL13To186.c170,HeavyS2P1L26.EGL13To186.rejects _ (by decide +kernel)⟩
+theorem p0 : CoverBook.AtBlocks record.model prior0 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=terminal0.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition terminal0 (by exact fun _ h => h))
+def prior1 : List Block := [⟨320,2,123072⟩,⟨2698,1,180175⟩,⟨5152,1,3888⟩,⟨57365,1,217151⟩]
+private def terminal1 : RejectedPartition record.model := ⟨HeavyS2P1L26.EGL13To186.c186,HeavyS2P1L26.EGL13To186.rejects _ (by decide +kernel)⟩
+theorem p1 : CoverBook.AtBlocks record.model prior1 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=terminal1.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition terminal1 (by exact fun _ h => h))
+def prior2 : List Block := [⟨648,1,2508⟩,⟨7522,1,219635⟩,⟨24597,1,196671⟩,⟨32768,2,20480⟩]
+private def terminal2 : RejectedPartition record.model := ⟨HeavyS2P1L26.EGL13To186.c64,HeavyS2P1L26.EGL13To186.rejects _ (by decide +kernel)⟩
+theorem p2 : CoverBook.AtBlocks record.model prior2 :=
+  FamilyAction.fromSubset (FamilyAction.comp SelfS2P1L26G1x2x4.act2 SelfS2P1L26G1x2x4.act4) (dest:=terminal2.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition terminal2 (by exact fun _ h => h))
+def prior3 : List Block := [⟨648,1,2508⟩,⟨13666,1,188403⟩,⟨18453,1,165439⟩,⟨32768,2,20480⟩]
+private def terminal3 : RejectedPartition record.model := ⟨HeavyS2P1L26.EGL13To186.c13,HeavyS2P1L26.EGL13To186.rejects _ (by decide +kernel)⟩
+theorem p3 : CoverBook.AtBlocks record.model prior3 :=
+  FamilyAction.fromSubset (FamilyAction.comp SelfS2P1L26G1x2x4.act2 SelfS2P1L26G1x2x4.act4) (dest:=terminal3.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition terminal3 (by exact fun _ h => h))
+def prior4 : List Block := [⟨1160,1,2892⟩,⟨4640,1,3504⟩,⟨8194,2,208899⟩,⟨51541,1,210687⟩]
+private def terminal4 : RejectedPartition record.model := ⟨HeavyS2P1L26.EGL13To186.c165,HeavyS2P1L26.EGL13To186.rejects _ (by decide +kernel)⟩
+theorem p4 : CoverBook.AtBlocks record.model prior4 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=terminal4.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition terminal4 (by exact fun _ h => h))
+def prior5 : List Block := [⟨1160,1,2892⟩,⟨4640,1,3504⟩,⟨8256,2,221184⟩,⟨51479,1,222972⟩]
+private def terminal5 : RejectedPartition record.model := ⟨HeavyS2P1L26.EGL13To186.c146,HeavyS2P1L26.EGL13To186.rejects _ (by decide +kernel)⟩
+theorem p5 : CoverBook.AtBlocks record.model prior5 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=terminal5.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition terminal5 (by exact fun _ h => h))
+def prior6 : List Block := [⟨1160,1,2892⟩,⟨4640,1,3504⟩,⟨26967,1,22268⟩,⟨32768,2,20480⟩]
+private def terminal6 : RejectedPartition record.model := ⟨HeavyS2P1L26.EGL13To186.c89,HeavyS2P1L26.EGL13To186.rejects _ (by decide +kernel)⟩
+theorem p6 : CoverBook.AtBlocks record.model prior6 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=terminal6.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition terminal6 (by exact fun _ h => h))
+def prior7 : List Block := [⟨1160,1,2892⟩,⟨4672,1,28032⟩,⟨8224,2,196656⟩,⟨51479,1,222972⟩]
+private def terminal7 : RejectedPartition record.model := ⟨HeavyS2P1L26.EGL13To186.c147,HeavyS2P1L26.EGL13To186.rejects _ (by decide +kernel)⟩
+theorem p7 : CoverBook.AtBlocks record.model prior7 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=terminal7.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition terminal7 (by exact fun _ h => h))
+def prior8 : List Block := [⟨1160,1,2892⟩,⟨7010,1,220019⟩,⟨24597,1,196671⟩,⟨32768,2,20480⟩]
+private def terminal8 : RejectedPartition record.model := ⟨HeavyS2P1L26.EGL13To186.c66,HeavyS2P1L26.EGL13To186.rejects _ (by decide +kernel)⟩
+theorem p8 : CoverBook.AtBlocks record.model prior8 :=
+  FamilyAction.fromSubset (FamilyAction.comp SelfS2P1L26G1x2x4.act1 SelfS2P1L26G1x2x4.act4) (dest:=terminal8.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition terminal8 (by exact fun _ h => h))
+def prior9 : List Block := [⟨258,2,110787⟩,⟨648,1,2508⟩,⟨51221,1,185919⟩]
+theorem p9 : CoverBook.AtBlocks record.model prior9 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t9.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t9 (by exact fun _ h => h))
+def prior10 : List Block := [⟨258,2,110787⟩,⟨648,1,2508⟩,⟨57365,1,217151⟩]
+theorem p10 : CoverBook.AtBlocks record.model prior10 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t10.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t10 (by exact fun _ h => h))
+def prior11 : List Block := [⟨258,2,110787⟩,⟨1216,1,27456⟩,⟨51221,1,185919⟩]
+theorem p11 : CoverBook.AtBlocks record.model prior11 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t11.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t11 (by exact fun _ h => h))
+def prior12 : List Block := [⟨258,2,110787⟩,⟨2760,1,192460⟩,⟨57365,1,217151⟩]
+private def next12 : List Block := [⟨5152,1,3888⟩]
+theorem p12 : CoverBook.AtBlocks record.model prior12 := by
+  apply CoverBook.atBlocks_of_remainder (p:=(CoverBook.Pivot.site 5)) (next:=next12) (by unfold CoverBook.Pivot.valid; decide) (by decide +kernel)
+  exact (List.forall_mem_cons.mpr ⟨(FamilyAction.fromSubset (FamilyAction.id record.model) (prior:=⟨5152,1,3888⟩::prior12) (dest:=prior0) (by decide +kernel) p0),(by simp)⟩)
+def prior13 : List Block := [⟨258,2,110787⟩,⟨8904,1,223692⟩,⟨51221,1,185919⟩]
+theorem p13 : CoverBook.AtBlocks record.model prior13 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t13.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t13 (by exact fun _ h => h))
+def prior14 : List Block := [⟨258,2,110787⟩,⟨9384,1,199548⟩,⟨51221,1,185919⟩]
+theorem p14 : CoverBook.AtBlocks record.model prior14 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t14.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t14 (by exact fun _ h => h))
+def prior15 : List Block := [⟨320,2,123072⟩,⟨648,1,2508⟩,⟨51221,1,185919⟩]
+theorem p15 : CoverBook.AtBlocks record.model prior15 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t15.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t15 (by exact fun _ h => h))
+def prior16 : List Block := [⟨320,2,123072⟩,⟨648,1,2508⟩,⟨57365,1,217151⟩]
+theorem p16 : CoverBook.AtBlocks record.model prior16 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t16.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t16 (by exact fun _ h => h))
+def prior17 : List Block := [⟨320,2,123072⟩,⟨1154,1,15171⟩,⟨51221,1,185919⟩]
+theorem p17 : CoverBook.AtBlocks record.model prior17 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t17.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t17 (by exact fun _ h => h))
+def prior18 : List Block := [⟨320,2,123072⟩,⟨2698,1,180175⟩,⟨57365,1,217151⟩]
+private def next18 : List Block := [⟨5152,1,3888⟩]
+theorem p18 : CoverBook.AtBlocks record.model prior18 := by
+  apply CoverBook.atBlocks_of_remainder (p:=(CoverBook.Pivot.site 5)) (next:=next18) (by unfold CoverBook.Pivot.valid; decide) (by decide +kernel)
+  exact (List.forall_mem_cons.mpr ⟨(FamilyAction.fromSubset (FamilyAction.id record.model) (prior:=⟨5152,1,3888⟩::prior18) (dest:=prior1) (by decide +kernel) p1),(by simp)⟩)
+def prior19 : List Block := [⟨320,2,123072⟩,⟨8842,1,211407⟩,⟨51221,1,185919⟩]
+theorem p19 : CoverBook.AtBlocks record.model prior19 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t19.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t19 (by exact fun _ h => h))
+def prior20 : List Block := [⟨320,2,123072⟩,⟨9384,1,199548⟩,⟨51221,1,185919⟩]
+theorem p20 : CoverBook.AtBlocks record.model prior20 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t20.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t20 (by exact fun _ h => h))
+def prior21 : List Block := [⟨642,1,14787⟩,⟨8200,2,196620⟩,⟨51541,1,210687⟩]
+theorem p21 : CoverBook.AtBlocks record.model prior21 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t21.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t21 (by exact fun _ h => h))
+def prior22 : List Block := [⟨642,1,14787⟩,⟨16661,1,98559⟩,⟨43080,2,112140⟩]
+theorem p22 : CoverBook.AtBlocks record.model prior22 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t22.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t22 (by exact fun _ h => h))
+def prior23 : List Block := [⟨642,1,14787⟩,⟨18453,1,165439⟩,⟨41288,2,176332⟩]
+theorem p23 : CoverBook.AtBlocks record.model prior23 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t23.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t23 (by exact fun _ h => h))
+def prior24 : List Block := [⟨642,1,14787⟩,⟨24597,1,196671⟩,⟨35144,2,210636⟩]
+theorem p24 : CoverBook.AtBlocks record.model prior24 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t24.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t24 (by exact fun _ h => h))
+def prior25 : List Block := [⟨648,1,2508⟩,⟨2370,2,218819⟩,⟨24597,1,196671⟩]
+theorem p25 : CoverBook.AtBlocks record.model prior25 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t25.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t25 (by exact fun _ h => h))
+def prior26 : List Block := [⟨648,1,2508⟩,⟨2370,2,218819⟩,⟨57365,1,217151⟩]
+theorem p26 : CoverBook.AtBlocks record.model prior26 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t26.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t26 (by exact fun _ h => h))
+def prior27 : List Block := [⟨648,1,2508⟩,⟨8194,2,208899⟩,⟨51221,1,185919⟩]
+theorem p27 : CoverBook.AtBlocks record.model prior27 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t27.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t27 (by exact fun _ h => h))
+def prior28 : List Block := [⟨648,1,2508⟩,⟨8194,2,208899⟩,⟨51541,1,210687⟩]
+theorem p28 : CoverBook.AtBlocks record.model prior28 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t28.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t28 (by exact fun _ h => h))
+def prior29 : List Block := [⟨648,1,2508⟩,⟨8224,2,196656⟩,⟨51479,1,222972⟩]
+theorem p29 : CoverBook.AtBlocks record.model prior29 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t29.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t29 (by exact fun _ h => h))
+def prior30 : List Block := [⟨648,1,2508⟩,⟨8256,2,221184⟩,⟨51221,1,185919⟩]
+theorem p30 : CoverBook.AtBlocks record.model prior30 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t30.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t30 (by exact fun _ h => h))
+def prior31 : List Block := [⟨648,1,2508⟩,⟨8256,2,221184⟩,⟨51479,1,222972⟩]
+theorem p31 : CoverBook.AtBlocks record.model prior31 :=
+  FamilyAction.fromSubset (FamilyAction.id record.model) (dest:=HeavyS2P1L26.EGT9To42.t31.blocks) (by decide +kernel)
+    (CoverBook.atBlocks_of_partition HeavyS2P1L26.EGT9To42.t31 (by exact fun _ h => h))
+end PolygonDissection.ExteriorPortWords.Search.HeavyS2P1L26.Even
+#print axioms PolygonDissection.ExteriorPortWords.Search.HeavyS2P1L26.Even.p31

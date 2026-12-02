@@ -1,0 +1,20 @@
+{
+  "proof_source_commit": "73c9c9c828ff580e11c7912e99dd8a537ca4dc32",
+  "manuscript_source_commit": "03579de5213bbfd698bce3007873ff42f065a25c",
+  "proof_sources_sha256": "19de01b4d9a9ebb31d48498c17211e506c76c8a84e3638ea265a7179eab4c2b7",
+  "proof_source_files": 2551,
+  "public_root_sha256": "648c29f2333b9a12d23940f71f4671ea8269e8c7eee5347e72b1273b5a68eea3",
+  "source_link_files": 36,
+  "manuscript_original_sha256": "285b3f112dd0ae3a4a0f77328e02e414a6c5245e0152d2047b0e523dd8589ec3",
+  "validation": "source integrity, independent project-cold public build, declaration type and axiom audit passed",
+  "manuscript_current_sha256": "56224222a478ce623db1e20d24ca974ca783e5ce975d2b97651980a6ca98d2cc",
+  "release_target": "v1.0.0",
+  "release_url": "https://github.com/kanicoro0/triangle-square-dissection/releases/tag/v1.0.0",
+  "manuscript_proof_links_tag": "v1.0.0",
+  "cold_replay": {
+    "build_exit": 0,
+    "public_audit_exit": 0,
+    "record": "verification/cold-replay/README.md",
+    "log_sha256": "6dc5bab16fc3dc591e45c6702786ad13ae63fb30bb71e0336f8d9ea7186667ff"
+  }
+}

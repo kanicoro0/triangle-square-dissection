@@ -1,0 +1,125 @@
+import PolygonDissection.ExteriorHeavyParts.S2P1L12Data
+import PolygonDissection.ExteriorAllBans
+import PolygonDissection.ExteriorPackedSupport
+import PolygonDissection.ExteriorPartitionRows
+namespace PolygonDissection.ExteriorPortWords.Search.HeavyS2P1L12.QGT7To35
+open OddDual
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+private def b0 : Packed.BlockMask record.model := ⟨⟨258,2,12483⟩,128460114902786389031803656752403023164281285477206224986052974553095694610736337287998540802,by decide +kernel⟩
+private def b1 : Packed.BlockMask record.model := ⟨⟨288,2,240⟩,130369807104839476620490943443947025018739909178832588356323368359620858320671622373350313983,by decide +kernel⟩
+private def b2 : Packed.BlockMask record.model := ⟨⟨320,2,24768⟩,122730951331839977475271475086315873204402029079892679589536844561924620732900958940111568895,by decide +kernel⟩
+private def b3 : Packed.BlockMask record.model := ⟨⟨642,1,14787⟩,128363136871663901179161051797428081027016518553709979177652383381295025117090356336322874368,by decide +kernel⟩
+private def b4 : Packed.BlockMask record.model := ⟨⟨672,1,2544⟩,130272829073716988767848338488972082882978829382347902976863481037625721503928822816703516671,by decide +kernel⟩
+private def b5 : Packed.BlockMask record.model := ⟨⟨704,1,27072⟩,122633973300717489622628870130622956174088107839806317327676059766734837041489080789453766655,by decide +kernel⟩
+private def b6 : Packed.BlockMask record.model := ⟨⟨1216,1,27456⟩,122628378414306576861899489075535479195241495393722708697256277755053782017431494311517618175,by decide +kernel⟩
+private def b7 : Packed.BlockMask record.model := ⟨⟨3618,1,13491⟩,128428847646958735947102480335128950772458150536450484053195055998881712361541928495943293952,by decide +kernel⟩
+private def b8 : Packed.BlockMask record.model := ⟨⟨3680,1,25776⟩,122699684076012324390570298668257050110796081846586473444249861962189856868310807030068678655,by decide +kernel⟩
+private def b9 : Packed.BlockMask record.model := ⟨⟨5152,1,3888⟩,130243455920059696774019087949724864832243502328604947268500750319443288117585272649065435135,by decide +kernel⟩
+private def b10 : Packed.BlockMask record.model := ⟨⟨9384,1,220028⟩,4237772040172721317670403714861052940248800326291010059662273341522827758070405486063714307,by decide +kernel⟩
+private def b11 : Packed.BlockMask record.model := ⟨⟨9440,1,224112⟩,3091938211266890794511572959132532067662376625189871757283975937382971999747422025276198911,by decide +kernel⟩
+private def b12 : Packed.BlockMask record.model := ⟨⟨18453,1,1599⟩,130340432016101842310643374230425380494221167796902958041067895576723272689229606557822589318,by decide +kernel⟩
+private def b13 : Packed.BlockMask record.model := ⟨⟨24597,1,196671⟩,12430045494443473430698172039224238434984912818985592857281525244385076261212267846022,by decide +kernel⟩
+private def b14 : Packed.BlockMask record.model := ⟨⟨26647,1,210492⟩,781804512419940850823439842950252850687402825132198204719224206951355516505976478900488193,by decide +kernel⟩
+private def b15 : Packed.BlockMask record.model := ⟨⟨26709,1,222783⟩,3073470032127894794883605125372329483413606793537275991194590809106399445032538461245118854,by decide +kernel⟩
+private def b16 : Packed.BlockMask record.model := ⟨⟨33410,1,113091⟩,6140978284659057670047430771430254797482907805791103143545332585874528068402480849720642560,by decide +kernel⟩
+private def b17 : Packed.BlockMask record.model := ⟨⟨33416,1,121292⟩,1557645631282988077754883039158235634951002251934996819284671767041545306417753170304364547,by decide +kernel⟩
+private def b18 : Packed.BlockMask record.model := ⟨⟨33472,1,125376⟩,411814715580140888318058063055345547811358454996365722998405242475475062343909272794955775,by decide +kernel⟩
+private def b19 : Packed.BlockMask record.model := ⟨⟨37896,1,122636⟩,1528272477642565543929790956424504699806796062071308865464470341122314061511658426332147715,by decide +kernel⟩
+private def b20 : Packed.BlockMask record.model := ⟨⟨41610,1,190927⟩,20912629748382315417118820493080240983377628601883300227814486490609450767820493459417989540,by decide +kernel⟩
+private def b21 : Packed.BlockMask record.model := ⟨⟨41666,1,186819⟩,18620963182521551666945455925551849516516465783658022918949204515191455974999232719994424320,by decide +kernel⟩
+private def b22 : Packed.BlockMask record.model := ⟨⟨51221,1,99903⟩,8118273428455252944189952796893093814043301604762938339569332125035878446322416330249181574,by decide +kernel⟩
+private def b23 : Packed.BlockMask record.model := ⟨⟨83989,1,165439⟩,11954404632252857965014661932409116208288829961817434276621169488319878250382378422868358,by decide +kernel⟩
+private def b24 : Packed.BlockMask record.model := ⟨⟨99904,1,221824⟩,69770720144732374375594566130795847419733703372354880850435965062812604278417643388056633343,by decide +kernel⟩
+private def b25 : Packed.BlockMask record.model := ⟨⟨101002,1,225231⟩,68317076181807592877375041313337169211510736730654956381890068086871022988204028662516810148,by decide +kernel⟩
+private def b26 : Packed.BlockMask record.model := ⟨⟨101064,1,212940⟩,66025410662099638933314876029966406538335672855430201072926213017329983932324457902909747203,by decide +kernel⟩
+private def b27 : Packed.BlockMask record.model := ⟨⟨101600,1,224624⟩,69841134121410283244246687231452073619263922300989505259645592404403676242138482816583733247,by decide +kernel⟩
+private def r0 : Packed.BanMask record.model := ⟨(.cut 0),130370302485407109521180524058200202307293977194619920040712988758680403184853549195737432063,by decide +kernel⟩
+private def r1 : Packed.BanMask record.model := ⟨(.cut 1),130370271410293377034533406524263824228301500041975172441944981780522485963348017550945419263,by decide +kernel⟩
+private def r2 : Packed.BanMask record.model := ⟨(.cut 11),122349473326722575739539843480802856847265054584371933772811132671437139463502669389292896255,by decide +kernel⟩
+private def r3 : Packed.BanMask record.model := ⟨(.cut 13),130243018819558844214587105054795590754107559961733777254416122398506399821579745882709950463,by decide +kernel⟩
+private def r4 : Packed.BanMask record.model := ⟨(.cut 3),130242987744445111727939987520859212675115082809089029666279353376966140688437283255624925183,by decide +kernel⟩
+private def r5 : Packed.BanMask record.model := ⟨(.cut 5),122349442251608843252892725946866528972827244304441385350784310424834064847819325766207799295,by decide +kernel⟩
+private def r6 : Packed.BanMask record.model := ⟨(.cut 7),122222158585760577946299306943667555275556337708915070507011342469913033020590728382414585855,by decide +kernel⟩
+private def r7 : Packed.BanMask record.model := ⟨(.cut 9),122222189660874310432946424477603883149994147988845618918406926759898449547911002987792695295,by decide +kernel⟩
+private def r8 : Packed.BanMask record.model := ⟨.anchor,130370302485407109521180524058200202307293977194619918227645571506444874394916154395924802218,by decide +kernel⟩
+private def r9 : Packed.BanMask record.model := ⟨.half,130370302485407109521180524058200202307293977194619920040712988758680403184853549195200559101,by decide +kernel⟩
+private def bs7 : List (Packed.BlockMask record.model) := [b0,b4,b22]
+def c7 : List Block := bs7.map Packed.BlockMask.block
+private def bs8 : List (Packed.BlockMask record.model) := [b0,b6,b13]
+def c8 : List Block := bs8.map Packed.BlockMask.block
+private def bs9 : List (Packed.BlockMask record.model) := [b0,b8,b13]
+def c9 : List Block := bs9.map Packed.BlockMask.block
+private def bs10 : List (Packed.BlockMask record.model) := [b0,b9,b22]
+def c10 : List Block := bs10.map Packed.BlockMask.block
+private def bs11 : List (Packed.BlockMask record.model) := [b0,b10,b22]
+def c11 : List Block := bs11.map Packed.BlockMask.block
+private def bs12 : List (Packed.BlockMask record.model) := [b0,b11,b22]
+def c12 : List Block := bs12.map Packed.BlockMask.block
+private def bs13 : List (Packed.BlockMask record.model) := [b0,b13,b24]
+def c13 : List Block := bs13.map Packed.BlockMask.block
+private def bs14 : List (Packed.BlockMask record.model) := [b0,b13,b26]
+def c14 : List Block := bs14.map Packed.BlockMask.block
+private def bs15 : List (Packed.BlockMask record.model) := [b0,b13,b27]
+def c15 : List Block := bs15.map Packed.BlockMask.block
+private def bs17 : List (Packed.BlockMask record.model) := [b1,b3,b13]
+def c17 : List Block := bs17.map Packed.BlockMask.block
+private def bs18 : List (Packed.BlockMask record.model) := [b1,b3,b22]
+def c18 : List Block := bs18.map Packed.BlockMask.block
+private def bs19 : List (Packed.BlockMask record.model) := [b1,b5,b12]
+def c19 : List Block := bs19.map Packed.BlockMask.block
+private def bs23 : List (Packed.BlockMask record.model) := [b1,b12,b18]
+def c23 : List Block := bs23.map Packed.BlockMask.block
+private def bs24 : List (Packed.BlockMask record.model) := [b1,b13,b25]
+def c24 : List Block := bs24.map Packed.BlockMask.block
+private def bs26 : List (Packed.BlockMask record.model) := [b1,b14,b17]
+def c26 : List Block := bs26.map Packed.BlockMask.block
+private def bs27 : List (Packed.BlockMask record.model) := [b1,b14,b19]
+def c27 : List Block := bs27.map Packed.BlockMask.block
+private def bs28 : List (Packed.BlockMask record.model) := [b1,b15,b16]
+def c28 : List Block := bs28.map Packed.BlockMask.block
+private def bs29 : List (Packed.BlockMask record.model) := [b1,b20,b23]
+def c29 : List Block := bs29.map Packed.BlockMask.block
+private def bs30 : List (Packed.BlockMask record.model) := [b1,b21,b23]
+def c30 : List Block := bs30.map Packed.BlockMask.block
+private def bs31 : List (Packed.BlockMask record.model) := [b2,b4,b13]
+def c31 : List Block := bs31.map Packed.BlockMask.block
+private def bs32 : List (Packed.BlockMask record.model) := [b2,b4,b22]
+def c32 : List Block := bs32.map Packed.BlockMask.block
+private def bs33 : List (Packed.BlockMask record.model) := [b2,b7,b13]
+def c33 : List Block := bs33.map Packed.BlockMask.block
+private def bs34 : List (Packed.BlockMask record.model) := [b2,b9,b13]
+def c34 : List Block := bs34.map Packed.BlockMask.block
+private def bs35 : List (Packed.BlockMask record.model) := [b2,b9,b22]
+def c35 : List Block := bs35.map Packed.BlockMask.block
+def covers := [c7,c8,c9,c10,c11,c12,c13,c14,c15,c17,c18,c19,c23,c24,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35]
+private def nodes : Array Node := #[.dual ⟨#[0,0,-1,1,-1,0,1,0,0],0⟩,.dual ⟨#[0,0,0,0,0,0,0,0,0],65539⟩,.dual ⟨#[0,0,0,0,0,0,0,0,0],4096⟩,.dual ⟨#[0,0,0,0,0,0,0,-1,-1],8192⟩,.dual ⟨#[0,0,0,0,0,0,0,0,0],1024⟩,.dual ⟨#[0,1,-1,1,-1,1,-1,-1,-1],64⟩,.pivot 16 [(⟨4,16,false⟩,5),(⟨5,16,true⟩,5)],.dual ⟨#[0,-1,1,1,-1,1,-1,-1,-1],196652⟩,.pivot 3 [(⟨2,3,true⟩,6),(⟨3,16,true⟩,7),(⟨3,17,false⟩,7)],.pivot 8 [(⟨8,14,false⟩,8)],.dual ⟨#[0,0,0,0,0,0,0,0,0],1⟩,.dual ⟨#[0,0,0,0,0,0,0,0,0],16⟩,.dual ⟨#[0,0,-1,0,-1,1,1,0,0],0⟩,.palette #[4,1,4,13,4,13,16,13,1,16,13,15,16,13,14,15,16],.dual ⟨#[0,0,0,0,0,0,0,0,0],512⟩,.dual ⟨#[0,-1,1,1,-1,1,-1,-1,-1],66092⟩,.pivot 9 [(⟨8,9,true⟩,7),(⟨9,11,false⟩,7)],.dual ⟨#[0,0,-1,0,-1,1,1,0,-1],0⟩,.pivot 8 [(⟨8,10,true⟩,5),(⟨8,11,false⟩,17),(⟨8,14,false⟩,5)],.pivot 9 [(⟨9,15,false⟩,18),(⟨9,15,true⟩,18)],.pivot 4 [(⟨4,16,false⟩,19),(⟨4,17,true⟩,19)],.palette #[11,13,11,13,11,5,6,9,8,9,13,11,13,13,14,13,13],.dual ⟨#[0,-1,0,0,0,1,0,0,0],0⟩,.pivot 9 [(⟨2,9,true⟩,22),(⟨3,9,false⟩,22)],.palette #[4,13,11,13,4,5,6,6,8,6,13,11,13,13,14,13,13],.dual ⟨#[-1,0,0,0,0,1,0,0,0],0⟩,.pivot 0 [(⟨0,3,true⟩,24),(⟨0,10,false⟩,25)],.pivot 0 [(⟨0,3,true⟩,24),(⟨0,9,true⟩,25)],.pivot 1 [(⟨0,1,true⟩,23),(⟨1,9,false⟩,26),(⟨1,10,true⟩,27)],.pivot 13 [(⟨8,13,false⟩,28),(⟨11,13,true⟩,28)],.dual ⟨#[0,0,0,0,-1,-1,1,-1,-1],0⟩,.palette #[11,13,11,13,11,5,15,9,8,9,13,11,13,13,14,15,13],.palette #[4,13,11,13,4,5,15,15,8,15,13,11,13,13,14,15,13],.pivot 0 [(⟨0,3,true⟩,32),(⟨0,10,false⟩,25)],.pivot 0 [(⟨0,3,true⟩,32),(⟨0,9,true⟩,25)],.pivot 1 [(⟨0,1,true⟩,23),(⟨1,9,false⟩,33),(⟨1,10,true⟩,34)],.pivot 12 [(⟨12,17,false⟩,35),(⟨12,17,true⟩,35)],.palette #[4,16,4,16,4,5,6,16,8,16,6,16,6,13,14,16,16],.palette #[13,16,13,16,13,5,6,11,8,11,12,11,12,13,14,16,16],.palette #[4,16,4,16,4,5,6,11,8,11,12,11,12,13,14,16,16],.palette #[4,16,13,16,4,5,6,16,8,16,6,16,6,13,14,16,16],.pivot 2 [(⟨2,17,true⟩,40)],.pivot 2 [(⟨2,16,false⟩,40)],.pivot 1 [(⟨1,16,true⟩,41),(⟨1,17,false⟩,42)],.pivot 2 [(⟨2,16,false⟩,2)],.dual ⟨#[0,0,0,0,0,0,0,0,0],4⟩,.dual ⟨#[0,0,0,0,0,0,0,0,0],5632⟩,.pivot 0 [(⟨0,16,false⟩,1)],.dual ⟨#[-1,-1,1,0,0,0,1,0,-1],0⟩,.pivot 16 [(⟨2,16,false⟩,48),(⟨3,16,true⟩,48)],.pivot 0 [(⟨0,4,false⟩,49)]]
+private def rows : List (Packed.Entry record.model) := [⟨bs7,r0,0⟩,⟨bs8,r1,1⟩,⟨bs8,r2,2⟩,⟨bs8,r3,3⟩,⟨bs8,r4,3⟩,⟨bs8,r5,2⟩,⟨bs8,r6,4⟩,⟨bs8,r7,4⟩,⟨bs8,r8,9⟩,⟨bs8,r9,10⟩,⟨bs9,r0,11⟩,⟨bs10,r0,12⟩,⟨bs11,r1,13⟩,⟨bs11,r2,2⟩,⟨bs11,r3,3⟩,⟨bs11,r4,3⟩,⟨bs11,r5,2⟩,⟨bs11,r6,4⟩,⟨bs11,r7,14⟩,⟨bs11,r8,15⟩,⟨bs11,r9,10⟩,⟨bs12,r1,11⟩,⟨bs12,r2,2⟩,⟨bs12,r3,2⟩,⟨bs12,r4,3⟩,⟨bs12,r5,11⟩,⟨bs12,r6,1⟩,⟨bs12,r7,14⟩,⟨bs12,r8,5⟩,⟨bs12,r9,10⟩,⟨bs13,r0,1⟩,⟨bs14,r0,16⟩,⟨bs15,r0,20⟩,⟨bs17,r0,10⟩,⟨bs18,r0,10⟩,⟨bs19,r1,14⟩,⟨bs19,r2,3⟩,⟨bs19,r3,14⟩,⟨bs19,r4,21⟩,⟨bs19,r5,3⟩,⟨bs19,r6,3⟩,⟨bs19,r7,3⟩,⟨bs19,r8,29⟩,⟨bs19,r9,11⟩,⟨bs23,r1,14⟩,⟨bs23,r2,2⟩,⟨bs23,r3,30⟩,⟨bs23,r4,31⟩,⟨bs23,r5,2⟩,⟨bs23,r6,3⟩,⟨bs23,r7,3⟩,⟨bs23,r8,36⟩,⟨bs23,r9,11⟩,⟨bs24,r1,37⟩,⟨bs24,r2,3⟩,⟨bs24,r3,38⟩,⟨bs24,r4,39⟩,⟨bs24,r5,3⟩,⟨bs24,r6,3⟩,⟨bs24,r7,3⟩,⟨bs24,r8,43⟩,⟨bs24,r9,11⟩,⟨bs26,r0,44⟩,⟨bs27,r1,45⟩,⟨bs27,r2,2⟩,⟨bs27,r3,3⟩,⟨bs27,r4,3⟩,⟨bs27,r5,45⟩,⟨bs27,r6,22⟩,⟨bs27,r7,46⟩,⟨bs27,r8,10⟩,⟨bs27,r9,11⟩,⟨bs28,r0,47⟩,⟨bs29,r0,14⟩,⟨bs30,r0,23⟩,⟨bs31,r0,0⟩,⟨bs32,r0,0⟩,⟨bs33,r0,50⟩,⟨bs34,r0,11⟩,⟨bs35,r0,12⟩]
+private theorem checked : Packed.batch record.model nodes 4 rows=true := by decide +kernel
+theorem rejects : Rejects record.model covers := rejects_shared (Packed.replay checked) (by decide +kernel)
+def t7 : RejectedPartition record.model := ⟨c7,rejects _ (by decide +kernel)⟩
+def t8 : RejectedPartition record.model := ⟨c8,rejects _ (by decide +kernel)⟩
+def t9 : RejectedPartition record.model := ⟨c9,rejects _ (by decide +kernel)⟩
+def t10 : RejectedPartition record.model := ⟨c10,rejects _ (by decide +kernel)⟩
+def t11 : RejectedPartition record.model := ⟨c11,rejects _ (by decide +kernel)⟩
+def t12 : RejectedPartition record.model := ⟨c12,rejects _ (by decide +kernel)⟩
+def t13 : RejectedPartition record.model := ⟨c13,rejects _ (by decide +kernel)⟩
+def t14 : RejectedPartition record.model := ⟨c14,rejects _ (by decide +kernel)⟩
+def t15 : RejectedPartition record.model := ⟨c15,rejects _ (by decide +kernel)⟩
+def t17 : RejectedPartition record.model := ⟨c17,rejects _ (by decide +kernel)⟩
+def t18 : RejectedPartition record.model := ⟨c18,rejects _ (by decide +kernel)⟩
+def t19 : RejectedPartition record.model := ⟨c19,rejects _ (by decide +kernel)⟩
+def t23 : RejectedPartition record.model := ⟨c23,rejects _ (by decide +kernel)⟩
+def t24 : RejectedPartition record.model := ⟨c24,rejects _ (by decide +kernel)⟩
+def t26 : RejectedPartition record.model := ⟨c26,rejects _ (by decide +kernel)⟩
+def t27 : RejectedPartition record.model := ⟨c27,rejects _ (by decide +kernel)⟩
+def t28 : RejectedPartition record.model := ⟨c28,rejects _ (by decide +kernel)⟩
+def t29 : RejectedPartition record.model := ⟨c29,rejects _ (by decide +kernel)⟩
+def t30 : RejectedPartition record.model := ⟨c30,rejects _ (by decide +kernel)⟩
+def t31 : RejectedPartition record.model := ⟨c31,rejects _ (by decide +kernel)⟩
+def t32 : RejectedPartition record.model := ⟨c32,rejects _ (by decide +kernel)⟩
+def t33 : RejectedPartition record.model := ⟨c33,rejects _ (by decide +kernel)⟩
+def t34 : RejectedPartition record.model := ⟨c34,rejects _ (by decide +kernel)⟩
+def t35 : RejectedPartition record.model := ⟨c35,rejects _ (by decide +kernel)⟩
+end PolygonDissection.ExteriorPortWords.Search.HeavyS2P1L12.QGT7To35
+#print axioms PolygonDissection.ExteriorPortWords.Search.HeavyS2P1L12.QGT7To35.rejects

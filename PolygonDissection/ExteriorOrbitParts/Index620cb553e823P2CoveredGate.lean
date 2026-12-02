@@ -1,0 +1,9 @@
+import PolygonDissection.ExteriorOrbitParts.Index620cb553e823P2
+import PolygonDissection.ExteriorOrbitParts.Routes2H3a82adce8571SlimRouted
+namespace PolygonDissection.ExteriorPortWords.Search.Index620cb553e823P2CoveredGate
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+theorem covered : orbitCover (residualKeys 2) Index620cb553e823P2.seeds Index620cb553e823P2.arrows=true := by
+  exact Routes2H3a82adce8571SlimRouted.covered _ rfl
+end PolygonDissection.ExteriorPortWords.Search.Index620cb553e823P2CoveredGate
+#print axioms PolygonDissection.ExteriorPortWords.Search.Index620cb553e823P2CoveredGate.covered

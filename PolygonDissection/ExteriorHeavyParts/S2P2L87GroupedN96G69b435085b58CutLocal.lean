@@ -1,0 +1,105 @@
+import PolygonDissection.ExteriorFamilyAction
+import PolygonDissection.ExteriorHeavyParts.S2P2L87Data
+import PolygonDissection.ExteriorHeavyParts.S2P2L87ZEGT119To153
+import PolygonDissection.ExteriorHeavyParts.S2P2L87ZEGT87To118
+namespace PolygonDissection.ExteriorPortWords.Search.HeavyS2P2L87.Grouped
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+def prior96 : List Block := [⟨2327,1,100092⟩,⟨16384,2,12288⟩,⟨107208,1,113100⟩]
+theorem p96 : CoverBook.AtBlocks record.model prior96 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t96 (fun _ h => h)
+def prior97 : List Block := [⟨2327,1,100092⟩,⟨16384,2,12288⟩,⟨107720,1,113484⟩]
+theorem p97 : CoverBook.AtBlocks record.model prior97 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t97 (fun _ h => h)
+def prior98 : List Block := [⟨2327,1,100092⟩,⟨16384,2,12288⟩,⟨111688,1,114444⟩]
+theorem p98 : CoverBook.AtBlocks record.model prior98 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t98 (fun _ h => h)
+def prior99 : List Block := [⟨2389,1,124671⟩,⟨24578,2,208899⟩,⟨98304,2,184320⟩]
+theorem p99 : CoverBook.AtBlocks record.model prior99 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t99 (fun _ h => h)
+def prior100 : List Block := [⟨2389,1,124671⟩,⟨24578,2,208899⟩,⟨98952,1,186828⟩]
+theorem p100 : CoverBook.AtBlocks record.model prior100 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t100 (fun _ h => h)
+def prior101 : List Block := [⟨2389,1,124671⟩,⟨24578,2,208899⟩,⟨99464,1,187212⟩]
+theorem p101 : CoverBook.AtBlocks record.model prior101 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t101 (fun _ h => h)
+def prior102 : List Block := [⟨2389,1,124671⟩,⟨24578,2,208899⟩,⟨103432,1,188172⟩]
+theorem p102 : CoverBook.AtBlocks record.model prior102 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t102 (fun _ h => h)
+def prior103 : List Block := [⟨5122,1,3843⟩,⟨18453,1,112191⟩,⟨41256,2,217340⟩]
+theorem p103 : CoverBook.AtBlocks record.model prior103 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t103 (fun _ h => h)
+def prior104 : List Block := [⟨5184,1,28416⟩,⟨8194,2,196611⟩,⟨117021,1,222963⟩]
+theorem p104 : CoverBook.AtBlocks record.model prior104 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t104 (fun _ h => h)
+def prior105 : List Block := [⟨8194,2,196611⟩,⟨16384,2,12288⟩,⟨100693,1,210687⟩]
+theorem p105 : CoverBook.AtBlocks record.model prior105 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t105 (fun _ h => h)
+def prior106 : List Block := [⟨8194,2,196611⟩,⟨17032,1,14796⟩,⟨100693,1,210687⟩]
+theorem p106 : CoverBook.AtBlocks record.model prior106 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t106 (fun _ h => h)
+def prior107 : List Block := [⟨8194,2,196611⟩,⟨17544,1,15180⟩,⟨100693,1,210687⟩]
+theorem p107 : CoverBook.AtBlocks record.model prior107 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t107 (fun _ h => h)
+def prior108 : List Block := [⟨8194,2,196611⟩,⟨21512,1,16140⟩,⟨100693,1,210687⟩]
+theorem p108 : CoverBook.AtBlocks record.model prior108 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t108 (fun _ h => h)
+def prior109 : List Block := [⟨8256,2,221184⟩,⟨18453,1,112191⟩,⟨98946,1,186819⟩]
+theorem p109 : CoverBook.AtBlocks record.model prior109 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t109 (fun _ h => h)
+def prior110 : List Block := [⟨8256,2,221184⟩,⟨18453,1,112191⟩,⟨99210,1,186639⟩]
+theorem p110 : CoverBook.AtBlocks record.model prior110 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t110 (fun _ h => h)
+def prior111 : List Block := [⟨8256,2,221184⟩,⟨18711,1,112380⟩,⟨98952,1,186828⟩]
+theorem p111 : CoverBook.AtBlocks record.model prior111 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t111 (fun _ h => h)
+def prior112 : List Block := [⟨8256,2,221184⟩,⟨18711,1,112380⟩,⟨99464,1,187212⟩]
+theorem p112 : CoverBook.AtBlocks record.model prior112 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t112 (fun _ h => h)
+def prior113 : List Block := [⟨8514,2,221379⟩,⟨17544,1,15180⟩,⟨34837,1,120383⟩]
+theorem p113 : CoverBook.AtBlocks record.model prior113 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t113 (fun _ h => h)
+def prior114 : List Block := [⟨8514,2,221379⟩,⟨18453,1,112191⟩,⟨66696,1,166732⟩]
+theorem p114 : CoverBook.AtBlocks record.model prior114 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t114 (fun _ h => h)
+def prior115 : List Block := [⟨8514,2,221379⟩,⟨18453,1,112191⟩,⟨98952,1,186828⟩]
+theorem p115 : CoverBook.AtBlocks record.model prior115 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t115 (fun _ h => h)
+def prior116 : List Block := [⟨8898,1,223683⟩,⟨18453,1,112191⟩,⟨98304,2,184320⟩]
+theorem p116 : CoverBook.AtBlocks record.model prior116 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t116 (fun _ h => h)
+def prior117 : List Block := [⟨8898,1,223683⟩,⟨18453,1,112191⟩,⟨98568,2,184524⟩]
+theorem p117 : CoverBook.AtBlocks record.model prior117 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t117 (fun _ h => h)
+def prior118 : List Block := [⟨8898,1,223683⟩,⟨18717,1,112371⟩,⟨98304,2,184320⟩]
+theorem p118 : CoverBook.AtBlocks record.model prior118 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT87To118.t118 (fun _ h => h)
+def prior119 : List Block := [⟨9162,1,223503⟩,⟨18453,1,112191⟩,⟨98304,2,184320⟩]
+theorem p119 : CoverBook.AtBlocks record.model prior119 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT119To153.t119 (fun _ h => h)
+def prior120 : List Block := [⟨9354,1,199503⟩,⟨18453,1,112191⟩,⟨65856,2,188608⟩]
+theorem p120 : CoverBook.AtBlocks record.model prior120 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT119To153.t120 (fun _ h => h)
+def prior121 : List Block := [⟨9354,1,199503⟩,⟨18453,1,112191⟩,⟨98592,2,184560⟩]
+theorem p121 : CoverBook.AtBlocks record.model prior121 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT119To153.t121 (fun _ h => h)
+def prior122 : List Block := [⟨9410,1,224067⟩,⟨18717,1,112371⟩,⟨98304,2,184320⟩]
+theorem p122 : CoverBook.AtBlocks record.model prior122 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT119To153.t122 (fun _ h => h)
+def prior123 : List Block := [⟨17538,1,15171⟩,⟨34837,1,120383⟩,⟨65856,2,188608⟩]
+theorem p123 : CoverBook.AtBlocks record.model prior123 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT119To153.t123 (fun _ h => h)
+def prior124 : List Block := [⟨18453,1,112191⟩,⟨40962,2,217091⟩,⟨66240,1,190912⟩]
+theorem p124 : CoverBook.AtBlocks record.model prior124 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT119To153.t124 (fun _ h => h)
+def prior125 : List Block := [⟨18453,1,112191⟩,⟨40962,2,217091⟩,⟨66504,1,190732⟩]
+theorem p125 : CoverBook.AtBlocks record.model prior125 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT119To153.t125 (fun _ h => h)
+def prior126 : List Block := [⟨18453,1,112191⟩,⟨41226,2,217295⟩,⟨66720,1,166768⟩]
+theorem p126 : CoverBook.AtBlocks record.model prior126 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT119To153.t126 (fun _ h => h)
+def prior127 : List Block := [⟨18453,1,112191⟩,⟨41610,1,219599⟩,⟨65856,2,188608⟩]
+theorem p127 : CoverBook.AtBlocks record.model prior127 :=
+  CoverBook.atBlocks_of_partition HeavyS2P2L87.ZEGT119To153.t127 (fun _ h => h)
+end PolygonDissection.ExteriorPortWords.Search.HeavyS2P2L87.Grouped
+#print axioms PolygonDissection.ExteriorPortWords.Search.HeavyS2P2L87.Grouped.p127

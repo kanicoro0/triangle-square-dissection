@@ -1,0 +1,18 @@
+Integration candidate for the interior-connected theorems
+Main base 0148ca4626df54d070203a17918dd882019e056a
+Scope base 57aae2c7b3ac3f5d740454e9ae02b16eb18540b2
+Lean 4.19.0; mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Compiled PolygonDissection.lean to a new root olean using the previously checked dependencies.
+In a separate Lean process, check.lean imported only PolygonDissection.
+audit_public.py --check reproduced the receipt and the source inventory.
+sha256sum verified all 2,551 entries. All 2,541 simple-proof entries match the
+main inventory; the ten additions match the accepted scope base. The root has a
+separate hash in public-proof.json. This was a cached integration audit.
+
+'PolygonDissection.DissectionTheorem.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.DissectionTheorem.arbitraryScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.DissectionTheorem.equalArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.InteriorConnectedTheorem.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.InteriorConnectedTheorem.arbitraryScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.InteriorConnectedTheorem.equalArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolygonDissection.InteriorScope.regularize_disconnected' depends on axioms: [propext, Classical.choice, Quot.sound]

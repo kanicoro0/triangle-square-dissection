@@ -1,0 +1,14 @@
+import PolygonDissection.ExteriorRefineSlice
+import PolygonDissection.ExteriorReplayParts.Run0P52L0.B2S2LL
+import PolygonDissection.ExteriorReplayParts.Run0P52L0.B2S2LR
+
+namespace PolygonDissection.ExteriorPortWords.Search.Run0P52L0
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+theorem B2S2L : sliceCheck record.model record.weights (.cut 1) 8 2=true := by
+  apply slice_of_halves (by decide)
+  · exact B2S2LL
+  · exact B2S2LR
+
+end PolygonDissection.ExteriorPortWords.Search.Run0P52L0
