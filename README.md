@@ -12,7 +12,7 @@ construction comes from the literature.
   and [simple-polygon theorem](PolygonDissection/DissectionTheorem.lean),
   both through `import PolygonDissection`
 - [Reproduction](PROOF-REPLAY.md) and [source provenance](PROVENANCE.json)
-- [Successful independent project-cold replay](verification/README.md)
+- [Successful project-cold rebuild](verification/README.md)
 
 The lower bound concerns pieces with connected interiors, including pieces
 that need not be regular closed before the scope reduction. The exported
@@ -36,5 +36,7 @@ human contributor's role, contact information, and disclosure. This is
 not a claim of independent human authorship or a human-verified proof.
 
 See the [recommended citation](CITATION.md) for how to refer to the report
-and Lean artifact. The verification records give the status of independent
-reproduction. See the [license terms](LICENSE.md) for the code, manuscript and figures.
+and Lean artifact. The recorded project-cold rebuild was performed by the project using Codex,
+starting without project build outputs and reusing the pinned external
+dependency caches. It was not an independent third-party reproduction.
+Third-party reproduction and independent mathematical review remain pending. See the [license terms](LICENSE.md) for the code, manuscript and figures.
