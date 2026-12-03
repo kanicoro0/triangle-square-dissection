@@ -8,7 +8,12 @@ This rebuild was performed within the project using Codex, not by an
 independent third party. The source and artifact commit IDs above identify
 private historical snapshots; they are not commits in the public repository.
 The public v1.0.0 tag provides the released proof sources, whose identity is
-recorded by the source inventory and dependency lock.
+recorded by the source inventory and dependency lock at the tag.
+
+For the separate third-party result on the same proof sources, see
+[Issue #2](https://github.com/kanicoro0/triangle-square-dissection/issues/2) and the
+[scope comparison](../README.md#independent-third-party-rebuild).
+This run log records the project's pre-correction sources.
 
 The project started without existing build outputs. External dependency caches were reused. A memory failure in the two-worker run was followed by a one-worker continuation with project objects produced in this same replay.
 

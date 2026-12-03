@@ -1,14 +1,20 @@
 import Mathlib
 
 /-!
-# Problem statements (current target: generalSimpleGoal)
+# Problem statements and scope
 
-Unbuilt definition-only draft, intentionally not imported by the root module.
-The current research target is the simple-polygon case with reflections.
-The extension of the paper's Lemma 16 to reflection-allowed dissections is
-not established here; the other goals below are retained for later research.
-No cut graph, finite model, angle lattice, regularity, orientation, or bound on
-the number of sides is assumed in the broad problem. See PROBLEM-SCOPE-AUDIT.md.
+This definitions module is included in the public import closure of
+`PolygonDissection`. The public theorems in `DissectionTheorem.lean` and
+`InteriorConnectedTheorem.lean` rule out common dissections into at most three
+simple polygonal pieces and polygonal pieces with connected interiors,
+respectively, allowing orientation-reversing rigid motions. Their normalized,
+arbitrary-scale, and Lebesgue equal-area formulations are available.
+
+The broader goals below, including point-connected pieces with disconnected
+interiors and arbitrary disconnected pieces, are not claimed as nonexistence
+theorems. No cut graph, finite model, angle lattice, orientation restriction,
+or bound on the number of sides is imposed in these definitions.
+See the repository's README and the public theorem modules for the scope.
 The product topology is used, but Euclidean distance is specified explicitly
 (the default product metric need not be Euclidean).
 -/
@@ -126,7 +132,7 @@ noncomputable def NormalizedGoal (kind : Set Plane → Prop) : Prop :=
 
 /-- Arbitrary positive equal-area side lengths and arbitrary target placements.
 The scalar equality is the area equality for these standard polygons.
-Its equivalence with measure-theoretic equal area is a proof obligation. -/
+Its equivalence with measure-theoretic equal area is proved in ProblemArea. -/
 noncomputable def GeneralGoal (kind : Set Plane → Prop) : Prop :=
   ∀ a s : ℝ, 0 < a → 0 < s → Real.sqrt 3 * a^2 = 4*s^2 →
     ∀ T S : Set Plane, RigidImage (triangle a) T → RigidImage (square s) S →
@@ -140,9 +146,8 @@ noncomputable def disconnectedGoal : Prop := GeneralGoal PolygonalSet
 noncomputable def regularDisconnectedGoal : Prop := GeneralGoal RegularPolygonalSet
 
 /-- Conservative broad reading, not an assertion of equivalence with the
-paper's intended meaning of region. The ordinary mathematical equivalence
-with disconnectedGoal is recorded in PROBLEM-SCOPE-AUDIT §7; no Lean
-equivalence theorem has yet been checked. -/
+paper's intended meaning of region. Neither this broad nonexistence goal nor
+disconnectedGoal is established by the public nonexistence theorems. -/
 noncomputable def originalGoal : Prop := GeneralGoal ConnectedPolygon
 
 /-- Broad connected reading with overlap restricted to shared boundaries.

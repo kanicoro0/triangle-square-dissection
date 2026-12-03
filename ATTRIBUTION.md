@@ -18,11 +18,10 @@ authorship of the mathematical proof.
 
 At the present stage, Ariga has not independently verified or fully
 understood the mathematical argument. The formal verification records are
-provided for independent examination. Kernel verification of the formal
-statements must be distinguished from human understanding, mathematical
-review of the correspondence between the formal statements and the intended
-problem, and independent reproduction of the complete build. See the
-[verification records](verification/README.md) for the actual status.
+provided for independent examination. A third party reported a successful
+rebuild, type checks, an axiom audit, and a reading of the problem
+definitions. Independent mathematical review of the manuscript remains
+pending. [Issue #2](https://github.com/kanicoro0/triangle-square-dissection/issues/2) · [Verification records](verification/README.md)
 
 The report is being prepared for mathematical review. AI systems are not
 listed as academic authors or treated as bearers of authorial accountability.

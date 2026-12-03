@@ -3,7 +3,10 @@
 Use a fresh checkout of [Lean artifact v1.0.0](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/v1.0.0)
 with Git, Lean 4.19.0 (see `lean-toolchain`), Python 3
 and Node.js. The lock file pins the nine external packages. Run the following
-from the repository root.
+from the repository root. The same commands apply to a fresh checkout of
+main, using that checkout's own checksums and receipt. For the independent
+run on the released proof sources, see [Issue #2](https://github.com/kanicoro0/triangle-square-dissection/issues/2) and the
+[comparison of the checked snapshots](verification/README.md#independent-third-party-rebuild).
 
 ```sh
 sha256sum -c --quiet SHA256SUMS
@@ -36,7 +39,9 @@ two illustrative finite examples from the manuscript.
 
 ## Compile and verify the manuscript
 
-For manuscript v1.0.1, use this edition's TeX source and install pdfLaTeX
+To reproduce the released manuscript v1.0.1, use the TeX source from
+the `manuscript-v1.0.1` tag. The TeX on main contains a later verification
+note. Install pdfLaTeX
 with the packages loaded in the preamble, including TikZ. Run the following
 command three times from `research/proof/paper/`.
 
