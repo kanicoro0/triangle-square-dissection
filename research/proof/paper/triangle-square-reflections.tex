@@ -4,7 +4,7 @@
 \usepackage[margin=26mm]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
-\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}\usepackage{xurl}\hypersetup{pdftitle={Triangle-square dissection with reflections: a formal proof of the four-piece lower bound},pdfsubject={Research report and companion Lean artifact, v1.0.0},pdfkeywords={polygon dissection, reflections, Lean, finite certificates}}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}\usepackage{xurl}\hypersetup{pdftitle={Triangle-square dissection with reflections: a formal proof of the four-piece lower bound},pdfsubject={Manuscript v1.0.1; Lean artifact v1.0.0},pdfkeywords={polygon dissection, reflections, Lean, finite certificates}}
 \usepackage{listings}
 \lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,keepspaces=true}
 \newtheorem{theorem}{Theorem}
@@ -32,7 +32,7 @@
 \normalsize Research initiated and coordinated by Kaito Ariga (k.a.256)\\
 \small Independent researcher\\
 \small \href{mailto:ka2pow8@gmail.com}{\texttt{ka2pow8@gmail.com}}}
-\date{v1.0.0 (2026) --- research report for mathematical review}
+\date{Manuscript v1.0.1 (2026) --- Lean artifact v1.0.0}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -80,7 +80,9 @@ Apply independent isometries to the two targets, then a common positive scaling.
  S=[0,1]^2,\quad T=\operatorname{conv}\{(0,0),(a,0),(a/2,\sqrt3 a/2)\},
  \qquad a=2/\sqrt[4]{3}.
 \]
-Here $3/2<a<2$ and $a>\sqrt2$. Each piece has diameter at most $\sqrt2$, because its image lies in $S$. The three vertices of $T$ must therefore be owned by distinct pieces. If there are at most three pieces, there are exactly three, each containing its own triangular vertex and neither of the others. A vertex cannot belong to two owners: each owner can cover at most one of the three vertices. The same diameter observation prohibits two opposite square corners in a piece. See Figure~\ref{fig:targets}.
+Here $3/2<a<2$ and $a>\sqrt2$. Each piece has diameter at most $\sqrt2$, because its image lies in $S$. The three vertices of $T$ must therefore be owned by distinct pieces. If there are at most three pieces, there are exactly three, each containing its own triangular vertex and neither of the others. A vertex cannot belong to two owners: each owner can cover at most one of the three vertices. See Figure~\ref{fig:targets}.
+
+For opposite square corners, use a square symmetry to take the diagonal to $(0,0),(1,1)$. If one piece contains both endpoints, the image of its triangular vertex must be one of them. Otherwise the two vectors from the triangular vertex to their preimages have positive dot product in the acute triangle cone, whereas the corresponding vectors in the square have nonpositive dot product. After a further symmetry, take the image of the triangular vertex to be $(0,0)$. The unique owner contains short segments along both incident triangle sides, so their transported side vectors $u,v$ lie in the closed first quadrant. Containment in the triangle gives $(1,1)=ru+sv$ with $r,s\ge0$ and $r+s\le1$. For $k=a^2$ and $w=u+v$, these conditions yield $(w_x+w_y)^2\le(3k/2)^2$, while the first-quadrant condition and the $60^\circ$ angle give $(w_x+w_y)^2\ge 11k/2$. This contradicts $k<22/9$. See \src{TargetDiagonalClosure}{common_pieces_no_diagonal}. Oka proves the same diagonal separation for simple pieces using projection and angle bounds \cite[Lemma~1]{Oka27}.
 
 \begin{figure}[htbp]
 \centering
@@ -121,6 +123,7 @@ Let $b$ be the number of internal branches incident at exterior vertices, counte
 \begin{equation}\label{eq:budget}
  b+q=\sum_v(\deg v-2)=4.
 \end{equation}
+Oka uses the same Euler budget to classify reduced cut graphs in Report~27 \cite[\S2]{Oka27}.
 Every open triangular side contains a port, by the distinct tip owners; hence $q_T\le1$. There are at least two distinct exterior branch sites in the square, since a single owner cannot contain its opposite corners. Thus $q_S\le2$.
 
 A \emph{genuine flat pass} is a real owner continuing straight at an interior degree-three vertex (one sector has angle $\pi$). Each such vertex gives exactly one pass. A degree-two artificial subdivision point, or an ordinary nonstraight bend with two owners, does not count. Retain true corners, original target corners and branching vertices; suppress the other artificial points. Define a stop for an oriented retained occurrence to mean an exterior occurrence or a true corner of that owner. The nonstopping retained real occurrences are exactly the passes in this setting. The compressed common interval along an interface still has its actual endpoints and reversed twin.
@@ -141,6 +144,8 @@ The score is preserved by congruence, including reflections. Two complementary s
 Let $\mathcal E$ consist of all owner-tagged true-edge occurrences in the two placements, oriented consistently around their interiors. There are two involutions. The congruence involution $C$ transports an edge to the other placement by its own piece motion. It is free and preserves length. The overlap involution $I$ acts within a placement: it pairs two real true edges with exactly reversed endpoints, and fixes an edge without such a partner. In particular partial overlaps are not paired. Uniqueness of the full opposite edge follows from the two local sides of an interface and the absence of interior overlap. These maps lift to the two endpoint slots of each edge. Under the lifted overlap a nonfixed slot stays at the physical point but changes owner; under congruence it is transported to the actual image or inverse image. Both lifts commute with switching the endpoint bit.
 
 The nontrivial $C,I$ edges form paths and cycles, with degree one exactly at fixed points of $I$. Call those fixed true edges \emph{leaves}. Every path beginning at a leaf ends at a distinct leaf, with a $C$ step at both ends. Pair the two endpoints of each such path. This gives an actual involutive pairing of all leaves preserving their positive lengths, together with a reversal bit for each pair. The endpoint lift carries both corresponding slots along the very same path. Closed paths do not contribute leaves. No choice of a different length-compatible pairing is made later in the proof.
+
+Oka's maximal-edge paths likewise induce a length-preserving involution of the terminals, with a single endpoint exchange bit carried by the common path of both endpoints \cite[\S3]{Oka27}\cite[\S4]{Oka28}. Both constructions transfer between owners only at full-edge coincidences.
 
 \begin{figure}[htbp]
 \centering
@@ -209,6 +214,8 @@ Use the angle units of Lemma~\ref{lem:passes}. Give each edge of $G$ the real we
 \begin{equation}\label{eq:component}
  \sum_{v\in H}c(v)=0,\qquad \sum_{v\in H}(\deg_G v-2)=2\beta-2.
 \end{equation}
+The component balance also appears as signed angle flow in Oka's Reports~27 and~28 \cite[\S4]{Oka27,Oka28}. With the same angle units and placement signs, Oka's weight is $s_v(6d_v-\omega_v)$, the negative of $c(v)$, where $\omega_v$ sums the true angles. On a tree, deleting one edge leaves a subtree whose charge determines the angle carried by that edge. We also use the degree-excess identity to track cycle rank.
+
 An omitted ordinary true-corner site has charge zero and degree two. The finite profile retains all other weighted sites and every unmatched endpoint, with a consistent map from names to tagged actual vertices. The weighted coverage theorem states equality of both weight sums on every physical fiber. This justifies applying \eqref{eq:component} after omission of arbitrarily many neutral sites.
 
 \subsection{Visible positive rank}\label{sec:visible}
@@ -268,6 +275,8 @@ The two hypothetical placements supply an indexed model of Appendix~\ref{app:pro
 \end{lemma}
 \begin{proof}[Explanation of the checked proof]
 The exact leaf inventory of Section~\ref{sec:inventory} and Appendix~\ref{app:profiles} supplies a bijection of leaf indices to actual leaves, and an injective site map respecting both endpoints. The name weights cover all actual charge and degree excess, with omitted neutral sites contributing zero. Partition the names by their actual $G$ components. Equation~\eqref{eq:component} gives the block conditions and $h_B=\beta+1$. Each actual matched pair preserves endpoint components, proving the two parity conditions. Lemma~\ref{lem:visible} gives the positive-rank block and the no-return restriction. Lemma~\ref{lem:trace} bounds the actual trace classes, which map onto the finite classes touching a block: equal physical sites have equal names, and every fixed endpoint has a leaf index. Any coloring constant on the links factors through these classes, so it satisfies the site law.
+
+The distinction between classifying cut types and covering their physical edge correspondences by the tested finite inputs is explicit in Oka's Reports~27 and~28 \cite[\S6]{Oka27}\cite[\S\S3--6]{Oka28}. Here the coverage must preserve the pairing and endpoint data needed by the finite forcing theorem.
 
 Use actual positive Euclidean edge lengths; the actual matching preserves them. The exterior rows sum consecutive intervals on each target side, and each internal run row is the difference of two collinear decompositions of the same interval. This gives \eqref{eq:metric} with $a'=a$. If two distinct real true edges had the same unordered endpoints, they would be exact reversed overlaps by their opposite local interior sides, contrary to being leaves. Thus their indexed chords are distinct.
 
@@ -375,9 +384,16 @@ Reports~23 and~24 give finite exclusions for specified inputs. Report~23 treats 
 
 Report~25 gives a terminal exclusion for the specified \(D_3\times D_{10}\) model with an isolated flat junction \cite[\S\S1--5]{Oka25}. Report~26 gives terminal exclusions for the specified \(D_2\times D_{11}\) and \(D_3\times D_{13}\) models. It combines 48 exclusions recorded in the earlier ledger with four individually treated structures, so that conditional exclusions have been reported for all 52 cut structures. Report~26 leaves open the reduction of arbitrary geometric dissections to the tested finite models, including the completeness of the upstream candidate lists and the treatment of interacting flat junctions and exceptional coincidences \cite[\S\S2--5]{Oka26}.
 
+Report~27 derives a reduced cut-graph classification, a maximal-edge terminal pairing, and signed angle conservation. For the specified $D_2\times A_5$ configuration with one interior flat junction in each placement, it counts six exterior and three unmatched interior edges per placement, yielding 18 terminals and nine paths \cite[\S\S2--5]{Oka27}. This gives a finite space of pairings with endpoint exchange bits. Coverage by the 467 keys treated in Report~23 is a further condition. Section~6 of Report~27 states the two premises for the general conclusion: coverage of every dissection by the specified finite key sets and verification of all the finite exclusions \cite[\S6]{Oka27}.
+
+Report~28 records 52 paired topological and angular structures after imposing boundary-ownership and angle conditions. It distinguishes this finite classification from coverage of the physical correspondences by the key sets assigned to those types. It consolidates the earlier exclusions and concludes nonexistence for dissections whose data enter the specified finite models, taking the reported exclusions as premises \cite[\S\S3--6]{Oka28}. The literature comparison here covers Oka's series through Report~28.
+
 In the present proof, Lemma~\ref{lem:supply} produces the input to the certified forcing theorem from an arbitrary dissection covered by Theorem~\ref{thm:main}, and the resulting phase constraints are used in the area obstruction.
 
-The full checked proof uses Lean~4 \cite{Lean} and mathlib \cite{Mathlib}. The project sources and certificates are available in the repository \cite{Artifact}. The public root exposes the six statements and a disconnected regularization equivalence; the latter is not a disconnected nonexistence theorem. The saved public audit records a successful build using previously checked dependencies, an import-only consumer check, and standard axioms only. A separate project-cold replay succeeded with the locked external dependency caches. Its public-root build and public type and axiom audit both exited with code zero. See the tagged \href{\repo/verification/README.md}{verification record}. We distinguish these checks from the present editorial reconstruction and the independent small integer censuses. This manuscript is prepared for external review, not represented as already refereed.
+\paragraph{Research chronology.}
+The project's retained Git history records the scale-separating projection and localization at genuine flat passes in snapshot \texttt{3024ca6e}, dated 1 December 2026 at 09:06 JST. The \href{https://zenodo.org/api/records/24717435}{Zenodo record} for Report~3 was created that day at 21:40 JST \cite{Oka3}. The fixed proof is recorded in the 2 December snapshot \texttt{73c9c9c8}, before the Oka citations were added in the retained manuscript history. The project examined the public reports and cited them for comparison. The review of retained records and the fixed source identified no incorporation of arguments from those reports into that proof. This finding is limited to the records and source inspected. The two snapshot identifiers refer to the project's private research history.
+
+The full checked proof uses Lean~4 \cite{Lean} and mathlib \cite{Mathlib}. The project sources and certificates are available in the repository \cite{Artifact}. The public root exposes the six statements and a disconnected regularization equivalence; the latter is not a disconnected nonexistence theorem. The saved public audit records a successful build using previously checked dependencies, an import-only consumer check, and standard axioms only. The project performed a separate project-cold rebuild using Codex. It began without project build outputs and reused the locked external dependency caches. The public-root build and public type and axiom audit both exited with code zero. Independent third-party reproduction remains pending. See the tagged \href{\repo/verification/README.md}{verification record}. We distinguish these checks from the present editorial reconstruction and the independent small integer censuses. This manuscript is prepared for external review, not represented as already refereed.
 
 \appendix
 \section{Explicit profile enumeration}\label{app:profiles}
@@ -494,8 +510,10 @@ The first command obtains the dependency cache; a fresh project checkout still n
 \bibitem{Oka24} S. Oka, \emph{Batch exclusion of structures using previously established conditions}, Report 24 on triangle--square three-piece dissection with reflections [in Japanese], Zenodo (2026), version 1.0. \href{https://doi.org/10.5281/zenodo.24751423}{doi:10.5281/zenodo.24751423}.
 \bibitem{Oka25} S. Oka, \emph{Terminal exclusion of the isolated-flat structure \(D_3\times D_{10}\)}, Report 25 on triangle--square three-piece dissection with reflections [in Japanese], Zenodo (2026), first edition. \href{https://doi.org/10.5281/zenodo.24753175}{doi:10.5281/zenodo.24753175}.
 \bibitem{Oka26} S. Oka, \emph{Terminal exclusions for individual finite structures and reconciliation of all 52 structures}, Report 26 on triangle--square three-piece dissection with reflections [in Japanese], Zenodo (2026), version 1.0. \href{https://doi.org/10.5281/zenodo.24753731}{doi:10.5281/zenodo.24753731}.
+\bibitem{Oka27} S. Oka, \emph{Foundations of the general reduction and signed endpoint correspondence}, Report 27 on triangle--square three-piece dissection with reflections [in Japanese], Zenodo (2026), version 1.0, 4 pp. \href{https://doi.org/10.5281/zenodo.24754201}{doi:10.5281/zenodo.24754201}.
+\bibitem{Oka28} S. Oka, \emph{Classification of all 52 structures and summary of finite exclusions}, Report 28 on triangle--square three-piece dissection with reflections [in Japanese], Zenodo (2026), version 1.0, 3 pp. \href{https://doi.org/10.5281/zenodo.24754411}{doi:10.5281/zenodo.24754411}.
 \bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 Theorem Prover and Programming Language, \emph{CADE 28}, LNCS 12699 (2021), 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
 \bibitem{Mathlib} The mathlib Community, The Lean Mathematical Library, \emph{CPP 2020}, 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
-\bibitem{Artifact} Triangle--square dissection formal proof, companion Lean artifact, v1.0.0 (2026). \href{\releasepage}{Release, manuscript and replay instructions}.
+\bibitem{Artifact} Triangle--square dissection formal proof, companion Lean artifact, v1.0.0 (2026). \href{\releasepage}{Fixed proof sources, release and replay instructions}.
 \end{thebibliography}
 \end{document}

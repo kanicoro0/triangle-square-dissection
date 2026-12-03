@@ -1,4 +1,6 @@
-# Verification of v1.0.0
+# Verification records
+
+## Lean artifact v1.0.0
 
 The fixed export checked 2,551 reachable Lean modules plus the public root,
 including every individual SHA-256 digest, the aggregate inventory digest,
@@ -22,7 +24,7 @@ equivalence. Each depends only on `propext`, `Classical.choice`, and
 These checks exercise the manuscript's examples. The proof's full coverage
 comes from the Lean development.
 
-## Release manuscript
+## Manuscript v1.0.0
 
 The v1.0.0 manuscript was compiled in three passes with pdfTeX 1.40.26
 (TeX Live 2025/dev/Debian) to 18 A4 pages. The final log had zero unresolved references,
@@ -31,10 +33,29 @@ seven Oka DOI links and 43 distinct tagged file links were checked against the s
 source tree. The Report 25 and 26 citations and the cold replay statement appear in the final PDF text. See
 [PDF-SHA256SUMS](../PDF-SHA256SUMS) for the release PDF digest.
 
+## Manuscript v1.0.1
+
+The revised TeX source compiled in three passes using pdfTeX 1.40.29
+(TeX Live 2026) to 19 A4 pages. The final log had no undefined citations or
+references and no overfull or underfull boxes. The rendered pages, title-block
+credit, AI disclosure, licenses and nine Oka DOI links were checked. The
+PDF contains 44 distinct tagged file links, including 37 Lean modules
+and the Lean audit client. The revised diagonal-separation argument links to
+`TargetDiagonalClosure.common_pieces_no_diagonal` and cites Oka's Report 27,
+Lemma 1. The DOI records for Reports 27 and 28 resolve to public PDFs that
+matched the copies supplied for review byte for byte.
+
+[PDF-SHA256SUMS](../PDF-SHA256SUMS) records both PDF digests and
+[PROVENANCE.json](../PROVENANCE.json) identifies the revised TeX digest.
+The released Lean sources, dependency lock and proof inventory were verified
+by byte comparison with v1.0.0. This manuscript revision involved no new Lean
+build or kernel run. The project-cold rebuild above was performed within the
+project using Codex. Independent third-party reproduction remains pending.
+
 ## Manuscript correspondence
 
 The theorem uses the compact finite-segment definition in
-[ProblemStatement.lean](../PolygonDissection/ProblemStatement.lean), which the
+[ProblemStatement.lean](https://github.com/kanicoro0/triangle-square-dissection/blob/v1.0.0/PolygonDissection/ProblemStatement.lean), which the
 public root reaches. Its opening module comment describes an earlier draft
 state. The checked types use the declarations in the source and the import
 closure in the inventory.

@@ -29,4 +29,4 @@ listed as academic authors or treated as bearers of authorial accountability.
 The use of conventional first-person plural in the mathematical exposition
 does not assert independent human authorship.
 
-The [recommended citation](CITATION.md) includes this research role and the v1.0.0 version identifier.
+The [recommended citation](CITATION.md) includes this research role and identifies manuscript v1.0.1 and Lean artifact v1.0.0 separately.

@@ -7,7 +7,7 @@
   "source_link_files": 36,
   "manuscript_original_sha256": "285b3f112dd0ae3a4a0f77328e02e414a6c5245e0152d2047b0e523dd8589ec3",
   "validation": "source integrity, project-cold public build, declaration type and axiom audit passed within the project using Codex; independent third-party reproduction pending",
-  "manuscript_current_sha256": "56224222a478ce623db1e20d24ca974ca783e5ce975d2b97651980a6ca98d2cc",
+  "manuscript_current_sha256": "6fff6b174a586a67913b9d56e39d74e63fe696a357647756b3f051b02c598285",
   "release_target": "v1.0.0",
   "release_url": "https://github.com/kanicoro0/triangle-square-dissection/releases/tag/v1.0.0",
   "manuscript_proof_links_tag": "v1.0.0",
@@ -17,5 +17,27 @@
     "record": "verification/cold-replay/README.md",
     "log_sha256": "6dc5bab16fc3dc591e45c6702786ad13ae63fb30bb71e0336f8d9ea7186667ff"
   },
-  "historical_commit_scope": "proof_source_commit and manuscript_source_commit identify private research snapshots; they are not publicly resolvable commits"
+  "historical_commit_scope": "proof_source_commit and manuscript_source_commit identify private research snapshots; they are not publicly resolvable commits",
+  "manuscript_revision": {
+    "version": "v1.0.1",
+    "release_tag": "manuscript-v1.0.1",
+    "based_on_public_commit": "0c567b482ec8dbeb8c07ab1e505e7d01ee29ab8c",
+    "tex_path": "research/proof/paper/triangle-square-reflections.tex",
+    "pdf_path": "triangle-square-reflections-v1.0.1.pdf",
+    "pdf_sha256": "0ed2f1742e3526038af96173af282f9bf384987afce6b2df2f7ac02c7eda48db",
+    "previous_manuscript_version": "v1.0.0",
+    "previous_tex_sha256": "56224222a478ce623db1e20d24ca974ca783e5ce975d2b97651980a6ca98d2cc",
+    "lean_artifact_tag": "v1.0.0",
+    "lean_artifact_commit": "32094203b7074c781eac1f485156bd4259f18b98",
+    "oka_literature_review_through_report": 28,
+    "research_chronology": {
+      "scope": "retained project Git history, fixed proof sources, and public Zenodo record",
+      "projection_and_flat_pass_snapshot": "3024ca6e",
+      "projection_snapshot_jst": "2026-12-01T09:06:11+09:00",
+      "oka_report_3_zenodo_created_utc": "2026-12-01T12:40:17.706215+00:00",
+      "fixed_proof_snapshot_jst": "2026-12-02T17:08:11+09:00",
+      "citation_in_retained_manuscript_history_jst": "2026-12-02T23:51:55+09:00",
+      "audit_result": "no incorporation of arguments from the public reports identified in the fixed proof in the material examined"
+    }
+  }
 }

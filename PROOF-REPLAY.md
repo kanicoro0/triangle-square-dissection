@@ -1,6 +1,7 @@
 # Reproduce the formal proof
 
-Use a fresh checkout with Git, Lean 4.19.0 (see `lean-toolchain`), Python 3
+Use a fresh checkout of [Lean artifact v1.0.0](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/v1.0.0)
+with Git, Lean 4.19.0 (see `lean-toolchain`), Python 3
 and Node.js. The lock file pins the nine external packages. Run the following
 from the repository root.
 
@@ -33,21 +34,24 @@ the disconnected regularization equivalence. The accepted axioms are
 `propext`, `Classical.choice` and `Quot.sound`. The Node checker covers
 two illustrative finite examples from the manuscript.
 
-For the manuscript install pdfLaTeX with the packages loaded in the TeX
-preamble, including TikZ. Run the following command three times from
-`research/proof/paper/`.
+## Compile and verify the manuscript
+
+For manuscript v1.0.1, use this edition's TeX source and install pdfLaTeX
+with the packages loaded in the preamble, including TikZ. Run the following
+command three times from `research/proof/paper/`.
 
 ```sh
-pdflatex -interaction=nonstopmode -halt-on-error triangle-square-reflections.tex
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error triangle-square-reflections.tex
 ```
 
-The PDF and its internal source links target [v1.0.0](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/v1.0.0).
-To verify the compiled PDF included in that release, place
-`triangle-square-reflections-v1.0.0.pdf` beside the tagged `PDF-SHA256SUMS` file and run:
+The PDF links to Lean artifact v1.0.0. The repository root for this edition
+contains `triangle-square-reflections-v1.0.1.pdf` and the original `triangle-square-reflections-v1.0.0.pdf`. Run the following at the
+root to verify both published PDF digests and the tree manifest.
 
 ```sh
 sha256sum -c PDF-SHA256SUMS
+sha256sum -c --quiet SHA256SUMS
 ```
 
-The repository manifest `SHA256SUMS` checks the tracked source files and the
-PDF digest record.
+See the [manuscript verification record](verification/README.md#manuscript-v101)
+for the PDF build and the checks performed on this revision.
