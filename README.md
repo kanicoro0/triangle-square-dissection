@@ -22,8 +22,8 @@ question open. The lower bounds for point-connected pieces with disconnected
 interiors, disconnected pieces, and arbitrary measurable pieces remain open
 here.
 
-Manuscript v1.0.1 updates the comparison with Oka's reports through Report 28
-and records the scope of the chronology and verification evidence.
+Manuscript v1.0.1 revises the mathematical exposition, related-work discussion,
+and verification notes.
 
 ## Research attribution and review status
 
