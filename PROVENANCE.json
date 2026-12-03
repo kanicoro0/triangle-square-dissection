@@ -6,7 +6,7 @@
   "public_root_sha256": "648c29f2333b9a12d23940f71f4671ea8269e8c7eee5347e72b1273b5a68eea3",
   "source_link_files": 36,
   "manuscript_original_sha256": "285b3f112dd0ae3a4a0f77328e02e414a6c5245e0152d2047b0e523dd8589ec3",
-  "validation": "source integrity, independent project-cold public build, declaration type and axiom audit passed",
+  "validation": "source integrity, project-cold public build, declaration type and axiom audit passed within the project using Codex; independent third-party reproduction pending",
   "manuscript_current_sha256": "56224222a478ce623db1e20d24ca974ca783e5ce975d2b97651980a6ca98d2cc",
   "release_target": "v1.0.0",
   "release_url": "https://github.com/kanicoro0/triangle-square-dissection/releases/tag/v1.0.0",
@@ -16,5 +16,6 @@
     "public_audit_exit": 0,
     "record": "verification/cold-replay/README.md",
     "log_sha256": "6dc5bab16fc3dc591e45c6702786ad13ae63fb30bb71e0336f8d9ea7186667ff"
-  }
+  },
+  "historical_commit_scope": "proof_source_commit and manuscript_source_commit identify private research snapshots; they are not publicly resolvable commits"
 }

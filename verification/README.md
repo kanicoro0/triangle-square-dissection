@@ -5,8 +5,10 @@ including every individual SHA-256 digest, the aggregate inventory digest,
 and the 36 source files referenced by the paper. The [saved public audit](../research/proof/interior-connected/public-root-audit.txt)
 records an earlier kernel run.
 
-The independent project-cold replay succeeded. It began with no project
-build objects and reused the caches for the nine locked external packages.
+The project-cold rebuild of v1.0.0 succeeded. It was performed within the
+project using Codex, not by an independent third party. It began with no
+project build objects and reused the caches for the nine locked external
+packages. Third-party reproduction remains pending.
 The [two-worker attempt](cold-parallel-attempt.txt) reached the 8 GiB memory
 limit. A one-worker continuation used only project objects produced in that
 same replay. On 3 December 2026 JST, the public-root build and the public
