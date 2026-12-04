@@ -39,13 +39,14 @@ two illustrative finite examples from the manuscript.
 
 ## Compile and verify the manuscript
 
-For manuscript v1.0.3 use the TeX at tag `manuscript-v1.0.3`.
+For manuscript v1.0.4 use the TeX at tag `manuscript-v1.0.4`.
 The earlier PDFs retain the sources at their respective tags.
 Install pdfLaTeX
 with the packages loaded in the preamble, including TikZ. Run the following
 command three times from `research/proof/paper/`.
 
 ```sh
+export SOURCE_DATE_EPOCH=1796425200 FORCE_SOURCE_DATE=1
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error triangle-square-reflections.tex
 ```
 
