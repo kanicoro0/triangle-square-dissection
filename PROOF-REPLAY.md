@@ -39,7 +39,7 @@ two illustrative finite examples from the manuscript.
 
 ## Compile and verify the manuscript
 
-For manuscript v1.0.2 use the TeX at tag `manuscript-v1.0.2`.
+For manuscript v1.0.3 use the TeX at tag `manuscript-v1.0.3`.
 The earlier PDFs retain the sources at their respective tags.
 Install pdfLaTeX
 with the packages loaded in the preamble, including TikZ. Run the following

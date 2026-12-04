@@ -1,0 +1,14 @@
+# Manuscript v1.0.3
+
+This revision addresses external comments on the exposition and updates the comparison with Oka's second editions. The public Lean artifact remains v1.0.0.
+
+| Location in the paper | Revision checked against the fixed sources |
+|---|---|
+| Normalization | Independent changes of coordinates transport a motion to (R ∘ gᵢ ∘ L⁻¹); their common scale preserves distances for the transported motion. See [transportMotion](https://github.com/kanicoro0/triangle-square-dissection/blob/v1.0.0/PolygonDissection/ProblemNormalization.lean). |
+| Branch budget and side-word enumeration | Without an open-side port, each closed square side has one owner. Two sides with the same owner include opposite corners. The [transition theorem](https://github.com/kanicoro0/triangle-square-dissection/blob/v1.0.0/PolygonDissection/SquareSideTransition.lean) is used by [actual_square_word](https://github.com/kanicoro0/triangle-square-dissection/blob/v1.0.0/PolygonDissection/ExteriorRealSquare.lean). |
+| True edges and the finite supply | Free-edge uniqueness compares the two endpoints within a single placement. Placement tags separate the two applications in the [diagram](https://github.com/kanicoro0/triangle-square-dissection/blob/v1.0.0/PolygonDissection/ExteriorDiagramChords.lean). |
+| Stops and projected area | An exterior occurrence is a stop under the [edge-readout predicate](https://github.com/kanicoro0/triangle-square-dissection/blob/v1.0.0/PolygonDissection/CellBoundaryTrueReadout.lean). Area cancellation removes flat occurrences from the relevant face; the two sources of direction control appear separately in [balance_of_flat_directions](https://github.com/kanicoro0/triangle-square-dissection/blob/v1.0.0/PolygonDissection/LeafProjectedFlatControl.lean). |
+
+[Oka 27, second edition](https://zenodo.org/records/24825873) supplies the necessary 52-type reduction. [Oka 28, second edition](https://zenodo.org/records/24826794) presents the general nonexistence proof. For its D₂ × A₅ case the earlier 467 keys comprise the 446 forest and 21 cyclic keys within the full 868. Section 6.3 and Appendix E.3 also treat the 401 direction-fixed keys. The comparison uses the supplied 10- and 23-page reports dated 4 December 2026. The full certificate computations in Oka's reports have not been independently replayed here.
+
+Three pdfLaTeX passes produced 19 A4 pages. The final log had no unresolved references or citations. All 51 distinct file destinations linked in the PDF under the artifact tag exist in that tree. The abstract, theorem, lemma, proposition and definition statements, numbered equation environments, figures and tables match manuscript v1.0.2. The two illustrative finite examples were replayed with the existing manuscript checker. These editorial checks involved no new Lean build, axiom audit or independent mathematical peer review.

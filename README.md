@@ -6,7 +6,7 @@ reflections. The Lean proof imposes no upper bound on the number of sides.
 It also supplies the simple-polygon formulation. The classical four-piece
 construction comes from the literature.
 
-- Manuscript v1.0.2 ([PDF](triangle-square-reflections-v1.0.2.pdf), [released TeX source](https://github.com/kanicoro0/triangle-square-dissection/blob/manuscript-v1.0.2/research/proof/paper/triangle-square-reflections.tex),
+- Manuscript v1.0.3 ([PDF](triangle-square-reflections-v1.0.3.pdf), [released TeX source](https://github.com/kanicoro0/triangle-square-dissection/blob/manuscript-v1.0.3/research/proof/paper/triangle-square-reflections.tex),
   [checksums](PDF-SHA256SUMS))
 - [Lean artifact v1.0.0 and original manuscript](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/v1.0.0)
 - [Connected-interior theorem](https://github.com/kanicoro0/triangle-square-dissection/blob/v1.0.0/PolygonDissection/InteriorConnectedTheorem.lean)
@@ -22,8 +22,9 @@ question open. The lower bounds for point-connected pieces with disconnected
 interiors, disconnected pieces, and arbitrary measurable pieces remain open
 here.
 
-Manuscript v1.0.2 revises the research attribution. The mathematical text and
-the companion Lean artifact retain their previous scope.
+Manuscript v1.0.3 clarifies the square-side transition, flat occurrences, tagged
+endpoints and normalization, and discusses the second editions of Oka’s
+Reports 27 and 28. [Revision and checks](MANUSCRIPT-v1.0.3.md).
 
 ## Research process and review status
 
