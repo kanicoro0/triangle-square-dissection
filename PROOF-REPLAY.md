@@ -39,9 +39,9 @@ two illustrative finite examples from the manuscript.
 
 ## Compile and verify the manuscript
 
-To reproduce the released manuscript v1.0.1, use the TeX source from
-the `manuscript-v1.0.1` tag. The TeX on main contains a later verification
-note. Install pdfLaTeX
+For manuscript v1.0.2 use the TeX at tag `manuscript-v1.0.2`.
+The earlier PDFs retain the sources at their respective tags.
+Install pdfLaTeX
 with the packages loaded in the preamble, including TikZ. Run the following
 command three times from `research/proof/paper/`.
 
@@ -49,14 +49,14 @@ command three times from `research/proof/paper/`.
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error triangle-square-reflections.tex
 ```
 
-The PDF links to Lean artifact v1.0.0. The repository root for this edition
-contains `triangle-square-reflections-v1.0.1.pdf` and the original `triangle-square-reflections-v1.0.0.pdf`. Run the following at the
-root to verify both published PDF digests and the tree manifest.
+The PDF links to Lean artifact v1.0.0. Verify the distributed PDFs and
+the tree manifest from the repository root:
 
 ```sh
 sha256sum -c PDF-SHA256SUMS
 sha256sum -c --quiet SHA256SUMS
 ```
 
-See the [manuscript verification record](verification/README.md#manuscript-v101)
-for the PDF build and the checks performed on this revision.
+[Provenance](PROVENANCE.json) identifies the current TeX and PDF hashes.
+The [v1.0.1 verification record](verification/README.md#manuscript-v101)
+documents the earlier edition.

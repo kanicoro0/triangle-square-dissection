@@ -1,9 +1,8 @@
 # Citation
 
 *Triangle–square dissection with reflections: a formal proof of the four-piece
-lower bound*. Manuscript v1.0.1 (2026). AI-generated research report. Research
-initiation and coordination by Kaito Ariga (k.a.256), Independent researcher.
-[Revised PDF](triangle-square-reflections-v1.0.1.pdf) · [TeX source](research/proof/paper/triangle-square-reflections.tex).
+lower bound*. Manuscript v1.0.2 (2026). AI-generated research report.
+[Revised PDF](triangle-square-reflections-v1.0.2.pdf) · [TeX source](https://github.com/kanicoro0/triangle-square-dissection/blob/manuscript-v1.0.2/research/proof/paper/triangle-square-reflections.tex).
 
 *Triangle–square dissection formal proof*. Companion Lean artifact v1.0.0
 (2026). [Fixed GitHub Release](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/v1.0.0), commit
@@ -11,7 +10,7 @@ initiation and coordination by Kaito Ariga (k.a.256), Independent researcher.
 
 The title leads the citation. The [attribution statement](ATTRIBUTION.md)
 describes the research role and the use of AI. The literature comparison for
-manuscript v1.0.1 covers Oka's series through [Report 28](https://doi.org/10.5281/zenodo.24754411).
+manuscript v1.0.2 covers Oka's series through [Report 28](https://doi.org/10.5281/zenodo.24754411).
 The related-work bibliography also includes [Report 25](https://doi.org/10.5281/zenodo.24753175),
 [Report 26](https://doi.org/10.5281/zenodo.24753731), and
 [Report 27](https://doi.org/10.5281/zenodo.24754201).

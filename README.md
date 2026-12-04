@@ -6,7 +6,7 @@ reflections. The Lean proof imposes no upper bound on the number of sides.
 It also supplies the simple-polygon formulation. The classical four-piece
 construction comes from the literature.
 
-- Manuscript v1.0.1 ([PDF](triangle-square-reflections-v1.0.1.pdf), [released TeX source](https://github.com/kanicoro0/triangle-square-dissection/blob/manuscript-v1.0.1/research/proof/paper/triangle-square-reflections.tex),
+- Manuscript v1.0.2 ([PDF](triangle-square-reflections-v1.0.2.pdf), [released TeX source](https://github.com/kanicoro0/triangle-square-dissection/blob/manuscript-v1.0.2/research/proof/paper/triangle-square-reflections.tex),
   [checksums](PDF-SHA256SUMS))
 - [Lean artifact v1.0.0 and original manuscript](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/v1.0.0)
 - [Connected-interior theorem](https://github.com/kanicoro0/triangle-square-dissection/blob/v1.0.0/PolygonDissection/InteriorConnectedTheorem.lean)
@@ -22,22 +22,17 @@ question open. The lower bounds for point-connected pieces with disconnected
 interiors, disconnected pieces, and arbitrary measurable pieces remain open
 here.
 
-Manuscript v1.0.1 revises the mathematical exposition, related-work discussion,
-and verification notes.
+Manuscript v1.0.2 revises the research attribution. The mathematical text and
+the companion Lean artifact retain their previous scope.
 
-## Research attribution and review status
+## Research process and review status
 
-This work is an AI-generated research report. Kaito Ariga (k.a.256), an
-independent researcher, initiated and coordinated the research. The
-mathematical exploration, proof development, Lean formalization, and
-manuscript preparation were carried out predominantly using AI systems,
-including ChatGPT and Codex. Ariga has not yet independently verified or
-fully understood the mathematical argument.
-
-The formal verification records are provided for independent examination.
-See [research attribution and AI involvement](ATTRIBUTION.md) for the
-human contributor's role, contact information, and disclosure. This is
-not a claim of independent human authorship or a human-verified proof.
+This is an AI-generated research report. ChatGPT and Codex were used for
+most of the mathematical exploration, proof development, Lean formalization,
+and writing. Human involvement comprised initiating and directing the project
+and coordinating its computational and organizational work. The coordinator
+has not independently verified or fully understood the argument.
+[Attribution and contact](ATTRIBUTION.md).
 
 A third party reported a successful rebuild from a fresh checkout of
 `addbdb3` with cached mathlib dependencies. The report includes three

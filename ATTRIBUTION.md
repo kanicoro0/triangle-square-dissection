@@ -4,19 +4,18 @@ This is an AI-generated mathematical research report and accompanying Lean
 formalization, made available for independent examination. It is not presented
 as an independently developed or independently verified human proof.
 
-**Research initiation and coordination:** Kaito Ariga (k.a.256),
-Independent researcher.
+**Research initiation and coordination:** k.a.256.
 
 **Contact:** ka2pow8@gmail.com
 
 The mathematical exploration, proof development, Lean formalization, and
 preparation of the manuscript were carried out predominantly using AI
-systems, including ChatGPT and Codex. Ariga initiated and directed the
+systems, including ChatGPT and Codex. The coordinator initiated and directed the
 research and coordinated its computational and organizational work. The
 credit above identifies that human role; it is not a claim of personal
 authorship of the mathematical proof.
 
-At the present stage, Ariga has not independently verified or fully
+The coordinator has not independently verified or fully
 understood the mathematical argument. The formal verification records are
 provided for independent examination. A third party reported a successful
 rebuild, type checks, an axiom audit, and a reading of the problem
@@ -28,4 +27,4 @@ listed as academic authors or treated as bearers of authorial accountability.
 The use of conventional first-person plural in the mathematical exposition
 does not assert independent human authorship.
 
-The [recommended citation](CITATION.md) includes this research role and identifies manuscript v1.0.1 and Lean artifact v1.0.0 separately.
+The [recommended citation](CITATION.md) identifies manuscript v1.0.2 and Lean artifact v1.0.0 separately.

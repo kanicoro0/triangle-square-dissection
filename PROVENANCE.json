@@ -7,7 +7,7 @@
   "source_link_files": 36,
   "manuscript_original_sha256": "285b3f112dd0ae3a4a0f77328e02e414a6c5245e0152d2047b0e523dd8589ec3",
   "validation": "Project-cold rebuild and public audit passed for the released source bytes. Independent rebuild and audit reported on the same proof sources. The main docstring correction has a separate project cached rebuild record. Independent mathematical review remains pending.",
-  "manuscript_current_sha256": "9c629deaede3b9c321ed36ea51a63e6014adfec5809989b7067f99ab25554f4e",
+  "manuscript_current_sha256": "e97b003a984fe5eba0b90a00a8f3ab39a1a5406d195886a8e2c93ceda4dac9f0",
   "release_target": "v1.0.0",
   "release_url": "https://github.com/kanicoro0/triangle-square-dissection/releases/tag/v1.0.0",
   "manuscript_proof_links_tag": "v1.0.0",
@@ -21,6 +21,36 @@
   },
   "historical_commit_scope": "proof_source_commit and manuscript_source_commit identify private research snapshots; they are not publicly resolvable commits",
   "manuscript_revision": {
+    "version": "v1.0.2",
+    "release_tag": "manuscript-v1.0.2",
+    "based_on_public_commit": "988f0ef07341a9d21ed45e2dff27a56baec9cfbd",
+    "tex_path": "research/proof/paper/triangle-square-reflections.tex",
+    "tex_sha256": "e97b003a984fe5eba0b90a00a8f3ab39a1a5406d195886a8e2c93ceda4dac9f0",
+    "pdf_path": "triangle-square-reflections-v1.0.2.pdf",
+    "pdf_sha256": "89f824b3e00980586cd0633556149136e8c95897e60ad8b4a7aebb59cd823fbd",
+    "previous_manuscript_version": "v1.0.1",
+    "lean_artifact_tag": "v1.0.0",
+    "lean_artifact_commit": "32094203b7074c781eac1f485156bd4259f18b98",
+    "oka_literature_review_through_report": 28,
+    "scope": "Title block, attribution disclosure and version metadata. Abstract and text from the license paragraph through the bibliography match the base TeX byte for byte.",
+    "typesetting": "Three pdfLaTeX passes with pdfTeX 1.40.26, SOURCE_DATE_EPOCH=1796342400 and FORCE_SOURCE_DATE=1. No new Lean verification."
+  },
+  "independent_rebuild": {
+    "report": "https://github.com/kanicoro0/triangle-square-dissection/issues/2",
+    "checked_commit": "addbdb325249e2a8c76860d90e32e4378b8a8e3c",
+    "lean_artifact_commit": "32094203b7074c781eac1f485156bd4259f18b98",
+    "proof_sources_sha256": "19de01b4d9a9ebb31d48498c17211e506c76c8a84e3638ea265a7179eab4c2b7",
+    "scope": "Fresh project build with cached mathlib, three declaration type checks, six axiom checks, and inspection of the formal problem definitions."
+  },
+  "main_proof_sources": {
+    "base_commit": "addbdb325249e2a8c76860d90e32e4378b8a8e3c",
+    "change": "Three documentation comments in PolygonDissection/ProblemStatement.lean.",
+    "proof_sources_sha256": "66d2108da73c0dfdbf02b9864696b313c2ad358120a9f5ef497fbacccbeeb3f1",
+    "receipt": "research/geometry/port-profiles/replay/public-proof.json",
+    "validation": "Project cached rebuild and public audit of the same comment-edited Lean sources and locked inputs."
+  },
+  "proof_sources_scope": "The top-level proof_sources_sha256 identifies the released Lean artifact v1.0.0. The comment-edited digest appears in main_proof_sources.",
+  "previous_manuscript_revision": {
     "version": "v1.0.1",
     "release_tag": "manuscript-v1.0.1",
     "based_on_public_commit": "0c567b482ec8dbeb8c07ab1e505e7d01ee29ab8c",
@@ -43,20 +73,5 @@
     },
     "released_tex_sha256": "6fff6b174a586a67913b9d56e39d74e63fe696a357647756b3f051b02c598285",
     "main_tex_note": "The TeX on main adds the later independent rebuild reference. The release tag identifies the TeX used for the PDF."
-  },
-  "independent_rebuild": {
-    "report": "https://github.com/kanicoro0/triangle-square-dissection/issues/2",
-    "checked_commit": "addbdb325249e2a8c76860d90e32e4378b8a8e3c",
-    "lean_artifact_commit": "32094203b7074c781eac1f485156bd4259f18b98",
-    "proof_sources_sha256": "19de01b4d9a9ebb31d48498c17211e506c76c8a84e3638ea265a7179eab4c2b7",
-    "scope": "Fresh project build with cached mathlib, three declaration type checks, six axiom checks, and inspection of the formal problem definitions."
-  },
-  "main_proof_sources": {
-    "base_commit": "addbdb325249e2a8c76860d90e32e4378b8a8e3c",
-    "change": "Three documentation comments in PolygonDissection/ProblemStatement.lean.",
-    "proof_sources_sha256": "66d2108da73c0dfdbf02b9864696b313c2ad358120a9f5ef497fbacccbeeb3f1",
-    "receipt": "research/geometry/port-profiles/replay/public-proof.json",
-    "validation": "Project cached rebuild and public audit of the same comment-edited Lean sources and locked inputs."
-  },
-  "proof_sources_scope": "The top-level proof_sources_sha256 identifies the released Lean artifact v1.0.0. The comment-edited digest appears in main_proof_sources."
+  }
 }
