@@ -2,7 +2,7 @@
 
 *Triangle–square dissection with reflections: a formal proof of the four-piece
 lower bound*. Manuscript v1.0.4 (2026). AI-generated research report.
-[Revised PDF](triangle-square-reflections-v1.0.4.pdf) · [TeX source](https://github.com/kanicoro0/triangle-square-dissection/blob/manuscript-v1.0.4/research/proof/paper/triangle-square-reflections.tex).
+[Manuscript release](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/manuscript-v1.0.4) · [Fixed PDF](https://github.com/kanicoro0/triangle-square-dissection/blob/manuscript-v1.0.4/triangle-square-reflections-v1.0.4.pdf) · [TeX source](https://github.com/kanicoro0/triangle-square-dissection/blob/manuscript-v1.0.4/research/proof/paper/triangle-square-reflections.tex).
 
 *Triangle–square dissection formal proof*. Companion Lean artifact v1.0.0
 (2026). [Fixed GitHub Release](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/v1.0.0), commit

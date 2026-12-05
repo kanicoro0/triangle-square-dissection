@@ -1,5 +1,7 @@
 # Mathematical review of manuscript v1.0.3
 
+[Final manuscript v1.0.4](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/manuscript-v1.0.4) · [Proof audit guide](PROOF-AUDIT.md)
+
 The review compared the [base manuscript](https://github.com/kanicoro0/triangle-square-dissection/blob/069820f83c69d2bc48f20eb14f160a39b985fa2e/research/proof/paper/triangle-square-reflections.tex) with the fixed Lean artifact v1.0.0. It included fresh mathematical derivations, inspection of the geometric and finite interfaces, and the bounded computations below. No finding required a change to the formal statement or proof. This is an AI-assisted review within the project. Independent human mathematical refereeing remains open.
 
 | Passage in v1.0.3 | Finding and disposition |

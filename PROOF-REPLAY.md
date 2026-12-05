@@ -39,7 +39,7 @@ two illustrative finite examples from the manuscript.
 
 ## Compile and verify the manuscript
 
-For manuscript v1.0.4 use the TeX at tag `manuscript-v1.0.4`.
+Use the TeX at tag `manuscript-v1.0.4` for the [final manuscript](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/manuscript-v1.0.4). The fixed proof uses tag `v1.0.0`. For a reading route through the proof, see the [audit guide](PROOF-AUDIT.md).
 The earlier PDFs retain the sources at their respective tags.
 Install pdfLaTeX
 with the packages loaded in the preamble, including TikZ. Run the following
@@ -59,5 +59,4 @@ sha256sum -c --quiet SHA256SUMS
 ```
 
 [Provenance](PROVENANCE.json) identifies the current TeX and PDF hashes.
-The [v1.0.1 verification record](verification/README.md#manuscript-v101)
-documents the earlier edition.
+The [v1.0.4 review record](MANUSCRIPT-v1.0.4.md) documents mathematical and typesetting checks. The [verification records](verification/README.md) describe the project and third-party rebuilds.

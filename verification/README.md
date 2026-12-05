@@ -1,5 +1,7 @@
 # Verification records
 
+[Final manuscript v1.0.4](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/manuscript-v1.0.4) · [Manuscript review and checks](../MANUSCRIPT-v1.0.4.md) · [Proof audit guide](../PROOF-AUDIT.md) · [Reproduction commands](../PROOF-REPLAY.md)
+
 ## Lean artifact v1.0.0
 
 The fixed export checked 2,551 reachable Lean modules plus the public root,
