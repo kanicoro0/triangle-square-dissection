@@ -6,7 +6,7 @@ reflections. The Lean proof imposes no upper bound on the number of sides.
 It also supplies the simple-polygon formulation. The classical four-piece
 construction comes from the literature.
 
-- [Final manuscript v1.0.4](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/manuscript-v1.0.4) ([PDF in tagged tree](https://github.com/kanicoro0/triangle-square-dissection/blob/manuscript-v1.0.4/triangle-square-reflections-v1.0.4.pdf), [released TeX source](https://github.com/kanicoro0/triangle-square-dissection/blob/manuscript-v1.0.4/research/proof/paper/triangle-square-reflections.tex),
+- [Latest manuscript v1.0.5](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/manuscript-v1.0.5) ([PDF in tagged tree](https://github.com/kanicoro0/triangle-square-dissection/blob/manuscript-v1.0.5/triangle-square-reflections-v1.0.5.pdf), [released TeX source](https://github.com/kanicoro0/triangle-square-dissection/blob/manuscript-v1.0.5/research/proof/paper/triangle-square-reflections.tex),
   [checksums](PDF-SHA256SUMS))
 - [Lean artifact v1.0.0 and original manuscript](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/v1.0.0)
 - [Connected-interior theorem](https://github.com/kanicoro0/triangle-square-dissection/blob/v1.0.0/PolygonDissection/InteriorConnectedTheorem.lean)
@@ -23,7 +23,7 @@ question open. The lower bounds for point-connected pieces with disconnected
 interiors, disconnected pieces, and arbitrary measurable pieces remain open
 here.
 
-Manuscript v1.0.4 expands the geometric and finite coverage arguments, distinguishes the two pass-count branches, and derives signed-angle transport on the actual matching. [Mathematical review and checks](MANUSCRIPT-v1.0.4.md).
+Manuscript v1.0.5 adds pinpoint citations, explains how the proof relates to earlier arguments, and acknowledges hyperfinitism’s bibliographic advice. The main theorem and Lean proof are unchanged. [Revision notes](MANUSCRIPT-v1.0.5.md) · [Mathematical review of the preceding revision](MANUSCRIPT-v1.0.4.md).
 
 ## Research process and review status
 

@@ -1,6 +1,6 @@
 # Audit the formal proof
 
-Use the final [manuscript v1.0.4](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/manuscript-v1.0.4)
+Use [manuscript v1.0.5](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/manuscript-v1.0.5)
 alongside the [fixed Lean artifact v1.0.0](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/v1.0.0).
 The manuscript's Appendix C maps its arguments to the frozen sources. The
 following reading order highlights the implications an audit needs to check.
@@ -15,4 +15,4 @@ following reading order highlights the implications an audit needs to check.
 | 6. Public statements | Use the [import-only client](https://github.com/kanicoro0/triangle-square-dissection/blob/v1.0.0/research/proof/interior-connected/check.lean) to inspect the exact types and axioms of the six nonexistence declarations and the separate disconnected regularization equivalence. |
 
 [Reproduction commands](PROOF-REPLAY.md) · [Verification records and scope](verification/README.md) ·
-[Manuscript v1.0.4 review and checks](MANUSCRIPT-v1.0.4.md) · [Attribution](ATTRIBUTION.md)
+[v1.0.5 citation revision](MANUSCRIPT-v1.0.5.md) · [v1.0.4 mathematical review and checks](MANUSCRIPT-v1.0.4.md) · [Attribution](ATTRIBUTION.md)

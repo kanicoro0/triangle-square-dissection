@@ -39,16 +39,18 @@ two illustrative finite examples from the manuscript.
 
 ## Compile and verify the manuscript
 
-Use the TeX at tag `manuscript-v1.0.4` for the [final manuscript](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/manuscript-v1.0.4). The fixed proof uses tag `v1.0.0`. For a reading route through the proof, see the [audit guide](PROOF-AUDIT.md).
+Use the TeX at tag `manuscript-v1.0.5` for the [current manuscript](https://github.com/kanicoro0/triangle-square-dissection/releases/tag/manuscript-v1.0.5). The fixed proof uses tag `v1.0.0`. For a reading route through the proof, see the [audit guide](PROOF-AUDIT.md).
 The earlier PDFs retain the sources at their respective tags.
-Install pdfLaTeX
-with the packages loaded in the preamble, including TikZ. Run the following
-command three times from `research/proof/paper/`.
+Install pdfLaTeX and latexmk with the packages loaded in the preamble,
+including TikZ. Run from the repository root.
 
 ```sh
-export SOURCE_DATE_EPOCH=1796425200 FORCE_SOURCE_DATE=1
-pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error triangle-square-reflections.tex
+export SOURCE_DATE_EPOCH=1796511600 FORCE_SOURCE_DATE=1
+latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build-manuscript research/proof/paper/triangle-square-reflections.tex
 ```
+
+The published file is the approved PDF. A local build can have a different
+PDF identifier despite reproducing the typeset pages.
 
 The PDF links to Lean artifact v1.0.0. Verify the distributed PDFs and
 the tree manifest from the repository root:
@@ -59,4 +61,4 @@ sha256sum -c --quiet SHA256SUMS
 ```
 
 [Provenance](PROVENANCE.json) identifies the current TeX and PDF hashes.
-The [v1.0.4 review record](MANUSCRIPT-v1.0.4.md) documents mathematical and typesetting checks. The [verification records](verification/README.md) describe the project and third-party rebuilds.
+The [v1.0.5 revision notes](MANUSCRIPT-v1.0.5.md) record the citation and publication checks. The [v1.0.4 review record](MANUSCRIPT-v1.0.4.md) documents mathematical and typesetting checks. The [verification records](verification/README.md) describe the project and third-party rebuilds.
