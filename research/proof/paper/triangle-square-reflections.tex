@@ -4,7 +4,7 @@
 \usepackage[margin=26mm]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
-\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}\usepackage{xurl}\hypersetup{pdftitle={Triangle-square dissection with reflections: a formal proof of the four-piece lower bound},pdfauthor={},pdfsubject={Manuscript v1.0.4; Lean artifact v1.0.0},pdfkeywords={polygon dissection, reflections, Lean, finite certificates}}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}\usepackage{xurl}\hypersetup{pdftitle={Triangle-square dissection with reflections: a formal proof of the four-piece lower bound},pdfauthor={},pdfsubject={Manuscript v1.0.5; Lean artifact v1.0.0},pdfkeywords={polygon dissection, reflections, Lean, finite certificates}}
 \usepackage{listings}
 \lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,keepspaces=true}
 \newtheorem{theorem}{Theorem}
@@ -27,7 +27,7 @@
 \newcommand{\sgn}{\operatorname{sgn}}
 \title{Triangle--square dissection with reflections:\\a formal proof of the four-piece lower bound}
 \author{}
-\date{Manuscript v1.0.4 (2026) --- Lean artifact v1.0.0}
+\date{Manuscript v1.0.5 (2026) --- Lean artifact v1.0.0}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -43,12 +43,14 @@ its computational and organizational work. The coordinator has not
 independently verified or fully understood the mathematical argument.
 The formal checks and third-party rebuild are documented in the artifact;
 this AI-assisted mathematical and editorial review does not constitute independent human peer review.
+We thank hyperfinitism for identifying the specific diagram lemmas and classical area arguments compared below and for suggesting citations at their points of use (\href{https://github.com/kanicoro0/triangle-square-dissection/issues/1\#issuecomment-7416044304}{bibliographic comment}).
+
 Contact: \href{mailto:ka2pow8@gmail.com}{\texttt{ka2pow8@gmail.com}}.
 
 \noindent\emph{License.} The original manuscript and figures are licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} within the rights available to license. The associated code is covered by the \href{\repo/LICENSE.md}{artifact license terms}.
 
 \section{Statement and proof strategy}
-Demaine, Kamata and Uehara proved the optimality of Dudeney's four-piece construction when turning pieces over is forbidden \cite{DKU}. They explicitly left the reflection-permitting case open. Earlier convex-piece lower bounds include \cite{DLS,Nishimura}. We address the reflection-permitting problem without a convexity assumption. Our use of vertex and edge correspondences builds on the matching-diagram approach of \cite{DKU}; the finite reduction and the final contradiction below have different proof contracts.
+Demaine, Kamata and Uehara proved the optimality of Dudeney's four-piece construction when turning pieces over is forbidden \cite{DKU}. They explicitly left the reflection-permitting case open. Earlier convex-piece lower bounds include \cite{DLS,Nishimura}. We address the reflection-permitting problem without a convexity assumption. Our use of vertex and edge correspondences builds on the matching-diagram approach of \cite{DKU}; the finite reduction and the final contradiction below have different proof contracts. The following comparisons identify earlier mathematical arguments and methods. The reflected case, including the needed geometric and algebraic lemmas, is proved within the companion artifact.
 
 \begin{definition}[Common dissection]
 Let $T,S\subset\R^2$ be closed target regions. A dissection of size $n$ consists of compact sets $P_i$ with nonempty interiors and boundaries that are finite unions of closed segments, and Euclidean isometries $f_i$, such that
@@ -74,6 +76,8 @@ Apply independent isometries to the two targets, then a common positive scaling.
  \qquad a=2/\sqrt[4]{3}.
 \]
 Here $3/2<a<2$ and $a>\sqrt2$. Each piece has diameter at most $\sqrt2$, because its image lies in $S$. The three vertices of $T$ must therefore be owned by distinct pieces. If there are at most three pieces, there are exactly three, each containing its own triangular vertex and neither of the others. A vertex cannot belong to two owners: each owner can cover at most one of the three vertices. See Figure~\ref{fig:targets}.
+
+The tip-ownership argument rederives \cite[Lemma~14]{DKU}. The next argument rederives their diagonal exclusion \cite[Lemma~15]{DKU} using inequalities unchanged by reflection.
 
 For opposite square corners, use a square symmetry to take the diagonal to $(0,0),(1,1)$. If one piece contains both endpoints, the image of its triangular vertex must be one of them. Otherwise the two vectors from the triangular vertex to their preimages have positive dot product in the acute triangle cone, whereas the corresponding vectors in the square have nonpositive dot product. After a further symmetry, take the image of the triangular vertex to be $(0,0)$. The unique owner contains short segments along both incident triangle sides, so the directions of both transported sides lie in the closed first quadrant. Let $u,v$ be the transported full side vectors from that tip; each has length $a$. Only the short initial segments need belong to the piece. Containment in the triangle gives $(1,1)=ru+sv$ with $r,s\ge0$ and $r+s\le1$. Put $k=a^2$ and $w=u+v$. Since $|u|^2=|v|^2=k$ and $u\cdot v=k/2$, taking the dot product with $w$ gives
 \[
@@ -116,6 +120,8 @@ For a compact regular-closed polygonal region with nonempty connected interior a
 \claimsource{InteriorScopeJordan}{InteriorScope.reduce_normalized}
 The formal development proves the finite segment-graph and polygonal separation steps (\nolinkurl{InteriorScopeArrangement}, \nolinkurl{InteriorScopeBands}, \nolinkurl{InteriorScopeDegree}, \nolinkurl{InteriorScopeCircuit}, \nolinkurl{InteriorScopeCycle}, \nolinkurl{InteriorScopeJordan}). It also verifies normalization and the ordinary Lebesgue area identity in \texttt{ProblemArea}. The remainder of the paper assumes the hypothetical three simple pieces.
 
+DKU remove holes and redundant cuts in their three-piece setting \cite[Lemma~16]{DKU}. Lemma~\ref{lem:scope} supplies the reduction for the connected-interior predicate used here, retaining the motions after regularization.
+
 \section{The bounded part of the geometry}\label{sec:geometry}
 \subsection{Genuine corners, ports and flat passes}
 Refine the oriented boundaries of all pieces and the target into a common finite edge system. Treat the exterior of the target as a fourth face. A \emph{true corner} is a point at which the particular piece boundary is not locally straight; a \emph{true edge} is the maximal straight segment between successive true corners. A raw subdivision vertex can be flat for one or more owners. The underlying embedded graph is connected, with four faces. Indeed the pieces and exterior are joined through boundary adjacency (a generic segment from any face to the outside crosses finitely many edges away from vertices), and each simple piece has a connected boundary. The local sectors are positive, fill the angle available in their target, and occur once per owner. These facts, including exact subdivision and boundary orientations, are supplied by the geometric source lemmas in Appendix~\ref{app:replay}.
@@ -145,6 +151,8 @@ The score is preserved by congruence, including reflections. Two complementary s
 Let $\mathcal E$ consist of all owner-tagged true-edge occurrences in the two placements, oriented consistently around their interiors. There are two involutions. The congruence involution $C$ transports an edge to the other placement by its own piece motion. It is free and preserves length. The overlap involution $I$ acts within a placement: it pairs two real true edges with exactly reversed endpoints, and fixes an edge without such a partner. In particular partial overlaps are not paired. Uniqueness of the full opposite edge follows from the two local sides of an interface and the absence of interior overlap. These maps lift to the two endpoint slots of each edge. Under the lifted overlap a nonfixed slot stays at the physical point but changes owner; under congruence it is transported to the actual image or inverse image. Both lifts commute with switching the endpoint bit.
 
 The nontrivial $C,I$ edges form paths and cycles, with degree one exactly at fixed points of $I$. Call those fixed true edges \emph{leaves}. Every path beginning at a leaf ends at a distinct leaf, with a $C$ step at both ends. Pair the two endpoints of each such path. This gives an actual involutive pairing of all leaves preserving their positive lengths, together with a reversal bit for each pair. The endpoint lift carries both corresponding slots along the very same path. Closed paths do not contribute leaves. No choice of a different length-compatible pairing is made later in the proof.
+
+DKU encode sides and corners as links of two matching diagrams \cite[Definitions~2 and~4]{DKU}. Their edge paths preserve length (Observation~3), and each path connects both pairs of endpoint corners in the vertex diagram, up to exchange (Lemma~7). Here the lifted involutions also record which endpoint arrives where when a piece is turned over.
 
 Oka's maximal-edge paths likewise induce a length-preserving involution of the terminals, with a single endpoint exchange bit carried by the common path of both endpoints \cite[\S\S4.2, 5.3]{Oka27}. Both constructions transfer between owners only at full-edge coincidences.
 
@@ -215,6 +223,8 @@ Orient the incidence sum from $T$ to $S$ throughout. Use the angle units of Lemm
 \begin{equation}\label{eq:component}
  \sum_{v\in H}c(v)=0,\qquad \sum_{v\in H}(\deg_G v-2)=2\beta-2.
 \end{equation}
+The first equality is the shifted-weight form of the component angle balance in \cite[Observation~6]{DKU}: each intrinsic corner contributes the same angle on the two shores. DKU deduce that a component contains all three triangle tips or none and an even number of square tips \cite[Lemma~18]{DKU}. Appendix~\ref{app:profiles} derives the triangle-tip condition again from the integer charges and uses degree excess to force a branch.
+
 Oka defines the site deficit $W(v)=\pi d_v-\omega_v$ with $\omega_v$ in radians, distinguishes it from the deficit of a contour visit, and derives the component constraint \cite[\S\S5.2, 6.1]{Oka27}. Writing $s_v=+1$ on $T$ and $s_v=-1$ on $S$, $s_v W(v)/(\pi/6)=-c(v)$. On a tree, deleting one edge leaves a subtree whose charge determines the angle carried by that edge. We also use the degree-excess identity to track cycle rank.
 
 An omitted ordinary true-corner site has charge zero and degree two. The finite profile retains all other weighted sites and every unmatched endpoint, with a consistent map from names to tagged actual vertices. The weighted coverage theorem states equality of both weight sums on every physical fiber. Thus a block inherits the charge and degree excess of the entire component. One does not delete neutral vertices from the physical graph before computing connectivity: a path through omitted vertices may join two names.
@@ -323,6 +333,8 @@ On the half pair, the two triangular offsets and group phases are equal, so \eqr
 The formal chart and pass readout is \src{ExteriorMixedCharts}{ExteriorBlockPhase.chart_exit}, with \src{ExteriorFrameLeaf}{actual_frames_and_passes} and \src{ExteriorPathPhases}{path_phases}. Only the motions and genuine pass directions have been controlled. We have not asserted rationality of all true-corner angles or all directions of the cuts.
 
 \section{The algebraic area obstruction}\label{sec:area}
+The length separation used below has precedents in rectangle tiling. Freiling and Rinne give a field-linear proof of Dehn's constraint on the aspect ratio of a tiled rectangle \cite[Theorem~3]{FR}. In the necessity direction of their weighted shape-tiling criterion, Keating and King choose a functional over the field generated by the allowed ratios that kills the proposed ratio and fixes one \cite[Tiling Theorem~3]{KK}. Here the separated lengths are the sides of two different targets, and the coefficient field must also control motion matrices and straight passes.
+
 \begin{lemma}[Conditional field obstruction]\label{lem:field}
 Let $K\subset\R$ be a subfield containing $\sqrt3$. If the three motion linear matrices have entries in $K$ and every genuine flat pass in the two subdivisions has a carrier direction in $K^2\setminus\{0\}$, then the normalized triangle side $a$ belongs to $K$. Translations are arbitrary real vectors.
 \end{lemma}
@@ -332,6 +344,8 @@ If $a\notin K$, the elements $1,a$ are linearly independent over $K$. Choose a $
  A_p=\sum_i[p(z_i),p(z_{i+1})],\qquad [u,v]=u_1v_2-u_2v_1.
 \]
 This is an algebraic double-area expression, not the Euclidean area of the projected set. Projection need not be continuous or injective.
+
+For the given cyclic vertex list, this expression is the evaluation of the Kenyon--Smillie polygonal wedge sum $J=\sum_i z_i\wedge_{\mathbb Q} z_{i+1}$ under the alternating rational-bilinear form $(z,w)\mapsto[p(z),p(w)]$ \cite[\S4]{KS}. Kenyon and Smillie specify a cellular structure on the boundary: adding a vertex can change the wedge sum. We therefore check subdivision after evaluation. For framed maps of a triangulated dissection, Labb\'e, Rote and Ziegler account for the signed areas of collinearity constraints, which vanish for constrained maps \cite[Proposition~3.13 and Corollary~3.14]{LRZ}. Our projection can destroy ordinary collinearity; the carrier hypothesis below makes the corresponding correction vanish at each retained flat occurrence.
 
 At retained subdivision intervals the reversed twins cancel in the sum over all faces including the exterior. To pass to true corners of the individual faces one removes the retained flat occurrences: a straight continuation of a real owner at a genuine pass, or a straight occurrence of the exterior face on an open target side. The deletion identity is
 \[
@@ -399,6 +413,8 @@ The full checked proof uses Lean~4 \cite{Lean} and mathlib \cite{Mathlib}. The p
 \appendix
 \section{Explicit profile enumeration}\label{app:profiles}
 A side word lists the number of ports at the initial target corner and the sequence of positive port counts on its open side. The corner entry is 0 on $T$ and 0, 1 or 2 on $S$; open-side entries are 1 or 2. All three triangular open-side lists are nonempty. The sum $b$ of entries is at most 4; each word has at least two port sites. The square open-side lists cannot all be empty, by the ownership argument in Section~\ref{sec:geometry}. The interior branch count is $q=4-b\le2$. Enumerate bounded compositions of the integers into 1s and 2s, distribute the budget among the three or four sides, and check the full words up to cyclic rotation. This is finite regardless of true-edge count.
+
+DKU already filter cut graphs by signed angle multiplicities \cite[Definition~17]{DKU}. Their cc-diff sums the convex-minus-reflex counts, while tri-diff singles out the difference of the signed counts at $\pi/3$ and $2\pi/3$. The filter below uses the total convex-minus-reflex count expressed in port variables.
 
 Write $f_T,f_S$ for pass counts, $f_T+f_S\le2$. The compatibility test for positive counts requires $f_X\le q_X$ in each placement $X$, exterior owner colorability, and equality of the signed convex-corner count
 \[
@@ -502,6 +518,11 @@ The first command obtains the dependency cache; a fresh project checkout still n
 \begin{thebibliography}{99}
 \raggedright
 \bibitem{DKU} E. D. Demaine, T. Kamata and R. Uehara, Dudeney's Dissection Is Optimal, \emph{17th Innovations in Theoretical Computer Science Conference}, LIPIcs 362 (2026), Article 47. \href{https://doi.org/10.4230/LIPIcs.ITCS.2026.47}{doi:10.4230/LIPIcs.ITCS.2026.47}.
+\bibitem{FR} C. Freiling and D. Rinne, Tiling a square with similar rectangles, \emph{Mathematical Research Letters} 1 (1994), 547--558. \href{https://doi.org/10.4310/MRL.1994.v1.n5.a3}{doi:10.4310/MRL.1994.v1.n5.a3}.
+\bibitem{KK} K. Keating and J. L. King, Shape tiling, \emph{Electronic Journal of Combinatorics} 4(2), R12 (published 1996, issue dated 1997). \href{https://doi.org/10.37236/1327}{doi:10.37236/1327}.
+\bibitem{KS} R. Kenyon and J. Smillie, Billiards on rational-angled triangles, \emph{Commentarii Mathematici Helvetici} 75 (2000), 65--108. \href{https://doi.org/10.1007/s000140050113}{doi:10.1007/s000140050113}.
+\bibitem{LRZ} J.-P. Labb\'e, G. Rote and G. M. Ziegler, Area difference bounds for dissections of a square into an odd number of triangles, \emph{Experimental Mathematics} 29 (2020), 253--275. \href{https://doi.org/10.1080/10586458.2018.1459961}{doi:10.1080/10586458.2018.1459961}.
+
 \bibitem{DLS} T. DeGiovanni, J. Lutz and K. Shultis, Economical Dissections, \emph{Recreational Mathematics Magazine} 10(17) (2023), 1--39. \href{https://doi.org/10.2478/rmm-2023-0001}{doi:10.2478/rmm-2023-0001}.
 \bibitem{Nishimura} Y. Nishimura, On the minimum number of pieces in the equidecomposition of an equilateral triangle and a square [title translated from Japanese], \emph{Memoirs of the Faculty of Education, Humanities and Social Sciences, University of Fukui} 10 (2026), 71--78. \href{https://u-fukui.repo.nii.ac.jp/records/2000696}{Repository record}.
 \bibitem{Oka3} S. Oka, \emph{Algebraic constraints on relative rotations}, Report 3 on triangle--square three-piece dissection with reflections [in Japanese], Zenodo (2026), version 1.0. \href{https://doi.org/10.5281/zenodo.24717435}{doi:10.5281/zenodo.24717435}.
